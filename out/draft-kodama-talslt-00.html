@@ -15,8 +15,8 @@ which speed it advances, together with at most one change that takes
 effect at a stated time.  Any device can change a timeline, and
 devices that were separated return to one clock and one state when they
 can communicate again.  The protocol does not depend on a particular
-lower layer; this document defines its use over the ta-link transport
-and over UDP.  It defines no encryption or authentication. 
+lower layer; this document defines its use over UDP, over
+lines between two devices, and over simple radio systems.  It defines no encryption or authentication. 
     " name="description">
 <meta content="xml2rfc 3.31.0" name="generator">
 <meta content="timeline" name="keyword">
@@ -1271,8 +1271,8 @@ which speed it advances, together with at most one change that takes
 effect at a stated time.  Any device can change a timeline, and
 devices that were separated return to one clock and one state when they
 can communicate again.  The protocol does not depend on a particular
-lower layer; this document defines its use over the ta-link transport
-and over UDP.  It defines no encryption or authentication.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+lower layer; this document defines its use over UDP, over
+lines between two devices, and over simple radio systems.  It defines no encryption or authentication.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <div id="status-of-memo">
 <section id="section-boilerplate.1">
@@ -1421,13 +1421,16 @@ and over UDP.  It defines no encryption or authentication.<a href="#section-abst
             <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-use-over-specific-lower-lay" class="internal xref">Use over Specific Lower Layers</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
-                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-ta-link" class="internal xref">ta-link</a></p>
+                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-udp" class="internal xref">UDP</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2">
-                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-udp" class="internal xref">UDP</a></p>
+                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-lines-between-two-devices" class="internal xref">Lines Between Two Devices</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.3">
-                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-other-lower-layers" class="internal xref">Other Lower Layers</a></p>
+                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-connectionless-radio" class="internal xref">Connectionless Radio</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.4">
+                <p id="section-toc.1-1.8.2.4.1"><a href="#section-8.4" class="auto internal xref">8.4</a>.  <a href="#name-other-lower-layers" class="internal xref">Other Lower Layers</a></p>
 </li>
             </ul>
 </li>
@@ -1526,12 +1529,14 @@ of this specification.<a href="#section-1-7" class="pilcrow">¶</a></p>
 <p id="section-1.1-1">ta-lslt is meant for one place, such as a room, a stage, or a building.  It is not meant
 for wide-area networks.<a href="#section-1.1-1" class="pilcrow">¶</a></p>
 <p id="section-1.1-2">It connects devices, not the parts of a device.  What matters is not the kind of
-connection but what is at its ends: two devices that are started, stopped, and fail
-independently, and that each have their own clock.  Two such devices can use
-any connection that meets <a href="#lower" class="auto internal xref">Section 2</a>, including a serial line.  Processors inside one
-product, connected for example by I2C, SPI, or an internal serial line, form one device in the
-sense of this document.  One of them takes part in the protocol, and how the
-others obtain the time from it is not covered here.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
+connection but what is at its ends: each has its own clock, and each is
+started, stopped, and fails independently.  Such devices can use any connection that
+meets <a href="#lower" class="auto internal xref">Section 2</a>.  This includes an asynchronous serial line (UART), where each end
+relies on its own clock.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
+<p id="section-1.1-3">Buses such as I2C and SPI are not considered.  On them, one side supplies the clock for the transfer and
+decides when the other may speak, so there is little to agree on, and a
+device cannot send at its own pace.  They usually connect the parts of one product, which is one device
+in the sense of this document.  How time is distributed inside a device is not covered here.<a href="#section-1.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="recovery">
@@ -2591,74 +2596,106 @@ document.<a href="#section-7-4" class="pilcrow">¶</a></p>
       <h2 id="name-use-over-specific-lower-lay">
 <a href="#section-8" class="section-number selfRef">8. </a><a href="#name-use-over-specific-lower-lay" class="section-name selfRef">Use over Specific Lower Layers</a>
       </h2>
-<div id="over-talink">
-<section id="section-8.1">
-        <h3 id="name-ta-link">
-<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-ta-link" class="section-name selfRef">ta-link</a>
-        </h3>
-<p id="section-8.1-1">Messages are sent as unacknowledged broadcast data of ta-link
-<span>[<a href="#TALINK" class="cite xref">TALINK</a>]</span>.  The contents are exactly the ta-lslt message.  Other users of the same
-network can be told apart by the first four octets.  The receive time
-is the time that ta-link reports.<a href="#section-8.1-1" class="pilcrow">¶</a></p>
-</section>
-</div>
 <div id="over-udp">
-<section id="section-8.2">
+<section id="section-8.1">
         <h3 id="name-udp">
-<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-udp" class="section-name selfRef">UDP</a>
+<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-udp" class="section-name selfRef">UDP</a>
         </h3>
-<p id="section-8.2-1">Each UDP <span>[<a href="#RFC768" class="cite xref">RFC768</a>]</span> datagram carries one message.<a href="#section-8.2-1" class="pilcrow">¶</a></p>
+<p id="section-8.1-1">Each UDP <span>[<a href="#RFC768" class="cite xref">RFC768</a>]</span> datagram carries one message.<a href="#section-8.1-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-8.2-2.1">
-            <p id="section-8.2-2.1.1">Messages are sent to a multicast group with a TTL or hop limit of 1.
+<li class="normal" id="section-8.1-2.1">
+            <p id="section-8.1-2.1.1">Messages are sent to a multicast group with a TTL or hop limit of 1.
 The groups are 239.255.76.84 for IPv4 <span>[<a href="#RFC1112" class="cite xref">RFC1112</a>]</span> and ff12::9a4c:5354 for IPv6
 <span>[<a href="#RFC4291" class="cite xref">RFC4291</a>]</span>.  They are taken from ranges that need no
 assignment: the IPv4 Local Scope <span>[<a href="#RFC2365" class="cite xref">RFC2365</a>]</span>, and link-local transient addresses
-with a group ID in the range for dynamic allocation <span>[<a href="#RFC3307" class="cite xref">RFC3307</a>]</span>.<a href="#section-8.2-2.1.1" class="pilcrow">¶</a></p>
+with a group ID in the range for dynamic allocation <span>[<a href="#RFC3307" class="cite xref">RFC3307</a>]</span>.<a href="#section-8.1-2.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-8.2-2.2">
-            <p id="section-8.2-2.2.1">The port is to be assigned (<a href="#iana" class="auto internal xref">Section 13</a>).  Until then, 57684 is used for
+          <li class="normal" id="section-8.1-2.2">
+            <p id="section-8.1-2.2.1">The port is to be assigned (<a href="#iana" class="auto internal xref">Section 13</a>).  Until then, 57684 is used for
 experiments only.  This number is in the range of dynamic ports, which must not be used to
 identify a service <span>[<a href="#RFC6335" class="cite xref">RFC6335</a>]</span>, so products <span class="bcp14">MUST NOT</span> rely on it.  An implementation <span class="bcp14">SHOULD</span> allow
-the port to be configured; all devices of a group use the same one.<a href="#section-8.2-2.2.1" class="pilcrow">¶</a></p>
+the port to be configured; all devices of a group use the same one.<a href="#section-8.1-2.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-8.2-2.3">
-            <p id="section-8.2-2.3.1">An implementation <span class="bcp14">MUST</span> support IPv4 and <span class="bcp14">MAY</span> support IPv6.  IPv4 and IPv6 are separate
+          <li class="normal" id="section-8.1-2.3">
+            <p id="section-8.1-2.3.1">An implementation <span class="bcp14">MUST</span> support IPv4 and <span class="bcp14">MAY</span> support IPv6.  IPv4 and IPv6 are separate
 links, as are different network interfaces.  A device that uses both connects devices that use only
-one of them.<a href="#section-8.2-2.3.1" class="pilcrow">¶</a></p>
+one of them.<a href="#section-8.1-2.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-8.2-2.4">
-            <p id="section-8.2-2.4.1">The receiving socket accepts datagrams sent to the group.  Messages
+          <li class="normal" id="section-8.1-2.4">
+            <p id="section-8.1-2.4.1">The receiving socket accepts datagrams sent to the group.  Messages
 are sent from a second socket.  A device discards its own messages by
-comparing the source address and port with those of its second socket.<a href="#section-8.2-2.4.1" class="pilcrow">¶</a></p>
+comparing the source address and port with those of its second socket.<a href="#section-8.1-2.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-8.2-2.5">
-            <p id="section-8.2-2.5.1">Each ANNOUNCE message, and each TIMELINE message with which a device
+          <li class="normal" id="section-8.1-2.5">
+            <p id="section-8.1-2.5.1">Each ANNOUNCE message, and each TIMELINE message with which a device
 sends a state that it has created, is additionally sent, with the same contents and also with a
 TTL or hop limit of 1, to the source address and port of each device of the
 same group heard on that link within the last 10 seconds, for up to 32 devices.
 It <span class="bcp14">MUST NOT</span> be sent to an address outside the network of the interface.
-These copies are accepted on the second socket.<a href="#section-8.2-2.5.1" class="pilcrow">¶</a></p>
+These copies are accepted on the second socket.<a href="#section-8.1-2.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-8.2-3">The additional copies are needed because wireless access points commonly
+<p id="section-8.1-3">The additional copies are needed because wireless access points commonly
 hold multicast traffic until a beacon <span>[<a href="#RFC9119" class="cite xref">RFC9119</a>]</span>; in the measurements of <a href="#status" class="auto internal xref">Section 10</a>, it
 arrived after 0.1 seconds in the median and 0.2 seconds or more at worst.  The
-copy that arrives first is used, the other is recognized as repeated.<a href="#section-8.2-3" class="pilcrow">¶</a></p>
-<p id="section-8.2-4">A device <span class="bcp14">MUST NOT</span> send a datagram as a reply to a datagram.  The copies are
+copy that arrives first is used, the other is recognized as repeated.<a href="#section-8.1-3" class="pilcrow">¶</a></p>
+<p id="section-8.1-4">A device <span class="bcp14">MUST NOT</span> send a datagram as a reply to a datagram.  The copies are
 the same message at the same time to all known devices; none of them is
-chosen as a partner, and none is expected to answer.<a href="#section-8.2-4" class="pilcrow">¶</a></p>
+chosen as a partner, and none is expected to answer.<a href="#section-8.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="over-line">
+<section id="section-8.2">
+        <h3 id="name-lines-between-two-devices">
+<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-lines-between-two-devices" class="section-name selfRef">Lines Between Two Devices</a>
+        </h3>
+<p id="section-8.2-1">This applies to connections that carry a stream of octets in both directions
+between two devices: asynchronous serial lines, and USB devices that appear as a serial port.<a href="#section-8.2-1" class="pilcrow">¶</a></p>
+<p id="section-8.2-2">Each message is sent as one frame:<a href="#section-8.2-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-8.2-3.1">
+            <p id="section-8.2-3.1.1">a CRC-16 of the message is appended, most significant octet first (polynomial 0x1021, start value 0xFFFF, not
+reflected, no final exclusive-or);<a href="#section-8.2-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-8.2-3.2">
+            <p id="section-8.2-3.2.1">the result is encoded with Consistent Overhead Byte Stuffing <span>[<a href="#COBS" class="cite xref">COBS</a>]</span>, which removes all zero octets; and<a href="#section-8.2-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-8.2-3.3">
+            <p id="section-8.2-3.3.1">one zero octet is sent before and one after it.<a href="#section-8.2-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-8.2-4">A receiver discards everything between two zero octets that is not a valid
+frame.  The line can therefore also carry other data, such as text, as long as it contains no zero octet.
+The Receive Time is the arrival of the first octet of the frame, not of the last one,
+because the transmission of a message can take several milliseconds on a slow line.<a href="#section-8.2-4" class="pilcrow">¶</a></p>
+<p id="section-8.2-5">A device with several lines has one link for each.<a href="#section-8.2-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="over-radio">
+<section id="section-8.3">
+        <h3 id="name-connectionless-radio">
+<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-connectionless-radio" class="section-name selfRef">Connectionless Radio</a>
+        </h3>
+<p id="section-8.3-1">Many simple radio systems can send a small message to all devices in range,
+without a connection and without an access point.  A
+message is sent as such a broadcast; its contents are exactly the ta-lslt message.
+Acknowledgement and retransmission by the radio system are not needed.<a href="#section-8.3-1" class="pilcrow">¶</a></p>
+<p id="section-8.3-2">Examples are ta-link <span>[<a href="#TALINK" class="cite xref">TALINK</a>]</span> and ESP-NOW <span>[<a href="#ESPNOW" class="cite xref">ESPNOW</a>]</span>.  If a system cannot carry 140 octets, a device sends fewer
+records in ANNOUNCE messages.  A system has to carry at least 108
+octets for TIMELINE messages.  All devices of a link have to use the same channel.<a href="#section-8.3-2" class="pilcrow">¶</a></p>
+<p id="section-8.3-3">If other protocols use the same radio system, ta-lslt messages are told apart by the
+first four octets.<a href="#section-8.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="other-lower-layers">
-<section id="section-8.3">
+<section id="section-8.4">
         <h3 id="name-other-lower-layers">
-<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-other-lower-layers" class="section-name selfRef">Other Lower Layers</a>
+<a href="#section-8.4" class="section-number selfRef">8.4. </a><a href="#name-other-lower-layers" class="section-name selfRef">Other Lower Layers</a>
         </h3>
-<p id="section-8.3-1">Any lower layer that meets <a href="#lower" class="auto internal xref">Section 2</a> can be used.  Its specification
+<p id="section-8.4-1">Any lower layer that meets <a href="#lower" class="auto internal xref">Section 2</a> can be used.  Its specification
 states how messages are delimited.  Where a lower layer
 already identifies the protocol and its rules do not allow
-the use of the first four octets, its specification can omit them.<a href="#section-8.3-1" class="pilcrow">¶</a></p>
+the use of the first four octets, its specification can omit them.<a href="#section-8.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2807,10 +2844,17 @@ option: 0.03 ms in the median and 0.3 ms at most.  Without the fixed value
 of <a href="#sending" class="auto internal xref">Section 5.1</a>, 0.05 to 0.1 ms in the median.<a href="#section-10-3.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-3.7">
-          <p id="section-10-3.7.1">Two computers through a wireless access point, two instances on
+          <p id="section-10-3.7.1">Three networks as one: two computers and a single-board computer over UDP and Wi-Fi, a microcontroller on
+the USB port of one of them, and two more microcontrollers behind it over ESP-NOW, with the
+implementation without the option.  Differences between the wireless microcontrollers and a
+computer were 0.3 to 0.6 ms in the median and at most 0.9 ms.  When the clock of one microcontroller was moved and the memory
+of another was damaged, the clocks of the computers did not move.<a href="#section-10-3.7.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-10-3.8">
+          <p id="section-10-3.8.1">Two computers through a wireless access point, two instances on
 each: differences of 0.3 to 0.8 ms in the median and at most 1.4 ms(*).
 Changes arrived in 3 to 8 ms.  With an earlier version and multicast
-only, the instances did not come together within 74 seconds.<a href="#section-10-3.7.1" class="pilcrow">¶</a></p>
+only, the instances did not come together within 74 seconds.<a href="#section-10-3.8.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="section-10-4">Not implemented: taking a Group Name by INVITE, and random Device
@@ -2901,9 +2945,17 @@ the Organization identifier, not by IANA.<a href="#section-13-1" class="pilcrow"
 <a href="#section-14.2" class="section-number selfRef">14.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="COBS">[COBS]</dt>
+        <dd>
+<span class="refAuthor">Cheshire, S.</span> and <span class="refAuthor">M. Baker</span>, <span class="refTitle">"Consistent Overhead Byte Stuffing"</span>, <span class="seriesInfo">IEEE/ACM Transactions on Networking, vol. 7, no. 2, pp. 159-172</span>, <time datetime="1999" class="refDate">1999</time>. </dd>
+<dd class="break"></dd>
 <dt id="DVB-CSS">[DVB-CSS]</dt>
         <dd>
 <span class="refAuthor">ETSI</span>, <span class="refTitle">"Digital Video Broadcasting (DVB); Companion Screens and Streams; Part 2: Content Identification and Media Synchronization"</span>, <span class="seriesInfo">ETSI TS 103 286-2 V1.3.1</span>, <time datetime="2022-01" class="refDate">January 2022</time>. </dd>
+<dd class="break"></dd>
+<dt id="ESPNOW">[ESPNOW]</dt>
+        <dd>
+<span class="refAuthor">Espressif Systems</span>, <span class="refTitle">"ESP-NOW"</span>, <span>n.d.</span>, <span>&lt;<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html">https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="FTSP">[FTSP]</dt>
         <dd>
@@ -3069,34 +3121,38 @@ change.<a href="#appendix-B-2.7.1" class="pilcrow">¶</a></p>
 <p id="appendix-C-1">This section is to be removed before publishing as an RFC.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-C-2.1">
-          <p id="appendix-C-2.1.1">0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.1.1">0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.
+Defined the use over lines between two devices and over connectionless radio.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.2">
-          <p id="appendix-C-2.2.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.2.1">0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.3">
-          <p id="appendix-C-2.3.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.3.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.4">
-          <p id="appendix-C-2.4.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.4.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.5">
-          <p id="appendix-C-2.5.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
-longer matters.  A device whose own clock has moved returns to the others, and the
-others do not follow it.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.5.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.6">
-          <p id="appendix-C-2.6.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.6.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
+longer matters.  A device whose own clock has moved returns to the others, and the
+others do not follow it.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.7">
-          <p id="appendix-C-2.7.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
+          <p id="appendix-C-2.7.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-C-2.8">
+          <p id="appendix-C-2.8.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
 Stage, and the Hops.
 Passing on no longer depends on what others have sent.  Regular
 TIMELINE messages are sent at a fixed rate per device.  Corrected and
-extended the comparison with existing work.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
+extended the comparison with existing work.<a href="#appendix-C-2.8.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-2.8">
-          <p id="appendix-C-2.8.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.8.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.9">
+          <p id="appendix-C-2.9.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.9.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>

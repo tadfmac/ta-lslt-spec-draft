@@ -21,9 +21,9 @@ Abstract
    takes effect at a stated time.  Any device can change a timeline, and
    devices that were separated return to one clock and one state when
    they can communicate again.  The protocol does not depend on a
-   particular lower layer; this document defines its use over the ta-
-   link transport and over UDP.  It defines no encryption or
-   authentication.
+   particular lower layer; this document defines its use over UDP, over
+   lines between two devices, and over simple radio systems.  It defines
+   no encryption or authentication.
 
 Status of This Memo
 
@@ -97,15 +97,15 @@ Table of Contents
      6.7.  Forgetting  . . . . . . . . . . . . . . . . . . . . . . .  18
    7.  Interface to the Application  . . . . . . . . . . . . . . . .  18
    8.  Use over Specific Lower Layers  . . . . . . . . . . . . . . .  19
-     8.1.  ta-link . . . . . . . . . . . . . . . . . . . . . . . . .  19
-     8.2.  UDP . . . . . . . . . . . . . . . . . . . . . . . . . . .  19
-     8.3.  Other Lower Layers  . . . . . . . . . . . . . . . . . . .  20
-   9.  Constants . . . . . . . . . . . . . . . . . . . . . . . . . .  20
-   10. Implementation Status . . . . . . . . . . . . . . . . . . . .  22
-   11. Security Considerations . . . . . . . . . . . . . . . . . . .  23
-   12. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  23
-   13. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  23
-   14. References  . . . . . . . . . . . . . . . . . . . . . . . . .  23
+     8.1.  UDP . . . . . . . . . . . . . . . . . . . . . . . . . . .  19
+     8.2.  Lines Between Two Devices . . . . . . . . . . . . . . . .  20
+     8.3.  Connectionless Radio  . . . . . . . . . . . . . . . . . .  20
+     8.4.  Other Lower Layers  . . . . . . . . . . . . . . . . . . .  21
+   9.  Constants . . . . . . . . . . . . . . . . . . . . . . . . . .  21
+   10. Implementation Status . . . . . . . . . . . . . . . . . . . .  23
+   11. Security Considerations . . . . . . . . . . . . . . . . . . .  24
+   12. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  25
+   13. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  25
 
 
 
@@ -114,13 +114,14 @@ Kodama                     Expires 2 July 2027                  [Page 2]
 Internet-Draft                   ta-lslt                   December 2026
 
 
-     14.1.  Normative References . . . . . . . . . . . . . . . . . .  23
-     14.2.  Informative References . . . . . . . . . . . . . . . . .  24
-   Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  26
-   Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  27
-   Appendix C.  Change Log . . . . . . . . . . . . . . . . . . . . .  27
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  28
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  28
+   14. References  . . . . . . . . . . . . . . . . . . . . . . . . .  25
+     14.1.  Normative References . . . . . . . . . . . . . . . . . .  25
+     14.2.  Informative References . . . . . . . . . . . . . . . . .  25
+   Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  28
+   Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  28
+   Appendix C.  Change Log . . . . . . . . . . . . . . . . . . . . .  29
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  29
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  30
 
 1.  Introduction
 
@@ -164,7 +165,6 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-
 Kodama                     Expires 2 July 2027                  [Page 3]
 
 Internet-Draft                   ta-lslt                   December 2026
@@ -180,14 +180,18 @@ Internet-Draft                   ta-lslt                   December 2026
    building.  It is not meant for wide-area networks.
 
    It connects devices, not the parts of a device.  What matters is not
-   the kind of connection but what is at its ends: two devices that are
-   started, stopped, and fail independently, and that each have their
-   own clock.  Two such devices can use any connection that meets
-   Section 2, including a serial line.  Processors inside one product,
-   connected for example by I2C, SPI, or an internal serial line, form
-   one device in the sense of this document.  One of them takes part in
-   the protocol, and how the others obtain the time from it is not
-   covered here.
+   the kind of connection but what is at its ends: each has its own
+   clock, and each is started, stopped, and fails independently.  Such
+   devices can use any connection that meets Section 2.  This includes
+   an asynchronous serial line (UART), where each end relies on its own
+   clock.
+
+   Buses such as I2C and SPI are not considered.  On them, one side
+   supplies the clock for the transfer and decides when the other may
+   speak, so there is little to agree on, and a device cannot send at
+   its own pace.  They usually connect the parts of one product, which
+   is one device in the sense of this document.  How time is distributed
+   inside a device is not covered here.
 
 1.2.  Recovery Before Prevention
 
@@ -212,10 +216,6 @@ Internet-Draft                   ta-lslt                   December 2026
    damaged state until the next change.  The goal of returning to
    agreement does not cover devices that can only be heard or only hear,
    nor a device whose fault keeps producing new errors.
-
-
-
-
 
 
 
@@ -1015,14 +1015,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 8.  Use over Specific Lower Layers
 
-8.1.  ta-link
-
-   Messages are sent as unacknowledged broadcast data of ta-link
-   [TALINK].  The contents are exactly the ta-lslt message.  Other users
-   of the same network can be told apart by the first four octets.  The
-   receive time is the time that ta-link reports.
-
-8.2.  UDP
+8.1.  UDP
 
    Each UDP [RFC768] datagram carries one message.
 
@@ -1057,6 +1050,13 @@ Internet-Draft                   ta-lslt                   December 2026
       MUST NOT be sent to an address outside the network of the
       interface.  These copies are accepted on the second socket.
 
+   The additional copies are needed because wireless access points
+   commonly hold multicast traffic until a beacon [RFC9119]; in the
+   measurements of Section 10, it arrived after 0.1 seconds in the
+   median and 0.2 seconds or more at worst.  The copy that arrives first
+   is used, the other is recognized as repeated.
+
+
 
 
 
@@ -1066,17 +1066,63 @@ Kodama                     Expires 2 July 2027                 [Page 19]
 Internet-Draft                   ta-lslt                   December 2026
 
 
-   The additional copies are needed because wireless access points
-   commonly hold multicast traffic until a beacon [RFC9119]; in the
-   measurements of Section 10, it arrived after 0.1 seconds in the
-   median and 0.2 seconds or more at worst.  The copy that arrives first
-   is used, the other is recognized as repeated.
-
    A device MUST NOT send a datagram as a reply to a datagram.  The
    copies are the same message at the same time to all known devices;
    none of them is chosen as a partner, and none is expected to answer.
 
-8.3.  Other Lower Layers
+8.2.  Lines Between Two Devices
+
+   This applies to connections that carry a stream of octets in both
+   directions between two devices: asynchronous serial lines, and USB
+   devices that appear as a serial port.
+
+   Each message is sent as one frame:
+
+   *  a CRC-16 of the message is appended, most significant octet first
+      (polynomial 0x1021, start value 0xFFFF, not reflected, no final
+      exclusive-or);
+
+   *  the result is encoded with Consistent Overhead Byte Stuffing
+      [COBS], which removes all zero octets; and
+
+   *  one zero octet is sent before and one after it.
+
+   A receiver discards everything between two zero octets that is not a
+   valid frame.  The line can therefore also carry other data, such as
+   text, as long as it contains no zero octet.  The Receive Time is the
+   arrival of the first octet of the frame, not of the last one, because
+   the transmission of a message can take several milliseconds on a slow
+   line.
+
+   A device with several lines has one link for each.
+
+8.3.  Connectionless Radio
+
+   Many simple radio systems can send a small message to all devices in
+   range, without a connection and without an access point.  A message
+   is sent as such a broadcast; its contents are exactly the ta-lslt
+   message.  Acknowledgement and retransmission by the radio system are
+   not needed.
+
+   Examples are ta-link [TALINK] and ESP-NOW [ESPNOW].  If a system
+   cannot carry 140 octets, a device sends fewer records in ANNOUNCE
+   messages.  A system has to carry at least 108 octets for TIMELINE
+   messages.  All devices of a link have to use the same channel.
+
+   If other protocols use the same radio system, ta-lslt messages are
+   told apart by the first four octets.
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 20]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
+8.4.  Other Lower Layers
 
    Any lower layer that meets Section 2 can be used.  Its specification
    states how messages are delimited.  Where a lower layer already
@@ -1117,7 +1163,17 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 20]
+
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 21]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1173,7 +1229,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 21]
+Kodama                     Expires 2 July 2027                 [Page 22]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1220,19 +1276,34 @@ Internet-Draft                   ta-lslt                   December 2026
       option: 0.03 ms in the median and 0.3 ms at most.  Without the
       fixed value of Section 5.1, 0.05 to 0.1 ms in the median.
 
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 23]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
+   *  Three networks as one: two computers and a single-board computer
+      over UDP and Wi-Fi, a microcontroller on the USB port of one of
+      them, and two more microcontrollers behind it over ESP-NOW, with
+      the implementation without the option.  Differences between the
+      wireless microcontrollers and a computer were 0.3 to 0.6 ms in the
+      median and at most 0.9 ms.  When the clock of one microcontroller
+      was moved and the memory of another was damaged, the clocks of the
+      computers did not move.
+
    *  Two computers through a wireless access point, two instances on
       each: differences of 0.3 to 0.8 ms in the median and at most 1.4
       ms(*).  Changes arrived in 3 to 8 ms.  With an earlier version and
       multicast only, the instances did not come together within 74
       seconds.
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 22]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    Not implemented: taking a Group Name by INVITE, and random Device
    Numbers (the microcontrollers use a hardware address).
@@ -1264,6 +1335,17 @@ Internet-Draft                   ta-lslt                   December 2026
    Messages can be lost, forged, or late, and the protocol gives no
    upper bound for the time until devices agree.
 
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 24]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
 12.  Privacy Considerations
 
    Following [RFC6973]: Device Numbers and Group Names are visible to
@@ -1282,13 +1364,6 @@ Internet-Draft                   ta-lslt                   December 2026
 14.  References
 
 14.1.  Normative References
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 23]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    [RFC1112]  Deering, S., "Host extensions for IP multicasting", STD 5,
               RFC 1112, DOI 10.17487/RFC1112, August 1989,
@@ -1309,9 +1384,27 @@ Internet-Draft                   ta-lslt                   December 2026
 
 14.2.  Informative References
 
+   [COBS]     Cheshire, S. and M. Baker, "Consistent Overhead Byte
+              Stuffing", IEEE/ACM Transactions on Networking, vol. 7,
+              no. 2, pp. 159-172, 1999.
+
    [DVB-CSS]  ETSI, "Digital Video Broadcasting (DVB); Companion Screens
               and Streams; Part 2: Content Identification and Media
               Synchronization", ETSI TS 103 286-2 V1.3.1, January 2022.
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 25]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
+   [ESPNOW]   Espressif Systems, "ESP-NOW", n.d.,
+              <https://docs.espressif.com/projects/esp-
+              idf/en/stable/esp32/api-reference/network/esp_now.html>.
 
    [FTSP]     Maroti, M., Kusy, B., Simon, G., and A. Ledeczi, "The
               Flooding Time Synchronization Protocol", ACM SenSys 2004,
@@ -1339,13 +1432,6 @@ Internet-Draft                   ta-lslt                   December 2026
               music software", Linux Audio Conference 2018, 2018,
               <https://lac.linuxaudio.org/2018/pdf/42-paper.pdf>.
 
-
-
-Kodama                     Expires 2 July 2027                 [Page 24]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    [PISYNC]   Yildirim, K. S., Carli, R., and L. Schenato,
               "Proportional-Integral Clock Synchronization in Wireless
               Sensor Networks", arXiv 1410.8176, 2014.
@@ -1361,6 +1447,16 @@ Internet-Draft                   ta-lslt                   December 2026
    [RFC4291]  Hinden, R. and S. Deering, "IP Version 6 Addressing
               Architecture", RFC 4291, DOI 10.17487/RFC4291, February
               2006, <https://www.rfc-editor.org/rfc/rfc4291>.
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 26]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    [RFC5148]  Clausen, T., Dearlove, C., and B. Adamson, "Jitter
               Considerations in Mobile Ad Hoc Networks (MANETs)",
@@ -1395,13 +1491,6 @@ Internet-Draft                   ta-lslt                   December 2026
               Protocol", RFC 7787, DOI 10.17487/RFC7787, April 2016,
               <https://www.rfc-editor.org/rfc/rfc7787>.
 
-
-
-Kodama                     Expires 2 July 2027                 [Page 25]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    [RFC7942]  Sheffer, Y. and A. Farrel, "Improving Awareness of Running
               Code: The Implementation Status Section", BCP 205,
               RFC 7942, DOI 10.17487/RFC7942, July 2016,
@@ -1415,6 +1504,15 @@ Internet-Draft                   ta-lslt                   December 2026
               Zúñiga, "Multicast Considerations over IEEE 802 Wireless
               Media", RFC 9119, DOI 10.17487/RFC9119, October 2021,
               <https://www.rfc-editor.org/rfc/rfc9119>.
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 27]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    [TALINK]   Kodama, H., "ta-link: A Low-Latency Connectionless
               Transport for Short-Range Radio Links", December 2026,
@@ -1450,14 +1548,6 @@ Appendix A.  Example Messages
    00 00 00 00 00 00 00 00  00 00 00 00 00 1e 84 80
    00 00 00 00 00 00 00 00  00 01 00 00
 
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 26]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
 Appendix B.  Open Issues
 
    This section is to be removed before publishing as an RFC.
@@ -1470,6 +1560,15 @@ Appendix B.  Open Issues
    *  The values of Section 9, in particular with many devices.
 
    *  The cost of additional copies over UDP with many devices.
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 28]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    *  When all devices start at the same time, several clocks are
       created first and then come together.  With an earlier version and
@@ -1485,6 +1584,10 @@ Appendix B.  Open Issues
 Appendix C.  Change Log
 
    This section is to be removed before publishing as an RFC.
+
+   *  0.0.9 (2026-12-30): clarified the scope for serial lines and
+      synchronous buses.  Defined the use over lines between two devices
+      and over connectionless radio.
 
    *  0.0.8 (2026-12-30): rewrote the introduction around different
       kinds of networks; added the scope.
@@ -1503,17 +1606,6 @@ Appendix C.  Change Log
 
    *  0.0.3 (2026-12-29): stated that accuracy is also a goal.
 
-
-
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 27]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    *  0.0.2 (2026-12-29): new message format.  Removed the Clock Number,
       the Stage, and the Hops.  Passing on no longer depends on what
       others have sent.  Regular TIMELINE messages are sent at a fixed
@@ -1526,6 +1618,13 @@ Acknowledgments
 
    This protocol was designed and implemented with the help of an AI
    coding assistant.
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 29]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
 Author's Address
 
@@ -1565,4 +1664,17 @@ Author's Address
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 28]
+
+
+
+
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 30]

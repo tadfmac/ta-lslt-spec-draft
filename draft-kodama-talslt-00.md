@@ -101,6 +101,19 @@ informative:
     seriesinfo:
       "Linux Audio Conference": "2018"
     target: https://lac.linuxaudio.org/2018/pdf/42-paper.pdf
+  ESPNOW:
+    title: "ESP-NOW"
+    author:
+      org: Espressif Systems
+    target: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html
+  COBS:
+    title: "Consistent Overhead Byte Stuffing"
+    author:
+      - name: S. Cheshire
+      - name: M. Baker
+    date: 1999
+    seriesinfo:
+      "IEEE/ACM": "Transactions on Networking, vol. 7, no. 2, pp. 159-172"
   FTSP:
     title: "The Flooding Time Synchronization Protocol"
     author:
@@ -122,8 +135,8 @@ which speed it advances, together with at most one change that takes
 effect at a stated time.  Any device can change a timeline, and
 devices that were separated return to one clock and one state when they
 can communicate again.  The protocol does not depend on a particular
-lower layer; this document defines its use over the ta-link transport
-and over UDP.  It defines no encryption or authentication.
+lower layer; this document defines its use over UDP, over
+lines between two devices, and over simple radio systems.  It defines no encryption or authentication.
 
 --- middle
 
@@ -171,12 +184,15 @@ ta-lslt is meant for one place, such as a room, a stage, or a building.  It is n
 for wide-area networks.
 
 It connects devices, not the parts of a device.  What matters is not the kind of
-connection but what is at its ends: two devices that are started, stopped, and fail
-independently, and that each have their own clock.  Two such devices can use
-any connection that meets {{lower}}, including a serial line.  Processors inside one
-product, connected for example by I2C, SPI, or an internal serial line, form one device in the
-sense of this document.  One of them takes part in the protocol, and how the
-others obtain the time from it is not covered here.
+connection but what is at its ends: each has its own clock, and each is
+started, stopped, and fails independently.  Such devices can use any connection that
+meets {{lower}}.  This includes an asynchronous serial line (UART), where each end
+relies on its own clock.
+
+Buses such as I2C and SPI are not considered.  On them, one side supplies the clock for the transfer and
+decides when the other may speak, so there is little to agree on, and a
+device cannot send at its own pace.  They usually connect the parts of one product, which is one device
+in the sense of this document.  How time is distributed inside a device is not covered here.
 
 ## Recovery Before Prevention {#recovery}
 
@@ -765,13 +781,6 @@ document.
 
 # Use over Specific Lower Layers {#bindings}
 
-## ta-link {#over-talink}
-
-Messages are sent as unacknowledged broadcast data of ta-link
-{{TALINK}}.  The contents are exactly the ta-lslt message.  Other users of the same
-network can be told apart by the first four octets.  The receive time
-is the time that ta-link reports.
-
 ## UDP {#over-udp}
 
 Each UDP {{RFC768}} datagram carries one message.
@@ -806,6 +815,39 @@ copy that arrives first is used, the other is recognized as repeated.
 A device MUST NOT send a datagram as a reply to a datagram.  The copies are
 the same message at the same time to all known devices; none of them is
 chosen as a partner, and none is expected to answer.
+
+## Lines Between Two Devices {#over-line}
+
+This applies to connections that carry a stream of octets in both directions
+between two devices: asynchronous serial lines, and USB devices that appear as a serial port.
+
+Each message is sent as one frame:
+
+* a CRC-16 of the message is appended, most significant octet first (polynomial 0x1021, start value 0xFFFF, not
+  reflected, no final exclusive-or);
+* the result is encoded with Consistent Overhead Byte Stuffing {{COBS}}, which removes all zero octets; and
+* one zero octet is sent before and one after it.
+
+A receiver discards everything between two zero octets that is not a valid
+frame.  The line can therefore also carry other data, such as text, as long as it contains no zero octet.
+The Receive Time is the arrival of the first octet of the frame, not of the last one,
+because the transmission of a message can take several milliseconds on a slow line.
+
+A device with several lines has one link for each.
+
+## Connectionless Radio {#over-radio}
+
+Many simple radio systems can send a small message to all devices in range,
+without a connection and without an access point.  A
+message is sent as such a broadcast; its contents are exactly the ta-lslt message.
+Acknowledgement and retransmission by the radio system are not needed.
+
+Examples are ta-link {{TALINK}} and ESP-NOW {{ESPNOW}}.  If a system cannot carry 140 octets, a device sends fewer
+records in ANNOUNCE messages.  A system has to carry at least 108
+octets for TIMELINE messages.  All devices of a link have to use the same channel.
+
+If other protocols use the same radio system, ta-lslt messages are told apart by the
+first four octets.
 
 ## Other Lower Layers
 
@@ -872,6 +914,11 @@ were obtained with it.
 * Three microcontrollers over ta-link, close together, without the
   option: 0.03 ms in the median and 0.3 ms at most.  Without the fixed value
   of {{sending}}, 0.05 to 0.1 ms in the median.
+* Three networks as one: two computers and a single-board computer over UDP and Wi-Fi, a microcontroller on
+  the USB port of one of them, and two more microcontrollers behind it over ESP-NOW, with the
+  implementation without the option.  Differences between the wireless microcontrollers and a
+  computer were 0.3 to 0.6 ms in the median and at most 0.9 ms.  When the clock of one microcontroller was moved and the memory
+  of another was damaged, the clocks of the computers did not move.
 * Two computers through a wireless access point, two instances on
   each: differences of 0.3 to 0.8 ms in the median and at most 1.4 ms(*).
   Changes arrived in 3 to 8 ms.  With an earlier version and multicast
@@ -968,6 +1015,8 @@ TIMELINE with a next segment: timeline 1 starts in 0.5 seconds at position 0 wit
 # Change Log
 {:removeInRFC="true"}
 
+* 0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.
+  Defined the use over lines between two devices and over connectionless radio.
 * 0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.
 * 0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.
 * 0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.
