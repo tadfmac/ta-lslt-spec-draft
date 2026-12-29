@@ -16,11 +16,11 @@ This is the **editor's copy** of an individual Internet-Draft, written in the IE
 
 | | |
 |---|---|
-| Specification version | 0.0.6 |
+| Specification version | 0.0.7 |
 | Version field in messages | 1 (0x01) |
 | Intended status | Experimental |
 
-The Organization identifier (32:22:E5), the UDP port, and the multicast address are not final. The identifier is for experiments only and must not be used in products.
+The Organization identifier (32:22:E5) and the UDP port (57684) are not final. They are for experiments only and must not be used in products.
 
 There is no published implementation yet.
 
@@ -72,9 +72,9 @@ ta-lslt は、近くにある機器の集まりが、1 つの時計と、その�
 
 ### 状態
 
-個人の Internet-Draft の**編集中の版**で、IETF にはまだ提出していません。頻繁に変わります。版は 0.0.6 です。
+個人の Internet-Draft の**編集中の版**で、IETF にはまだ提出していません。頻繁に変わります。版は 0.0.7 です。
 
-組織の識別子（32:22:E5）、UDP のポート、マルチキャストのアドレスは、最終のものではありません。識別子は実験だけに使い、製品に使ってはいけません。公開している実装は、まだありません。
+組織の識別子（32:22:E5）と UDP のポート（57684）は、最終のものではありません。実験だけに使い、製品に使ってはいけません。公開している実装は、まだありません。
 
 ### 許諾と特許
 

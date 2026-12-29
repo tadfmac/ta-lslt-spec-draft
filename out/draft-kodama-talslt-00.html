@@ -2576,20 +2576,35 @@ is the time that ta-link reports.<a href="#section-8.1-1" class="pilcrow">¶</a>
 <p id="section-8.2-1">Each UDP <span>[<a href="#RFC768" class="cite xref">RFC768</a>]</span> datagram carries one message.<a href="#section-8.2-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-8.2-2.1">
-            <p id="section-8.2-2.1.1">Messages are sent to a multicast group <span>[<a href="#RFC1112" class="cite xref">RFC1112</a>]</span> with a TTL or hop limit of 1.
-Address and port are to be determined (<a href="#open" class="auto internal xref">Appendix B</a>).<a href="#section-8.2-2.1.1" class="pilcrow">¶</a></p>
+            <p id="section-8.2-2.1.1">Messages are sent to a multicast group with a TTL or hop limit of 1.
+The groups are 239.255.76.84 for IPv4 <span>[<a href="#RFC1112" class="cite xref">RFC1112</a>]</span> and ff12::9a4c:5354 for IPv6
+<span>[<a href="#RFC4291" class="cite xref">RFC4291</a>]</span>.  They are taken from ranges that need no
+assignment: the IPv4 Local Scope <span>[<a href="#RFC2365" class="cite xref">RFC2365</a>]</span>, and link-local transient addresses
+with a group ID in the range for dynamic allocation <span>[<a href="#RFC3307" class="cite xref">RFC3307</a>]</span>.<a href="#section-8.2-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-8.2-2.2">
-            <p id="section-8.2-2.2.1">The receiving socket accepts datagrams sent to the group.  Messages
-are sent from a second socket.  A device discards its own messages by
-comparing the source address and port with those of its second socket.<a href="#section-8.2-2.2.1" class="pilcrow">¶</a></p>
+            <p id="section-8.2-2.2.1">The port is to be assigned (<a href="#iana" class="auto internal xref">Section 13</a>).  Until then, 57684 is used for
+experiments only.  This number is in the range of dynamic ports, which must not be used to
+identify a service <span>[<a href="#RFC6335" class="cite xref">RFC6335</a>]</span>, so products <span class="bcp14">MUST NOT</span> rely on it.  An implementation <span class="bcp14">SHOULD</span> allow
+the port to be configured; all devices of a group use the same one.<a href="#section-8.2-2.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-8.2-2.3">
-            <p id="section-8.2-2.3.1">Each ANNOUNCE message, and each TIMELINE message with which a device
+            <p id="section-8.2-2.3.1">An implementation <span class="bcp14">MUST</span> support IPv4 and <span class="bcp14">MAY</span> support IPv6.  IPv4 and IPv6 are separate
+links, as are different network interfaces.  A device that uses both connects devices that use only
+one of them.<a href="#section-8.2-2.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-8.2-2.4">
+            <p id="section-8.2-2.4.1">The receiving socket accepts datagrams sent to the group.  Messages
+are sent from a second socket.  A device discards its own messages by
+comparing the source address and port with those of its second socket.<a href="#section-8.2-2.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-8.2-2.5">
+            <p id="section-8.2-2.5.1">Each ANNOUNCE message, and each TIMELINE message with which a device
 sends a state that it has created, is additionally sent, with the same contents and also with a
 TTL or hop limit of 1, to the source address and port of each device of the
-same group heard within the last 10 seconds, for up to 32 devices.
-These copies are accepted on the second socket.<a href="#section-8.2-2.3.1" class="pilcrow">¶</a></p>
+same group heard on that link within the last 10 seconds, for up to 32 devices.
+It <span class="bcp14">MUST NOT</span> be sent to an address outside the network of the interface.
+These copies are accepted on the second socket.<a href="#section-8.2-2.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-8.2-3">The additional copies are needed because wireless access points commonly
@@ -2806,13 +2821,13 @@ choose a new number at each start.  Group Names <span class="bcp14">SHOULD NOT</
 contain personal information.<a href="#section-12-1" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="iana-considerations">
+<div id="iana">
 <section id="section-13">
       <h2 id="name-iana-considerations">
 <a href="#section-13" class="section-number selfRef">13. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
-<p id="section-13-1">A UDP port number and a multicast address will be requested before
-publication as an RFC.  Protocol Number 0x02 is assigned by the holder of
+<p id="section-13-1">A UDP port number from the range of User Ports, with a service name, will be requested
+before publication as an RFC.  No multicast address is requested.  Protocol Number 0x02 is assigned by the holder of
 the Organization identifier, not by IANA.<a href="#section-13-1" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -2880,6 +2895,18 @@ the Organization identifier, not by IANA.<a href="#section-13-1" class="pilcrow"
         <dd>
 <span class="refAuthor">Yildirim, K. S.</span>, <span class="refAuthor">Carli, R.</span>, and <span class="refAuthor">L. Schenato</span>, <span class="refTitle">"Proportional-Integral Clock Synchronization in Wireless Sensor Networks"</span>, <span class="seriesInfo">arXiv 1410.8176</span>, <time datetime="2014" class="refDate">2014</time>. </dd>
 <dd class="break"></dd>
+<dt id="RFC2365">[RFC2365]</dt>
+        <dd>
+<span class="refAuthor">Meyer, D.</span>, <span class="refTitle">"Administratively Scoped IP Multicast"</span>, <span class="seriesInfo">BCP 23</span>, <span class="seriesInfo">RFC 2365</span>, <span class="seriesInfo">DOI 10.17487/RFC2365</span>, <time datetime="1998-07" class="refDate">July 1998</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2365">https://www.rfc-editor.org/rfc/rfc2365</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC3307">[RFC3307]</dt>
+        <dd>
+<span class="refAuthor">Haberman, B.</span>, <span class="refTitle">"Allocation Guidelines for IPv6 Multicast Addresses"</span>, <span class="seriesInfo">RFC 3307</span>, <span class="seriesInfo">DOI 10.17487/RFC3307</span>, <time datetime="2002-09" class="refDate">September 2002</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3307">https://www.rfc-editor.org/rfc/rfc3307</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC4291">[RFC4291]</dt>
+        <dd>
+<span class="refAuthor">Hinden, R.</span> and <span class="refAuthor">S. Deering</span>, <span class="refTitle">"IP Version 6 Addressing Architecture"</span>, <span class="seriesInfo">RFC 4291</span>, <span class="seriesInfo">DOI 10.17487/RFC4291</span>, <time datetime="2006-02" class="refDate">February 2006</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc4291">https://www.rfc-editor.org/rfc/rfc4291</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC5148">[RFC5148]</dt>
         <dd>
 <span class="refAuthor">Clausen, T.</span>, <span class="refAuthor">Dearlove, C.</span>, and <span class="refAuthor">B. Adamson</span>, <span class="refTitle">"Jitter Considerations in Mobile Ad Hoc Networks (MANETs)"</span>, <span class="seriesInfo">RFC 5148</span>, <span class="seriesInfo">DOI 10.17487/RFC5148</span>, <time datetime="2008-02" class="refDate">February 2008</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5148">https://www.rfc-editor.org/rfc/rfc5148</a>&gt;</span>. </dd>
@@ -2887,6 +2914,10 @@ the Organization identifier, not by IANA.<a href="#section-13-1" class="pilcrow"
 <dt id="RFC5905">[RFC5905]</dt>
         <dd>
 <span class="refAuthor">Mills, D.</span>, <span class="refAuthor">Martin, J., Ed.</span>, <span class="refAuthor">Burbank, J.</span>, and <span class="refAuthor">W. Kasch</span>, <span class="refTitle">"Network Time Protocol Version 4: Protocol and Algorithms Specification"</span>, <span class="seriesInfo">RFC 5905</span>, <span class="seriesInfo">DOI 10.17487/RFC5905</span>, <time datetime="2010-06" class="refDate">June 2010</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5905">https://www.rfc-editor.org/rfc/rfc5905</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6335">[RFC6335]</dt>
+        <dd>
+<span class="refAuthor">Cotton, M.</span>, <span class="refAuthor">Eggert, L.</span>, <span class="refAuthor">Touch, J.</span>, <span class="refAuthor">Westerlund, M.</span>, and <span class="refAuthor">S. Cheshire</span>, <span class="refTitle">"Internet Assigned Numbers Authority (IANA) Procedures for the Management of the Service Name and Transport Protocol Port Number Registry"</span>, <span class="seriesInfo">BCP 165</span>, <span class="seriesInfo">RFC 6335</span>, <span class="seriesInfo">DOI 10.17487/RFC6335</span>, <time datetime="2011-08" class="refDate">August 2011</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6335">https://www.rfc-editor.org/rfc/rfc6335</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC6973">[RFC6973]</dt>
         <dd>
@@ -2964,7 +2995,7 @@ ff c2 f7 00 00 00 00 00  00 00 00 b2 55 66 77 01
 <p id="appendix-B-1">This section is to be removed before publishing as an RFC.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-B-2.1">
-          <p id="appendix-B-2.1.1">UDP port number and multicast addresses, and the rules for IPv6.<a href="#appendix-B-2.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-2.1.1">The UDP port number.  IPv6 has been tested only within one computer.<a href="#appendix-B-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.2">
           <p id="appendix-B-2.2.1">The final Organization identifier.<a href="#appendix-B-2.2.1" class="pilcrow">¶</a></p>
@@ -3000,28 +3031,31 @@ change.<a href="#appendix-B-2.7.1" class="pilcrow">¶</a></p>
 <p id="appendix-C-1">This section is to be removed before publishing as an RFC.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-C-2.1">
-          <p id="appendix-C-2.1.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.1.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.2">
-          <p id="appendix-C-2.2.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.2.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.3">
-          <p id="appendix-C-2.3.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
-longer matters.  A device whose own clock has moved returns to the others, and the
-others do not follow it.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.3.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.4">
-          <p id="appendix-C-2.4.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.4.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
+longer matters.  A device whose own clock has moved returns to the others, and the
+others do not follow it.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.5">
-          <p id="appendix-C-2.5.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
+          <p id="appendix-C-2.5.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-C-2.6">
+          <p id="appendix-C-2.6.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
 Stage, and the Hops.
 Passing on no longer depends on what others have sent.  Regular
 TIMELINE messages are sent at a fixed rate per device.  Corrected and
-extended the comparison with existing work.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
+extended the comparison with existing work.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-2.6">
-          <p id="appendix-C-2.6.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.7">
+          <p id="appendix-C-2.7.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>

@@ -98,7 +98,7 @@ Table of Contents
    8.  Use over Specific Lower Layers  . . . . . . . . . . . . . . .  18
      8.1.  ta-link . . . . . . . . . . . . . . . . . . . . . . . . .  18
      8.2.  UDP . . . . . . . . . . . . . . . . . . . . . . . . . . .  18
-     8.3.  Other Lower Layers  . . . . . . . . . . . . . . . . . . .  18
+     8.3.  Other Lower Layers  . . . . . . . . . . . . . . . . . . .  19
    9.  Constants . . . . . . . . . . . . . . . . . . . . . . . . . .  19
    10. Implementation Status . . . . . . . . . . . . . . . . . . . .  21
    11. Security Considerations . . . . . . . . . . . . . . . . . . .  22
@@ -116,10 +116,10 @@ Internet-Draft                   ta-lslt                   December 2026
 
      14.2.  Informative References . . . . . . . . . . . . . . . . .  23
    Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  25
-   Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  25
+   Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  26
    Appendix C.  Change Log . . . . . . . . . . . . . . . . . . . . .  26
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  26
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  26
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  27
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  27
 
 1.  Introduction
 
@@ -970,8 +970,23 @@ Internet-Draft                   ta-lslt                   December 2026
 
    Each UDP [RFC768] datagram carries one message.
 
-   *  Messages are sent to a multicast group [RFC1112] with a TTL or hop
-      limit of 1.  Address and port are to be determined (Appendix B).
+   *  Messages are sent to a multicast group with a TTL or hop limit of
+      1.  The groups are 239.255.76.84 for IPv4 [RFC1112] and
+      ff12::9a4c:5354 for IPv6 [RFC4291].  They are taken from ranges
+      that need no assignment: the IPv4 Local Scope [RFC2365], and link-
+      local transient addresses with a group ID in the range for dynamic
+      allocation [RFC3307].
+
+   *  The port is to be assigned (Section 13).  Until then, 57684 is
+      used for experiments only.  This number is in the range of dynamic
+      ports, which must not be used to identify a service [RFC6335], so
+      products MUST NOT rely on it.  An implementation SHOULD allow the
+      port to be configured; all devices of a group use the same one.
+
+   *  An implementation MUST support IPv4 and MAY support IPv6.  IPv4
+      and IPv6 are separate links, as are different network interfaces.
+      A device that uses both connects devices that use only one of
+      them.
 
    *  The receiving socket accepts datagrams sent to the group.
       Messages are sent from a second socket.  A device discards its own
@@ -982,8 +997,18 @@ Internet-Draft                   ta-lslt                   December 2026
       device sends a state that it has created, is additionally sent,
       with the same contents and also with a TTL or hop limit of 1, to
       the source address and port of each device of the same group heard
-      within the last 10 seconds, for up to 32 devices.  These copies
-      are accepted on the second socket.
+      on that link within the last 10 seconds, for up to 32 devices.  It
+      MUST NOT be sent to an address outside the network of the
+      interface.  These copies are accepted on the second socket.
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 18]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    The additional copies are needed because wireless access points
    commonly hold multicast traffic until a beacon [RFC9119]; in the
@@ -1002,35 +1027,10 @@ Internet-Draft                   ta-lslt                   December 2026
    identifies the protocol and its rules do not allow the use of the
    first four octets, its specification can omit them.
 
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 18]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
 9.  Constants
 
    The values were chosen by simulation and by tests with few devices.
    They may change.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1218,14 +1218,14 @@ Internet-Draft                   ta-lslt                   December 2026
 
 13.  IANA Considerations
 
-   A UDP port number and a multicast address will be requested before
-   publication as an RFC.  Protocol Number 0x02 is assigned by the
-   holder of the Organization identifier, not by IANA.
+   A UDP port number from the range of User Ports, with a service name,
+   will be requested before publication as an RFC.  No multicast address
+   is requested.  Protocol Number 0x02 is assigned by the holder of the
+   Organization identifier, not by IANA.
 
 14.  References
 
 14.1.  Normative References
-
 
 
 
@@ -1290,6 +1290,18 @@ Kodama                     Expires 2 July 2027                 [Page 23]
 Internet-Draft                   ta-lslt                   December 2026
 
 
+   [RFC2365]  Meyer, D., "Administratively Scoped IP Multicast", BCP 23,
+              RFC 2365, DOI 10.17487/RFC2365, July 1998,
+              <https://www.rfc-editor.org/rfc/rfc2365>.
+
+   [RFC3307]  Haberman, B., "Allocation Guidelines for IPv6 Multicast
+              Addresses", RFC 3307, DOI 10.17487/RFC3307, September
+              2002, <https://www.rfc-editor.org/rfc/rfc3307>.
+
+   [RFC4291]  Hinden, R. and S. Deering, "IP Version 6 Addressing
+              Architecture", RFC 4291, DOI 10.17487/RFC4291, February
+              2006, <https://www.rfc-editor.org/rfc/rfc4291>.
+
    [RFC5148]  Clausen, T., Dearlove, C., and B. Adamson, "Jitter
               Considerations in Mobile Ad Hoc Networks (MANETs)",
               RFC 5148, DOI 10.17487/RFC5148, February 2008,
@@ -1299,6 +1311,13 @@ Internet-Draft                   ta-lslt                   December 2026
               "Network Time Protocol Version 4: Protocol and Algorithms
               Specification", RFC 5905, DOI 10.17487/RFC5905, June 2010,
               <https://www.rfc-editor.org/rfc/rfc5905>.
+
+   [RFC6335]  Cotton, M., Eggert, L., Touch, J., Westerlund, M., and S.
+              Cheshire, "Internet Assigned Numbers Authority (IANA)
+              Procedures for the Management of the Service Name and
+              Transport Protocol Port Number Registry", BCP 165,
+              RFC 6335, DOI 10.17487/RFC6335, August 2011,
+              <https://www.rfc-editor.org/rfc/rfc6335>.
 
    [RFC6973]  Cooper, A., Tschofenig, H., Aboba, B., Peterson, J.,
               Morris, J., Hansen, M., and R. Smith, "Privacy
@@ -1315,6 +1334,17 @@ Internet-Draft                   ta-lslt                   December 2026
    [RFC7787]  Stenberg, M. and S. Barth, "Distributed Node Consensus
               Protocol", RFC 7787, DOI 10.17487/RFC7787, April 2016,
               <https://www.rfc-editor.org/rfc/rfc7787>.
+
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 24]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    [RFC7942]  Sheffer, Y. and A. Farrel, "Improving Awareness of Running
               Code: The Implementation Status Section", BCP 205,
@@ -1338,13 +1368,6 @@ Internet-Draft                   ta-lslt                   December 2026
               December 2024,
               <https://www.w3.org/community/reports/webtiming/CG-FINAL-
               timingobject-20241203/>.
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 24]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
 Appendix A.  Example Messages
 
@@ -1371,11 +1394,20 @@ Appendix A.  Example Messages
    00 00 00 00 00 00 00 00  00 00 00 00 00 1e 84 80
    00 00 00 00 00 00 00 00  00 01 00 00
 
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 25]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
 Appendix B.  Open Issues
 
    This section is to be removed before publishing as an RFC.
 
-   *  UDP port number and multicast addresses, and the rules for IPv6.
+   *  The UDP port number.  IPv6 has been tested only within one
+      computer.
 
    *  The final Organization identifier.
 
@@ -1394,17 +1426,12 @@ Appendix B.  Open Issues
       create a state that is off by the same amount.  All devices agree
       on it until the next change.
 
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 25]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
 Appendix C.  Change Log
 
    This section is to be removed before publishing as an RFC.
+
+   *  0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the
+      UDP port.
 
    *  0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.
 
@@ -1422,6 +1449,14 @@ Appendix C.  Change Log
       others have sent.  Regular TIMELINE messages are sent at a fixed
       rate per device.  Corrected and extended the comparison with
       existing work.
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 26]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    *  0.0.1 (2026-12-29): first draft.  Not submitted.
 
@@ -1453,4 +1488,25 @@ Author's Address
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 26]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 27]

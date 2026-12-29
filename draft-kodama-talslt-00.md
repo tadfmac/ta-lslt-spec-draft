@@ -25,7 +25,11 @@ normative:
 
 informative:
   RFC5905:
+  RFC2365:
+  RFC3307:
+  RFC4291:
   RFC5148:
+  RFC6335:
   RFC6973:
   RFC7272:
   RFC7942:
@@ -738,15 +742,26 @@ is the time that ta-link reports.
 
 Each UDP {{RFC768}} datagram carries one message.
 
-* Messages are sent to a multicast group {{RFC1112}} with a TTL or hop limit of 1.
-  Address and port are to be determined ({{open}}).
+* Messages are sent to a multicast group with a TTL or hop limit of 1.
+  The groups are 239.255.76.84 for IPv4 {{RFC1112}} and ff12::9a4c:5354 for IPv6
+  {{RFC4291}}.  They are taken from ranges that need no
+  assignment: the IPv4 Local Scope {{RFC2365}}, and link-local transient addresses
+  with a group ID in the range for dynamic allocation {{RFC3307}}.
+* The port is to be assigned ({{iana}}).  Until then, 57684 is used for
+  experiments only.  This number is in the range of dynamic ports, which must not be used to
+  identify a service {{RFC6335}}, so products MUST NOT rely on it.  An implementation SHOULD allow
+  the port to be configured; all devices of a group use the same one.
+* An implementation MUST support IPv4 and MAY support IPv6.  IPv4 and IPv6 are separate
+  links, as are different network interfaces.  A device that uses both connects devices that use only
+  one of them.
 * The receiving socket accepts datagrams sent to the group.  Messages
   are sent from a second socket.  A device discards its own messages by
   comparing the source address and port with those of its second socket.
 * Each ANNOUNCE message, and each TIMELINE message with which a device
   sends a state that it has created, is additionally sent, with the same contents and also with a
   TTL or hop limit of 1, to the source address and port of each device of the
-  same group heard within the last 10 seconds, for up to 32 devices.
+  same group heard on that link within the last 10 seconds, for up to 32 devices.
+  It MUST NOT be sent to an address outside the network of the interface.
   These copies are accepted on the second socket.
 
 The additional copies are needed because wireless access points commonly
@@ -865,10 +880,10 @@ recognized at another time and place.  Devices that people carry SHOULD
 choose a new number at each start.  Group Names SHOULD NOT
 contain personal information.
 
-# IANA Considerations
+# IANA Considerations {#iana}
 
-A UDP port number and a multicast address will be requested before
-publication as an RFC.  Protocol Number 0x02 is assigned by the holder of
+A UDP port number from the range of User Ports, with a service name, will be requested
+before publication as an RFC.  No multicast address is requested.  Protocol Number 0x02 is assigned by the holder of
 the Organization identifier, not by IANA.
 
 --- back
@@ -903,7 +918,7 @@ TIMELINE with a next segment: timeline 1 starts in 0.5 seconds at position 0 wit
 # Open Issues {#open}
 {:removeInRFC="true"}
 
-* UDP port number and multicast addresses, and the rules for IPv6.
+* The UDP port number.  IPv6 has been tested only within one computer.
 * The final Organization identifier.
 * The values of {{constants}}, in particular with many devices.
 * The cost of additional copies over UDP with many devices.
@@ -919,6 +934,7 @@ TIMELINE with a next segment: timeline 1 starts in 0.5 seconds at position 0 wit
 # Change Log
 {:removeInRFC="true"}
 
+* 0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.
 * 0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.
 * 0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.
 * 0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
