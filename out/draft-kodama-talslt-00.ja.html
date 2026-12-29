@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="ja" class="Internet-Draft">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>ta-lslt：リーダーのいない、ゆるやかに同期するタイムライン</title>
+<style type="text/css">/*
+
+  NOTE: Changes at the bottom of this file overrides some earlier settings.
+
+  Once the style has stabilized and has been adopted as an official RFC style,
+  this can be consolidated so that style settings occur only in one place, but
+  for now the contents of this file consists first of the initial CSS work as
+  provided to the RFC Formatter (xml2rfc) work, followed by itemized and
+  commented changes found necessary during the development of the v3
+  formatters.
+
+*/
+
+/* fonts */
+@import url('https://static.ietf.org/fonts/noto-sans/import.css'); /* Sans-serif */
+@import url('https://static.ietf.org/fonts/noto-serif/import.css'); /* Serif (print) */
+@import url('https://static.ietf.org/fonts/roboto-mono/import.css'); /* Monospace */
+
+:root {
+  --font-sans: 'Noto Sans', Arial, Helvetica, sans-serif;
+  --font-serif: 'Noto Serif', 'Times', 'Times New Roman', serif;
+  --font-mono: 'Roboto Mono', Courier, 'Courier New', monospace;
+}
+
+@viewport {
+  zoom: 1.0;
+}
+@-ms-viewport {
+  width: extend-to-zoom;
+  zoom: 1.0;
+}
+/* general and mobile first */
+html {
+}
+body {
+  max-width: 90%;
+  margin: 1.5em auto;
+  color: #222;
+  background-color: #fff;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  overflow-wrap: break-word;
+}
+.ears {
+  display: none;
+}
+
+/* headings */
+#title, h1, h2, h3, h4, h5, h6 {
+  margin: 1em 0 0.5em;
+  font-weight: bold;
+  line-height: 1.3;
+}
+#title {
+  clear: both;
+  border-bottom: 1px solid #ddd;
+  margin: 0 0 0.5em 0;
+  padding: 1em 0 0.5em;
+}
+.author {
+  padding-bottom: 4px;
+}
+h1 {
+  font-size: 26px;
+  margin: 1em 0;
+}
+h2 {
+  font-size: 22px;
+  margin-top: -20px;  /* provide offset for in-page anchors */
+  padding-top: 33px;
+}
+h3 {
+  font-size: 18px;
+  margin-top: -36px;  /* provide offset for in-page anchors */
+  padding-top: 42px;
+}
+h4 {
+  font-size: 16px;
+  margin-top: -36px;  /* provide offset for in-page anchors */
+  padding-top: 42px;
+}
+h5, h6 {
+  font-size: 14px;
+}
+#n-copyright-notice {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 1em;
+  margin-bottom: 1em;
+}
+/* general structure */
+p {
+  padding: 0;
+  margin: 0 0 1em 0;
+  text-align: left;
+}
+div, span {
+  position: relative;
+}
+div {
+  margin: 0;
+}
+.alignRight.art-text {
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 3px;
+  padding: 1em 1em 0;
+  margin-bottom: 1.5em;
+}
+.alignRight.art-text pre {
+  padding: 0;
+}
+.alignRight {
+  margin: 1em 0;
+}
+.alignRight > *:first-child {
+  border: none;
+  margin: 0;
+  float: right;
+  clear: both;
+}
+.alignRight > *:nth-child(2) {
+  clear: both;
+  display: block;
+  border: none;
+}
+svg {
+  display: block;
+}
+@media print {
+  svg {
+    max-height: 850px;
+    max-width: 660px;
+  }
+}
+svg[font-family~="serif" i], svg [font-family~="serif" i] {
+  font-family: var(--font-serif);
+}
+svg[font-family~="sans-serif" i], svg [font-family~="sans-serif" i] {
+  font-family: var(--font-sans);
+}
+svg[font-family~="monospace" i], svg [font-family~="monospace" i] {
+  font-family: var(--font-mono);
+}
+.alignCenter.art-text {
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 3px;
+  padding: 1em 1em 0;
+  margin-bottom: 1.5em;
+}
+.alignCenter.art-text pre {
+  padding: 0;
+}
+.alignCenter {
+  margin: 1em 0;
+}
+.alignCenter > *:first-child {
+  display: table;
+  border: none;
+  margin: 0 auto;
+}
+
+/* lists */
+ol, ul {
+  padding: 0;
+  margin: 0 0 1em 2em;
+}
+ol ol, ul ul, ol ul, ul ol {
+  margin-left: 1em;
+}
+li {
+  margin: 0 0 0.25em 0;
+}
+.ulCompact li {
+  margin: 0;
+}
+ul.empty, .ulEmpty {
+  list-style-type: none;
+}
+ul.empty li, .ulEmpty li {
+  margin-top: 0.5em;
+}
+ul.ulBare, li.ulBare {
+  margin-left: 0em !important;
+}
+ul.compact, .ulCompact,
+ol.compact, .olCompact {
+  line-height: 100%;
+  margin: 0 0 0 2em;
+}
+
+/* definition lists */
+dl {
+}
+dl > dt {
+  float: left;
+  margin-right: 1em;
+}
+/* 
+dl.nohang > dt {
+  float: none;
+}
+*/
+dl > dd {
+  margin-bottom: .8em;
+  min-height: 1.3em;
+}
+dl.compact > dd, .dlCompact > dd {
+  margin-bottom: 0em;
+}
+dl > dd > dl {
+  margin-top: 0.5em;
+  margin-bottom: 0em;
+}
+
+/* links */
+a {
+  text-decoration: none;
+}
+a[href] {
+  color: #22e; /* Arlen: WCAG 2019 */
+}
+a[href]:hover {
+  background-color: #f2f2f2;
+}
+figcaption a[href],
+a[href].selfRef {
+  color: #222;
+}
+/* XXX probably not this:
+a.selfRef:hover {
+  background-color: transparent;
+  cursor: default;
+} */
+
+/* Figures */
+tt, code, pre {
+  background-color: #f9f9f9;
+  font-family: var(--font-mono);
+}
+pre {
+  border: 1px solid #eee;
+  margin: 0;
+  padding: 1em;
+}
+img {
+  max-width: 100%;
+}
+figure {
+  margin: 0;
+}
+figure blockquote {
+  margin: 0.8em 0.4em 0.4em;
+}
+figcaption {
+  font-style: italic;
+  margin: 0 0 1em 0;
+}
+@media screen {
+  pre {
+    overflow-x: auto;
+    max-width: 100%;
+    max-width: calc(100% - 22px);
+  }
+}
+
+/* aside, blockquote */
+aside, blockquote {
+  margin-left: 0;
+  padding: 1.2em 2em;
+}
+blockquote {
+  background-color: #f9f9f9;
+  color: #111; /* Arlen: WCAG 2019 */
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  margin: 1em 0;
+}
+blockquote > *:last-child {
+  margin-bottom: 0;
+}
+cite {
+  display: block;
+  text-align: right;
+  font-style: italic;
+}
+.xref {
+  overflow-wrap: normal;
+}
+
+/* tables */
+table {
+  width: 100%;
+  margin: 0 0 1em;
+  border-collapse: collapse;
+  border: 1px solid #eee;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5em 0.75em;
+}
+th {
+  text-align: left;
+  background-color: #e9e9e9;
+}
+tr:nth-child(2n+1) > td {
+  background-color: #f5f5f5;
+}
+table caption {
+  font-style: italic;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+table p {
+  /* XXX to avoid bottom margin on table row signifiers. If paragraphs should
+     be allowed within tables more generally, it would be far better to select on a class. */
+  margin: 0;
+}
+
+/* pilcrow */
+a.pilcrow {
+  color: #666; /* Arlen: AHDJ 2019 */
+  text-decoration: none;
+  visibility: hidden;
+  user-select: none;
+  -ms-user-select: none;
+  -o-user-select:none;
+  -moz-user-select: none;
+  -khtml-user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+@media screen {
+  aside:hover > a.pilcrow,
+  p:hover > a.pilcrow,
+  blockquote:hover > a.pilcrow,
+  div:hover > a.pilcrow,
+  li:hover > a.pilcrow,
+  pre:hover > a.pilcrow {
+    visibility: visible;
+  }
+  a.pilcrow:hover {
+    background-color: transparent;
+  }
+}
+
+/* misc */
+hr {
+  border: 0;
+  border-top: 1px solid #eee;
+}
+.bcp14 {
+  font-variant: small-caps;
+}
+
+.role {
+  font-variant: all-small-caps;
+}
+
+/* info block */
+#identifiers {
+  margin: 0;
+  font-size: 0.9em;
+}
+#identifiers dt {
+  width: 3em;
+  clear: left;
+}
+#identifiers dd {
+  float: left;
+  margin-bottom: 0;
+}
+/* Fix PDF info block run off issue */
+@media print {
+  #identifiers dd {
+    max-width: 100%;
+  }
+}
+#identifiers .authors .author {
+  display: inline-block;
+  margin-right: 1.5em;
+}
+#identifiers .authors .org {
+  font-style: italic;
+}
+
+/* The prepared/rendered info at the very bottom of the page */
+.docInfo {
+  color: #666; /* Arlen: WCAG 2019 */
+  font-size: 0.9em;
+  font-style: italic;
+  margin-top: 2em;
+}
+.docInfo .prepared {
+  float: left;
+}
+.docInfo .prepared {
+  float: right;
+}
+
+/* table of contents */
+#toc  {
+  padding: 0.75em 0 2em 0;
+  margin-bottom: 1em;
+}
+nav.toc ul {
+  margin: 0 0.5em 0 0;
+  padding: 0;
+  list-style: none;
+}
+nav.toc li {
+  line-height: 1.3em;
+  margin: 0.75em 0;
+  padding-left: 1.2em;
+  text-indent: -1.2em;
+}
+/* references */
+.references dt {
+  text-align: right;
+  font-weight: bold;
+  min-width: 7em;
+}
+.references dd {
+  margin-left: 8em;
+  overflow: auto;
+}
+
+.refInstance {
+  margin-bottom: 1.25em;
+}
+
+.refSubseries {
+  margin-bottom: 1.25em;
+}
+
+.references .ascii {
+  margin-bottom: 0.25em;
+}
+
+/* index */
+.index ul {
+  margin: 0 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+.index ul ul {
+  margin: 0;
+}
+.index li {
+  margin: 0;
+  text-indent: -2em;
+  padding-left: 2em;
+  padding-bottom: 5px;
+}
+.indexIndex {
+  margin: 0.5em 0 1em;
+}
+.index a {
+  font-weight: 700;
+}
+/* make the index two-column on all but the smallest screens */
+@media (min-width: 600px) {
+  .index ul {
+    -moz-column-count: 2;
+    -moz-column-gap: 20px;
+  }
+  .index ul ul {
+    -moz-column-count: 1;
+    -moz-column-gap: 0;
+  }
+}
+
+/* authors */
+address.vcard {
+  font-style: normal;
+  margin: 1em 0;
+}
+
+address.vcard .nameRole {
+  font-weight: 700;
+  margin-left: 0;
+}
+address.vcard .label {
+  font-family: var(--font-sans);
+  margin: 0.5em 0;
+}
+address.vcard .type {
+  display: none;
+}
+.alternative-contact {
+  margin: 1.5em 0 1em;
+}
+hr.addr {
+  border-top: 1px dashed;
+  margin: 0;
+  color: #ddd;
+  max-width: calc(100% - 16px);
+}
+
+/* temporary notes */
+.rfcEditorRemove::before {
+  position: absolute;
+  top: 0.2em;
+  right: 0.2em;
+  padding: 0.2em;
+  content: "The RFC Editor will remove this note";
+  color: #9e2a00; /* Arlen: WCAG 2019 */
+  background-color: #ffd; /* Arlen: WCAG 2019 */
+}
+.rfcEditorRemove {
+  position: relative;
+  padding-top: 1.8em;
+  background-color: #ffd; /* Arlen: WCAG 2019 */
+  border-radius: 3px;
+}
+.cref {
+  background-color: #ffd; /* Arlen: WCAG 2019 */
+  padding: 2px 4px;
+}
+.crefSource {
+  font-style: italic;
+}
+/* alternative layout for smaller screens */
+@media screen and (max-width: 1023px) {
+  body {
+    padding-top: 2em;
+  }
+  #title {
+    padding: 1em 0;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  h2 {
+    font-size: 20px;
+    margin-top: -18px;  /* provide offset for in-page anchors */
+    padding-top: 38px;
+  }
+  #identifiers dd {
+    max-width: 60%;
+  }
+  #toc {
+    position: fixed;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    padding: 0;
+    margin: 0;
+    background-color: inherit;
+    border-bottom: 1px solid #ccc;
+  }
+  #toc h2 {
+    margin: -1px 0 0 0;
+    padding: 4px 0 4px 6px;
+    padding-right: 1em;
+    min-width: 190px;
+    font-size: 1.1em;
+    text-align: right;
+    background-color: #444;
+    color: white;
+    cursor: pointer;
+  }
+  #toc h2::before { /* css hamburger */
+    float: right;
+    position: relative;
+    width: 1em;
+    height: 1px;
+    left: -164px;
+    margin: 6px 0 0 0;
+    background: white none repeat scroll 0 0;
+    box-shadow: 0 4px 0 0 white, 0 8px 0 0 white;
+    content: "";
+  }
+  #toc nav {
+    display: none;
+    padding: 0.5em 1em 1em;
+    overflow: auto;
+    height: calc(100vh - 48px);
+    border-left: 1px solid #ddd;
+  }
+}
+
+/* alternative layout for wide screens */
+@media screen and (min-width: 1024px) {
+  body {
+    max-width: 724px;
+    margin: 42px auto;
+    padding-left: 1.5em;
+    padding-right: 29em;
+  }
+  #toc {
+    position: fixed;
+    top: 42px;
+    right: 42px;
+    width: 25%;
+    margin: 0;
+    padding: 0 1em;
+    z-index: 1;
+  }
+  #toc h2 {
+    border-top: none;
+    border-bottom: 1px solid #ddd;
+    font-size: 1em;
+    font-weight: normal;
+    margin: 0;
+    padding: 0.25em 1em 1em 0;
+  }
+  #toc nav {
+    display: block;
+    height: calc(90vh - 84px);
+    bottom: 0;
+    padding: 0.5em 0 0;
+    overflow: auto;
+  }
+  img { /* future proofing */
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* pagination */
+@media print {
+  body {
+    width: 100%;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+  #n-copyright-notice {
+    border-bottom: none;
+  }
+  #toc, #n-introduction {
+    page-break-before: always;
+  }
+  #toc {
+    border-top: none;
+    padding-top: 0;
+  }
+  figure, pre {
+    page-break-inside: avoid;
+  }
+  figure {
+    overflow: scroll;
+  }
+  .breakable pre {
+    break-inside: auto;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+  h2+*, h3+*, h4+*, h5+*, h6+* {
+    page-break-before: avoid;
+  }
+  pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 10pt;
+  }
+  table {
+    border: 1px solid #ddd;
+  }
+  td {
+    border-top: 1px solid #ddd;
+  }
+}
+
+/* This is commented out here, as the string-set: doesn't
+   pass W3C validation currently */
+/*
+.ears thead .left {
+  string-set: ears-top-left content();
+}
+
+.ears thead .center {
+  string-set: ears-top-center content();
+}
+
+.ears thead .right {
+  string-set: ears-top-right content();
+}
+
+.ears tfoot .left {
+  string-set: ears-bottom-left content();
+}
+
+.ears tfoot .center {
+  string-set: ears-bottom-center content();
+}
+
+.ears tfoot .right {
+  string-set: ears-bottom-right content();
+}
+*/
+
+@page :first {
+  padding-top: 0;
+  @top-left {
+    content: normal;
+    border: none;
+  }
+  @top-center {
+    content: normal;
+    border: none;
+  }
+  @top-right {
+    content: normal;
+    border: none;
+  }
+}
+
+@page {
+  size: A4;
+  margin-bottom: 45mm;
+  padding-top: 20px;
+  /* The following is commented out here, but set appropriately by in code, as
+     the content depends on the document */
+  /*
+  @top-left {
+    content: 'Internet-Draft';
+    vertical-align: bottom;
+    border-bottom: solid 1px #ccc;
+  }
+  @top-left {
+    content: string(ears-top-left);
+    vertical-align: bottom;
+    border-bottom: solid 1px #ccc;
+  }
+  @top-center {
+    content: string(ears-top-center);
+    vertical-align: bottom;
+    border-bottom: solid 1px #ccc;
+  }
+  @top-right {
+    content: string(ears-top-right);
+    vertical-align: bottom;
+    border-bottom: solid 1px #ccc;
+  }
+  @bottom-left {
+    content: string(ears-bottom-left);
+    vertical-align: top;
+    border-top: solid 1px #ccc;
+  }
+  @bottom-center {
+    content: string(ears-bottom-center);
+    vertical-align: top;
+    border-top: solid 1px #ccc;
+  }
+  @bottom-right {
+      content: '[Page ' counter(page) ']';
+      vertical-align: top;
+      border-top: solid 1px #ccc;
+  }
+  */
+
+}
+
+/* Changes introduced to fix issues found during implementation */
+/* Make sure links are clickable even if overlapped by following H* */
+a {
+  z-index: 2;
+}
+/* Separate body from document info even without intervening H1 */
+section {
+  clear: both;
+}
+
+
+/* Top align author divs, to avoid names without organization dropping level with org names */
+.author {
+  vertical-align: top;
+}
+
+/* Leave room in document info to show Internet-Draft on one line */
+#identifiers dt {
+  width: 8em;
+}
+
+/* Don't waste quite as much whitespace between label and value in doc info */
+#identifiers dd {
+  margin-left: 1em;
+}
+
+/* Give floating toc a background color (needed when it's a div inside section */
+#toc {
+  background-color: white;
+}
+
+/* Make the collapsed ToC header render white on gray also when it's a link */
+@media screen and (max-width: 1023px) {
+  #toc h2 a,
+  #toc h2 a:link,
+  #toc h2 a:focus,
+  #toc h2 a:hover,
+  #toc a.toplink,
+  #toc a.toplink:hover {
+    color: white;
+    background-color: #444;
+    text-decoration: none;
+  }
+}
+
+/* Give the bottom of the ToC some whitespace */
+@media screen and (min-width: 1024px) {
+  #toc {
+    padding: 0 0 1em 1em;
+  }
+}
+
+/* Style section numbers with more space between number and title */
+.section-number {
+  padding-right: 0.5em;
+}
+
+/* prevent monospace from becoming overly large */
+tt, code, pre {
+  font-size: 95%;
+}
+
+/* Fix the height/width aspect for ascii art*/
+.sourcecode pre,
+.art-text pre {
+  line-height: 1.12;
+}
+
+
+/* Add styling for a link in the ToC that points to the top of the document */
+a.toplink {
+  float: right;
+  margin-right: 0.5em;
+}
+
+/* Fix the dl styling to match the RFC 7992 attributes */
+dl > dt,
+dl.dlParallel > dt {
+  float: left;
+  margin-right: 1em;
+}
+dl.dlNewline > dt {
+  float: none;
+}
+
+/* Provide styling for table cell text alignment */
+table td.text-left,
+table th.text-left {
+  text-align: left;
+}
+table td.text-center,
+table th.text-center {
+  text-align: center;
+}
+table td.text-right,
+table th.text-right {
+  text-align: right;
+}
+
+/* Make the alternative author contact information look less like just another
+   author, and group it closer with the primary author contact information */
+.alternative-contact {
+  margin: 0.5em 0 0.25em 0;
+}
+address .non-ascii {
+  margin: 0 0 0 2em;
+}
+
+/* With it being possible to set tables with alignment
+  left, center, and right, { width: 100%; } does not make sense */
+table {
+  width: auto;
+}
+
+/* Avoid reference text that sits in a block with very wide left margin,
+   because of a long floating dt label.*/
+.references dd {
+  overflow: visible;
+}
+
+/* Control caption placement */
+caption {
+  caption-side: bottom;
+}
+
+/* Limit the width of the author address vcard, so names in right-to-left
+   script don't end up on the other side of the page. */
+
+address.vcard {
+  max-width: 30em;
+  margin-right: auto;
+}
+
+/* For address alignment dependent on LTR or RTL scripts */
+address div.left {
+  text-align: left;
+}
+address div.right {
+  text-align: right;
+}
+
+/* Provide table alignment support.  We can't use the alignX classes above
+   since they do unwanted things with caption and other styling. */
+table.right {
+ margin-left: auto;
+ margin-right: 0;
+}
+table.center {
+ margin-left: auto;
+ margin-right: auto;
+}
+table.left {
+ margin-left: 0;
+ margin-right: auto;
+}
+
+/* Give the table caption label the same styling as the figcaption */
+caption a[href] {
+  color: #222;
+}
+
+@media print {
+  .toplink {
+    display: none;
+  }
+
+  /* avoid overwriting the top border line with the ToC header */
+  #toc {
+    padding-top: 1px;
+  }
+
+  /* Avoid page breaks inside dl and author address entries */
+  .vcard {
+    page-break-inside: avoid;
+  }
+
+}
+/* Tweak the bcp14 keyword presentation */
+.bcp14 {
+  font-variant: small-caps;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+/* Tweak the invisible space above H* in order not to overlay links in text above */
+ h2 {
+  margin-top: -18px;  /* provide offset for in-page anchors */
+  padding-top: 31px;
+ }
+ h3 {
+  margin-top: -18px;  /* provide offset for in-page anchors */
+  padding-top: 24px;
+ }
+ h4 {
+  margin-top: -18px;  /* provide offset for in-page anchors */
+  padding-top: 24px;
+ }
+/* Float artwork pilcrow to the right */
+@media screen {
+  .artwork a.pilcrow {
+    display: block;
+    line-height: 0.7;
+    margin-top: 0.15em;
+  }
+}
+/* Make pilcrows on dd visible */
+@media screen {
+  dd:hover > a.pilcrow {
+    visibility: visible;
+  }
+}
+/* Make the placement of figcaption match that of a table's caption
+   by removing the figure's added bottom margin */
+.alignLeft.art-text,
+.alignCenter.art-text,
+.alignRight.art-text {
+   margin-bottom: 0;
+}
+.alignLeft,
+.alignCenter,
+.alignRight {
+  margin: 1em 0 0 0;
+}
+/* In print, the pilcrow won't show on hover, so prevent it from taking up space,
+   possibly even requiring a new line */
+@media print {
+  a.pilcrow {
+    display: none;
+  }
+}
+/* Styling for the external metadata */
+div#external-metadata {
+  background-color: #eee;
+  padding: 0.5em;
+  margin-bottom: 0.5em;
+  display: none;
+}
+div#internal-metadata {
+  padding: 0.5em;                       /* to match the external-metadata padding */
+}
+/* Styling for title RFC Number */
+h1#rfcnum {
+  clear: both;
+  margin: 0 0 -1em;
+  padding: 1em 0 0 0;
+}
+/* Make .olPercent look the same as <ol><li> */
+dl.olPercent > dd {
+  margin-bottom: 0.25em;
+  min-height: initial;
+}
+/* Give aside some styling to set it apart */
+aside {
+  border-left: 1px solid #ddd;
+  margin: 1em 0 1em 2em;
+  padding: 0.2em 2em;
+}
+aside > dl,
+aside > ol,
+aside > ul,
+aside > table,
+aside > p {
+  margin-bottom: 0.5em;
+}
+/* Additional page break settings */
+@media print {
+  figcaption, table caption {
+    page-break-before: avoid;
+  }
+}
+/* Font size adjustments for print */
+@media print {
+  body  { font-size: 10pt;      line-height: normal; max-width: 96%; }
+  h1    { font-size: 1.72em;    padding-top: 1.5em; } /* 1*1.2*1.2*1.2 */
+  h2    { font-size: 1.44em;    padding-top: 1.5em; } /* 1*1.2*1.2 */
+  h3    { font-size: 1.2em;     padding-top: 1.5em; } /* 1*1.2 */
+  h4    { font-size: 1em;       padding-top: 1.5em; }
+  h5, h6 { font-size: 1em;      margin: initial; padding: 0.5em 0 0.3em; }
+}
+/* Sourcecode margin in print, when there's no pilcrow */
+@media print {
+  .artwork,
+  .artwork > pre,
+  .sourcecode {
+    margin-bottom: 1em;
+  }
+}
+/* Avoid narrow tables forcing too narrow table captions, which may render badly */
+table {
+  min-width: 20em;
+}
+/* ol type a */
+ol.type-a { list-style-type: lower-alpha; }
+ol.type-A { list-style-type: upper-alpha; }
+ol.type-i { list-style-type: lower-roman; }
+ol.type-I { list-style-type: upper-roman; }
+/* Apply the print table and row borders in general, on request from the RPC,
+and increase the contrast between border and odd row background slightly */
+table {
+  border: 1px solid #ddd;
+}
+td {
+  border-top: 1px solid #ddd;
+}
+tr {
+  break-inside: avoid;
+}
+tr:nth-child(2n+1) > td {
+  background-color: #f8f8f8;
+}
+/* Use style rules to govern display of the TOC. */
+@media screen and (max-width: 1023px) {
+  #toc nav { display: none; }
+  #toc.active nav { display: block; }
+}
+/* Add support for keepWithNext */
+.keepWithNext {
+  break-after: avoid-page;
+  break-after: avoid-page;
+}
+/* Add support for keepWithPrevious */
+.keepWithPrevious {
+  break-before: avoid-page;
+}
+/* Change the approach to avoiding breaks inside artwork etc. */
+figure, pre, table, .artwork, .sourcecode  {
+  break-before: auto;
+  break-after: auto;
+}
+/* Avoid breaks between <dt> and <dd> */
+dl {
+  break-before: auto;
+  break-inside: auto;
+}
+dt {
+  break-before: auto;
+  break-after: avoid-page;
+}
+dd {
+  break-before: avoid-page;
+  break-after: auto;
+  orphans: 3;
+  widows: 3
+}
+span.break, dd.break {
+  margin-bottom: 0;
+  min-height: 0;
+  break-before: auto;
+  break-inside: auto;
+  break-after: auto;
+}
+/* Undo break-before ToC */
+@media print {
+  #toc {
+    break-before: auto;
+  }
+}
+/* Text in compact lists should not get extra bottom margin space,
+   since that would makes the list not compact */
+ul.compact p, .ulCompact p,
+ol.compact p, .olCompact p {
+ margin: 0;
+}
+/* But the list as a whole needs the extra space at the end */
+section ul.compact,
+section .ulCompact,
+section ol.compact,
+section .olCompact {
+  margin-bottom: 1em;                    /* same as p not within ul.compact etc. */
+}
+/* The tt and code background above interferes with for instance table cell
+   backgrounds.  Changed to something a bit more selective. */
+tt, code {
+  background-color: transparent;
+}
+p tt, p code, li tt, li code, dt tt, dt code {
+  background-color: #f8f8f8;
+}
+/* Tweak the pre margin -- 0px doesn't come out well */
+pre {
+   margin-top: 0.5px;
+}
+/* Tweak the compact list text */
+ul.compact, .ulCompact,
+ol.compact, .olCompact,
+dl.compact, .dlCompact {
+  line-height: normal;
+}
+/* Don't add top margin for nested lists */
+li > ul, li > ol, li > dl,
+dd > ul, dd > ol, dd > dl,
+dl > dd > dl {
+  margin-top: initial;
+}
+/* Elements that should not be rendered on the same line as a <dt> */
+/* This should match the element list in writer.text.TextWriter.render_dl() */
+dd > div.artwork:first-child,
+dd > aside:first-child,
+dd > blockquote:first-child,
+dd > figure:first-child,
+dd > ol:first-child,
+dd > div.sourcecode:first-child,
+dd > table:first-child,
+dd > ul:first-child {
+  clear: left;
+}
+/* fix for weird browser behaviour when <dd/> is empty */
+dt+dd:empty::before{
+  content: "\00a0";
+}
+/* Make paragraph spacing inside <li> smaller than in body text, to fit better within the list */
+li > p {
+  margin-bottom: 0.5em
+}
+/* Don't let p margin spill out from inside list items */
+li > p:last-of-type:only-child {
+  margin-bottom: 0;
+}
+</style>
+<style type="text/css">
+:root {
+  --font-sans: 'Noto Sans', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif;
+  --font-serif: 'Noto Serif', 'Hiragino Mincho ProN', 'Noto Serif JP', 'Yu Mincho', serif;
+  --font-mono: 'Roboto Mono', 'Hiragino Sans', 'Noto Sans Mono CJK JP', monospace;
+}
+body { line-height: 1.75; }
+pre { line-height: 1.4; }
+table { border-collapse: collapse; margin: 1em 0; }
+th, td { border: 1px solid #ccc; padding: 0.3em 0.6em; vertical-align: top; text-align: left; }
+th { background: #f3f3f3; }
+#ja-note { font-size: 0.9em; color: #555; border-left: 4px solid #ccc; padding-left: 0.8em; }
+</style>
+</head>
+<body class="xml2rfc">
+<div id="toc">
+<section id="section-toc.1">
+<a href="#" onclick="scroll(0,0)" class="toplink">&#9650;</a><h2 class="section-title" id="name-table-of-contents">目次</h2>
+<nav class="toc"><div class="toc">
+<ul>
+<li><a href="#s-要旨">要旨</a></li>
+<li><a href="#section-1">1. はじめに</a><ul>
+<li><a href="#section-1.1">1.1. 防ぐより、戻る</a></li>
+<li><a href="#section-1.2">1.2. 既存のものとの関係</a></li>
+<li><a href="#section-1.3">1.3. 要求の言葉</a></li>
+<li><a href="#section-1.4">1.4. 用語</a></li>
+</ul>
+</li>
+<li><a href="#section-2">2. 下位層に求めること</a></li>
+<li><a href="#section-3">3. メッセージの形</a><ul>
+<li><a href="#section-3.1">3.1. 決まりごと</a></li>
+<li><a href="#section-3.2">3.2. 共通の頭</a></li>
+<li><a href="#section-3.3">3.3. 知らせ（ANNOUNCE）</a></li>
+<li><a href="#section-3.4">3.4. 進行（TIMELINE）</a></li>
+</ul>
+</li>
+<li><a href="#section-4">4. グループ</a></li>
+<li><a href="#section-5">5. 時計の合わせ方 1</a><ul>
+<li><a href="#section-5.1">5.1. 送る</a></li>
+<li><a href="#section-5.2">5.2. 加わる</a></li>
+<li><a href="#section-5.3">5.3. 測る</a></li>
+<li><a href="#section-5.4">5.4. 小さな修正</a></li>
+<li><a href="#section-5.5">5.5. 大きな誤差</a></li>
+<li><a href="#section-5.6">5.6. 2 つの時計が出会う</a></li>
+<li><a href="#section-5.7">5.7. ほかの機器を覚える</a></li>
+</ul>
+</li>
+<li><a href="#section-6">6. 進行</a><ul>
+<li><a href="#section-6.1">6.1. 状態と位置</a></li>
+<li><a href="#section-6.2">6.2. 状態の順序</a></li>
+<li><a href="#section-6.3">6.3. 進行を変える</a></li>
+<li><a href="#section-6.4">6.4. 受け取る</a></li>
+<li><a href="#section-6.5">6.5. 従うことと、預かること</a></li>
+<li><a href="#section-6.6">6.6. 送ることと、渡すこと</a></li>
+<li><a href="#section-6.7">6.7. 忘れる</a></li>
+</ul>
+</li>
+<li><a href="#section-7">7. アプリケーションとの境目</a></li>
+<li><a href="#section-8">8. 下位層ごとの使い方</a><ul>
+<li><a href="#section-8.1">8.1. ta-link</a></li>
+<li><a href="#section-8.2">8.2. UDP</a></li>
+<li><a href="#section-8.3">8.3. ほかの下位層</a></li>
+</ul>
+</li>
+<li><a href="#section-9">9. 定数</a></li>
+<li><a href="#section-10">10. 実装の状況</a></li>
+<li><a href="#section-11">11. セキュリティについての考察</a></li>
+<li><a href="#section-12">12. プライバシーについての考察</a></li>
+<li><a href="#section-13">13. IANA についての考察</a></li>
+<li><a href="#section-14">14. 参考文献</a></li>
+<li><a href="#appendix-A">付録 A. メッセージの例</a></li>
+<li><a href="#appendix-B">付録 B. 未決のこと</a></li>
+<li><a href="#appendix-C">付録 C. 変更の履歴</a></li>
+<li><a href="#s-謝辞">謝辞</a></li>
+</ul>
+</div>
+</nav>
+</section>
+</div>
+<p id="ja-note">これは Internet-Draft draft-kodama-talslt-00 の日本語訳（非公式）です。正は英語版（draft-kodama-talslt-00.html）です。</p>
+<h1 id="s-ta-lslt-リーダーのいない-ゆるやかに同期するタイムライン">ta-lslt：リーダーのいない、ゆるやかに同期するタイムライン</h1>
+<p><strong>draft-kodama-talslt-00 の日本語訳（非公式）— 2026-12-29</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原文</td>
+<td><code>draft-kodama-talslt-00.md</code>（英語。kramdown-rfc の原稿。これが正）</td>
+</tr>
+<tr>
+<td>著者</td>
+<td>Hideyuki Kodama（TripArts Music）</td>
+</tr>
+<tr>
+<td>想定する位置付け</td>
+<td>Experimental（実験的）、個人の Internet-Draft（まだ提出していない）</td>
+</tr>
+<tr>
+<td>草案の版</td>
+<td>0.0.6（メッセージの版 1）</td>
+</tr>
+</tbody>
+</table>
+<p>この文書は、草案の原文の日本語訳です。原文と食い違うときは、原文に従います。Internet-Draft の定型の文は訳していません。節の番号は、清書した原文（<code>out/draft-kodama-talslt-00.txt</code>）と同じです。「進行」は原文の timeline、「知らせ」は ANNOUNCE、「預かる」は keep の訳です。</p>
+<hr />
+<h2 id="s-要旨">要旨</h2>
+<p>この文書は ta-lslt を定めます。ta-lslt は、近くにある機器の集まりが、1 つの時計と、その時計の上の任意の数の進行を共有するための、小さなプロトコルです。リーダーも、サーバーも、ネットワークの設備も要りません。進行は、どの共有の時刻にどの位置にあり、どの速さで進むかを表し、決まった時刻に効く変更を 1 つまで持てます。どの機器でも進行を変えられ、離れていた機器は、再び通信できるようになれば、1 つの時計と 1 つの状態に戻ります。このプロトコルは、特定の下位層に依存しません。この文書は、ta-link と UDP の上での使い方を定めます。暗号化と認証は定めません。</p>
+<hr />
+<h2 id="section-1">1. はじめに</h2>
+<p>音、光、映像、動きを一緒に出す機器は、演目の今の位置について合意している必要があります。よくある方法は、1 台が先導してほかが従うか、全部をサーバーにつなぐことです。どちらも、その 1 台やネットワークが止まると働かなくなり、誰かがどの機器を先導役にするかを決める必要があります。</p>
+<p>ta-lslt では、特別な役の機器を置かずに、機器の集まりが時計と進行を共有できます。扱うのは次の 3 つだけです。</p>
+<ul>
+<li>今の時刻に合意する</li>
+<li>それぞれの進行の、今の位置に合意する</li>
+<li>決まった時刻に起きる変更に合意する</li>
+</ul>
+<p>位置が何を意味するか、その位置に来たときに機器が何をするかは、アプリケーションが決めます。このプロトコルは、音声、映像、照明の値、機器の制御を運びません。</p>
+<p>使い方の例は、いくつかの部屋の音と照明が別々の進行に従う設備、テンポを共有する楽器、無人で演目を繰り返す展示です。</p>
+<p>誰でも、費用も会員の資格もなしに、この仕様を実装できます。著者は、この仕様の実装に対して特許の権利を主張しません。</p>
+<h3 id="section-1.1">1.1. 防ぐより、戻る</h3>
+<p>機器は、通信が切れ、再起動し、ときには誤ったデータを持ちます。ta-lslt は、一時的な食い違いをすべて防ごうとはしません。設計の目標は次のとおりです。</p>
+<blockquote>
+<p>機器がどんな状態にあっても、互いに通信できるようになれば、再起動も人の操作もなしに、1 つの時計と、進行ごとに 1 つの状態に戻る。</p>
+</blockquote>
+<p>これは最も優先する目標ですが、唯一の目標ではありません。別々の機器が出す音、光、動きが一緒に感じられるように、共有の時計には、その役割に必要な精度も求めます。そのため 5 章には、機器の間の差を小さく保つ決まりがあります。2 つの目標がぶつかるときは、合意に戻ることを先にします。機器が、自分の精度を守るために、ほかと一緒になることを拒むことはありません。</p>
+<p>直せない誤りもあります。進行の中身が壊れ、その壊れた状態がいちばん新しければ、次の変更まで、全員が壊れた状態を使います。聞こえるだけ、または聞くだけの機器と、故障で誤りを生み続ける機器は、合意に戻る目標の対象外です。</p>
+<h3 id="section-1.2">1.2. 既存のものとの関係</h3>
+<p>このプロトコルの部品は、よく知られたものです。著者が、公開の仕様の形で見つけられなかったのは、リーダーが要らず、IP のネットワークに依存しないプロトコルとしての、その組み合わせです。</p>
+<ul>
+<li>いちばん近いのは Ableton Link [LINK] です。IP のネットワークの上のアプリケーションの間で、リーダーなしに、テンポ、拍、開始と停止を共有します。共通の状態を時刻と拍の直線の関係で表し、どの参加者も変えられます。ta-lslt との違いは、進行がいくつでも持てること、変更が効く前に合意すること、要求と応答を使わずに時計を合わせること、IP に依存しないことです。</li>
+<li>NTP [RFC5905] と PTP [IEEE1588] は時計を合わせます。進行は表しません。5 章の方法は NTP の計算を使います。NTP の対称モードと同じように、両側がそれぞれの間隔で送り、それぞれが自分で差を計算します。</li>
+<li>センサーネットワークで、リーダーなしに、周りへ少しずつ寄せて時計を合わせる方法は、[GTSP] と [PISYNC] にあります。後者は、修正から水晶の速さも学びます。FTSP [FTSP] は、代わりに、選ばれた根を使います。</li>
+<li>[DVB-CSS] は、時計と内容の位置の関係と速さで進行を表し、複数の進行を扱えます。テレビがサーバーになります。</li>
+<li>[RFC7272] は、RTP の流れを受ける機器の間で、再生をそろえます。調整役が報告を集め、設定を返します。</li>
+<li>Timing Object [TIMING] は、位置、速度、加速度、時刻で進行を表します。機器の間のプロトコルは定めていません。</li>
+<li>DNCP [RFC7787] は、6.7 節と同じように、状態と一緒にその経過時間を渡します。</li>
+</ul>
+<h3 id="section-1.3">1.3. 要求の言葉</h3>
+<p>原文の大文字の "MUST" などは、BCP 14 [RFC2119] [RFC8174] のとおりに解釈します。この訳では、MUST を「しなければならない」、MUST NOT を「してはいけない」、SHOULD を「するのがよい」、SHOULD NOT を「しないのがよい」、RECOMMENDED を「勧める」と訳します。</p>
+<h3 id="section-1.4">1.4. 用語</h3>
+<ul>
+<li><strong>機器</strong>：1 つの参加者。機器の番号を持つ。</li>
+<li><strong>自分の時計</strong>：機器の時計で、止まらずに動き、マイクロ秒を数え、直されることがないもの。始まりの値は任意。</li>
+<li><strong>共有の時計</strong>：加わった機器が合意する時計。マイクロ秒。ゼロの位置は任意。</li>
+<li><strong>優先度</strong>：共有の時計に付く乱数。機器が出会ったとき、2 つの時計のどちらを残すかを決める。</li>
+<li><strong>加わった</strong>：共有の時計を持っている。</li>
+<li><strong>グループ</strong>：同じグループの名前を設定された機器。</li>
+<li><strong>つながり</strong>：機器が下位層につながる口の 1 つ。1 台が 2 つ以上持つこともある。</li>
+<li><strong>進行</strong>：共有の時計によって決まる位置。進行の番号で区別する。</li>
+<li><strong>区間</strong>：開始の時刻、その時の位置、速さ。</li>
+<li><strong>従う</strong>：機器のアプリケーションが、その進行を求めている。</li>
+<li><strong>預かる</strong>：従っていない進行の状態を、ほかへ渡すために持っている。</li>
+</ul>
+<h2 id="section-2">2. 下位層に求めること</h2>
+<p>下位層は、140 バイトまでのメッセージを、送り手が聞こえる機器に、正確な長さとともに届けます。メッセージは、失われても、重複しても、順番が入れ替わっても構いません。</p>
+<ul>
+<li>機器は、メッセージが送られた時と届いた時に近い、自分の時計の値を記録できなければなりません。記録と実際の時刻の間の揺れは、精度を下げます。</li>
+<li>2 台の間の両方向の遅れは、近いのがよいです。一定の差の半分は、このプロトコルでは見つけられない誤差として残ります。</li>
+<li>メッセージは両方向に通る必要があります。すべての組の間で直接通る必要はありません。</li>
+</ul>
+<h2 id="section-3">3. メッセージの形</h2>
+<h3 id="section-3.1">3.1. 決まりごと</h3>
+<p>整数はすべて、上の桁のバイトから送ります。符号付きの整数は 2 の補数です。時刻はマイクロ秒です。下位層の 1 つのメッセージが、ta-lslt のメッセージをちょうど 1 つ運びます。予約のビットとバイトは 0 で送り、受け取ったときは無視します。</p>
+<h3 id="section-3.2">3.2. 共通の頭</h3>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>大きさ</th>
+<th>欄</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>3</td>
+<td>組織：プロトコル番号を割り当てる組織の識別子</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>プロトコル番号：0x02</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>版：0x01</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1</td>
+<td>種類：1 ＝ 知らせ、2 ＝ 進行</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1</td>
+<td>印</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1</td>
+<td>時計の合わせ方：1 ＝ 5 章の方法</td>
+</tr>
+<tr>
+<td>8</td>
+<td>16</td>
+<td>グループの名前。余りは 0 で埋める</td>
+</tr>
+</tbody>
+</table>
+<p>組織は 32:22:E5（仮）で、[IEEE802c] のローカルアドレスのうち、管理者が割り当てる区画（AAI）の値です。登録されていません。Company ID を得たら置き換えます。それまでは実験だけに使い、製品に使ってはいけません。先頭の 4 バイトは、どの下位層の上でも同じです。どこに現れても、ta-lslt のメッセージをほかと見分けられるようにするためです。</p>
+<table>
+<thead>
+<tr>
+<th>ビット</th>
+<th>名前</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x01</td>
+<td>INVITE</td>
+<td>送り手が、自分のグループに機器を招いている（4 章）</td>
+</tr>
+<tr>
+<td>0x02</td>
+<td>NEXT</td>
+<td>進行のメッセージに、次の区間がある</td>
+</tr>
+</tbody>
+</table>
+<p>受け手は、次のメッセージを捨てなければなりません：組織、プロトコル番号、版のどれかがここに示す値でない、種類を知らない、時計の合わせ方が自分と違う、グループの名前が自分と違う、中身に対して短すぎる。</p>
+<h3 id="section-3.3">3.3. 知らせ（ANNOUNCE）</h3>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>大きさ</th>
+<th>欄</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24</td>
+<td>8</td>
+<td>共有の時計の優先度。まだ加わっていなければ 0</td>
+</tr>
+<tr>
+<td>32</td>
+<td>8</td>
+<td>機器の番号</td>
+</tr>
+<tr>
+<td>40</td>
+<td>4</td>
+<td>起動の番号</td>
+</tr>
+<tr>
+<td>44</td>
+<td>4</td>
+<td>通し番号</td>
+</tr>
+<tr>
+<td>48</td>
+<td>1</td>
+<td>控えの数 n</td>
+</tr>
+<tr>
+<td>49</td>
+<td>3</td>
+<td>予約</td>
+</tr>
+<tr>
+<td>52</td>
+<td>8</td>
+<td>送った時刻：送り手の自分の時計（5.1 節）</td>
+</tr>
+<tr>
+<td>60</td>
+<td>8</td>
+<td>差（符号付き）：送り手の、共有の時計から自分の時計を引いた値</td>
+</tr>
+<tr>
+<td>68</td>
+<td>24 n</td>
+<td>控え</td>
+</tr>
+<tr>
+<td>68 + 24 n</td>
+<td></td>
+<td>任意の項目</td>
+</tr>
+</tbody>
+</table>
+<p>それぞれの控えは、同じつながりで、別の機器から最後に受け取った知らせを表します。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>大きさ</th>
+<th>欄</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>8</td>
+<td>その機器の、機器の番号</td>
+</tr>
+<tr>
+<td>8</td>
+<td>4</td>
+<td>その知らせの、起動の番号</td>
+</tr>
+<tr>
+<td>12</td>
+<td>4</td>
+<td>その知らせの、通し番号</td>
+</tr>
+<tr>
+<td>16</td>
+<td>8</td>
+<td>受け取った時刻：控えの送り手の、自分の時計</td>
+</tr>
+</tbody>
+</table>
+<p>控えは、何を受け取ったかの報告です。相手の機器に何かを送るよう求めるものではなく、その機器がいつ、どれだけ送るかも変えません。</p>
+<p>任意の項目は、種類 1 バイト、長さ 1 バイト、その長さの中身です。この版は、任意の項目を定めません。種類 1 は予約です。受け手は、知らない項目を読み飛ばさなければならず、項目がメッセージの終わりを越えるときは、メッセージを捨てなければなりません。</p>
+<p>機器の番号は、起動のたびに、または 1 回だけ、機器が選ぶ乱数です。アドレスではありません。0 にしてはいけません。起動の番号は、機器が再起動するたびに変え、つながりごとに違う値にしなければなりません。通し番号は 1 から始まり、そのつながりで知らせを送るたびに 1 増えます。</p>
+<h3 id="section-3.4">3.4. 進行（TIMELINE）</h3>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>大きさ</th>
+<th>欄</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24</td>
+<td>8</td>
+<td>共有の時計の優先度</td>
+</tr>
+<tr>
+<td>32</td>
+<td>8</td>
+<td>送った時刻：共有の時計</td>
+</tr>
+<tr>
+<td>40</td>
+<td>4</td>
+<td>進行の番号。0 は使わない</td>
+</tr>
+<tr>
+<td>44</td>
+<td>4</td>
+<td>回</td>
+</tr>
+<tr>
+<td>48</td>
+<td>8</td>
+<td>決めた時刻：共有の時計。0 は使わない</td>
+</tr>
+<tr>
+<td>56</td>
+<td>8</td>
+<td>決めた機器：機器の番号</td>
+</tr>
+<tr>
+<td>64</td>
+<td>1</td>
+<td>位置の単位</td>
+</tr>
+<tr>
+<td>65</td>
+<td>1</td>
+<td>予約</td>
+</tr>
+<tr>
+<td>66</td>
+<td>2</td>
+<td>従う機器の声からの時間（秒）</td>
+</tr>
+<tr>
+<td>68</td>
+<td>20</td>
+<td>今の区間</td>
+</tr>
+<tr>
+<td>88</td>
+<td>20</td>
+<td>次の区間。NEXT の印があるときだけ</td>
+</tr>
+</tbody>
+</table>
+<p>区間の中身：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>大きさ</th>
+<th>欄</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>8</td>
+<td>開始の時刻：共有の時計</td>
+</tr>
+<tr>
+<td>8</td>
+<td>8</td>
+<td>開始の時刻での位置（符号付き）</td>
+</tr>
+<tr>
+<td>16</td>
+<td>4</td>
+<td>速さ（符号付き）：1 マイクロ秒あたりの位置の変化を 65536 倍した値</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>単位</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>アプリケーションが決める</td>
+</tr>
+<tr>
+<td>1</td>
+<td>マイクロ秒</td>
+</tr>
+<tr>
+<td>2</td>
+<td>四分音符の 100 万分の 1</td>
+</tr>
+</tbody>
+</table>
+<p>受け手は、ほかの単位の値を 0 と同じに扱い、そのまま渡します。従う機器の声からの時間は、6.7 節で説明します。</p>
+<h2 id="section-4">4. グループ</h2>
+<p>機器は、グループの名前が 16 バイトすべて等しいときだけ、一緒に動きます。既定の名前はありません。名前を設定していない機器は、何も送らず、何も受け入れません。そのため、2 つのグループが同じ場所で、互いに影響せずに動けます。ただし、下位層の容量は分け合います。</p>
+<p>名前を打ち込まずに機器を加えるには、人が、すでにいる機器に INVITE の印を付けて送らせ、新しい機器に聞かせます。新しい機器は、INVITE の印のあるメッセージから名前を取ります。INVITE の印のある違う名前を 2 つ見たら、どちらも選んではいけません。そのことを人に知らせるのがよいです。機器は、人が求めたとき以外に、名前を取り込んではいけません。</p>
+<p>名前はグループを分けるためのものです。秘密ではなく、守る働きはありません（11 章）。</p>
+<h2 id="section-5">5. 時計の合わせ方 1</h2>
+<p>この章は、機器が共有の時計に合意する方法を定めます。ほかの方法を後で定めることがあります。1 つのグループの機器は、すべて同じ方法を使わなければなりません。</p>
+<p>基準の機器はありません。どの機器も、自分の間隔で知らせを送り、聞こえた知らせを使って自分を直します。機器は、メッセージが届いたことへの返事として、知らせを送ってはいけません。届かなかった知らせを、送り直すこともしません。</p>
+<h3 id="section-5.1">5.1. 送る</h3>
+<p>機器は、加わっているかどうかにかかわらず、つながりごとに約 1 秒に 1 回、±50 ms のでたらめな揺れを付けて、知らせを送ります。</p>
+<p>知らせには、控えを 3 つまで入れるのがよいです。最近 20 秒に聞いた機器がそれより多ければ、順番に入れます。控えと通し番号は、つながりごとに分けます。共有の時計と進行は、すべてのつながりで共通です。</p>
+<p>「送った時刻」は、メッセージが実際に出ていくと送り手が見込む時刻です。メッセージを書いてから実際に送られるまでには、ふつう遅れがあり、機器の種類によって違います。2 台の間のその差の半分が、誤差として残ります。そのため実装は、メッセージを書く時刻に、その機種の固定の値を足すのがよいです。この値は、その機種のための実装を作るときに 1 回だけ決め、動作中には直しません。実際に起こる遅れのうち、短いものに近い値がよいです。大きすぎると、5.3 節の合計が負になり、その測定は使えなくなります。</p>
+<h3 id="section-5.2">5.2. 加わる</h3>
+<p>起動した機器は、まだ加わっていません。優先度を 0 にした知らせを送りながら、3 秒間聞きます。</p>
+<ul>
+<li>加わっている機器との測定（5.3 節）が得られたら、測定から計算した共有の時計と、その優先度を引き継ぎます。</li>
+<li>最近 3 秒に、加わっている機器を聞いていなければ、0 から始まる共有の時計を作り、1 から 2 の 63 乗までの乱数を優先度に選びます。</li>
+</ul>
+<p>再起動した機器も同じことをします。何も覚えておく必要はありません。</p>
+<p>共有の時計の大きさが 10 の 18 乗以上の値と、2 の 64 乗から 2 の 40 乗を引いた値より大きい優先度は、ありえない値です。自分がそのような値を持っていると気付いた機器は、起動したばかりと同じように動かなければなりません。そのような値の知らせは、無視しなければなりません。</p>
+<h3 id="section-5.3">5.3. 測る</h3>
+<p>機器 A は、自分のメッセージの控えが入った知らせを機器 B から受け取ると、B と時計を比べられます。</p>
+<ul>
+<li>t1：A が、自分の知らせに書いた、送った時刻</li>
+<li>t2：B の控えにある、それを受け取った時刻</li>
+<li>t3：B の知らせの、送った時刻</li>
+<li>t4：B の知らせが届いた時の、A の自分の時計</li>
+</ul>
+<p>とすると、</p>
+<pre><code>合計 = (t2 - t1) + (t4 - t3)
+差   = ((t2 - t1) - (t4 - t3)) / 2      B の自分の時計 - A の自分の時計
+誤差 = 差 + B の「差」の欄 - A の「差」の欄   B の共有の時計 - A の共有の時計
+</code></pre>
+<p>A は、控えの起動の番号と通し番号が、今回の起動の後、最近 20 秒の間に、このつながりで A が送ったものと一致しなければ、その控えを無視しなければなりません。起動の番号が同じで、通し番号がその機器の最後のものより新しくない知らせも、無視しなければなりません。ただし、その機器から 3 秒間何も聞いていないときを除きます。</p>
+<p>A は、合計が負の測定と、その機器の上限以上の測定を、無視しなければなりません。上限は次のとおりです。</p>
+<ul>
+<li>20 ms から始める。つながりの普段の上限の 2 倍の方が小さければ、その値から始める。</li>
+<li>控えは届いているのに、その機器から 10 秒間、使える測定が得られなければ、2 倍にする。</li>
+<li>合計が上限の半分より小さい測定が得られるたびに、0.9 倍にする。ただし 2 ms より狭めない。</li>
+</ul>
+<p>つながりの普段の上限は、そのつながりで得られた測定の、合計の 2 倍の移動平均です。</p>
+<p>上限は広がることができなければなりません。固定の上限では、遅いつながりの上の機器が、永遠にそろわないからです。</p>
+<h3 id="section-5.4">5.4. 小さな修正</h3>
+<p>A と B の優先度が同じで、誤差が小さい（5.5 節）とき、A は共有の時計を、次の量だけ B に寄せます。</p>
+<pre><code>修正 = 誤差 / 4 × 重み         0.25 ≦ 重み ≦ 1
+</code></pre>
+<p>共有の時計を変える量は、全部合わせて 1 秒に 1 ms までとします。誤差の符号がどちらでも、同じ計算を使います。A は、測定が得られるたびに、機器ごとに別々にこれを行います。</p>
+<p>重みは、それぞれの実装が決めます。いつも 1 でも構いません。合計が、その機器の最近のいちばん小さい合計に近い測定と、誤差のばらつきが小さい機器に、大きな重みを使うことを勧めます。重みを 0.25 より小さくしてはいけません。誤差が大きいことを理由に、機器を外してもいけません。グループの 2 つの部分が、離れたままになりうるからです。</p>
+<p>機器は、修正から、自分の水晶の速さを学ぶのがよいです。1 ms の修正ごとに、速さの補正を 100 万分の 20 変え、±100 万分の 60 までに限り、そのたびに補正を 0.01% 減らします。補正があると、通信が切れている間も時計が近いままになります。</p>
+<h3 id="section-5.5">5.5. 大きな誤差</h3>
+<p>誤差の大きさが、3 ms と、その測定の合計の 2 倍の、どちらも超えるとき、誤差は大きいとします。優先度が同じ機器は、いつかそろっていたはずなので、その間に大きな誤差があれば、少なくとも片方の時計が動いたことになります。どちらが動いたかは、時計の値ではなく、何が変わったかを見て決めます。</p>
+<p>そのために、機器は、どの機器とそろっていた（優先度が同じで、誤差が小さかった）かと、その時の相手の「差」の欄を覚えます。64 台分を勧めます。A が、優先度の同じ B との間に大きな誤差を見つけたときは、次のとおりにします。</p>
+<ul>
+<li>A が B を覚えていて、B の「差」の欄が、その時から誤差の半分より小さくしか変わっていなければ、動いたのは B ではなく A です。A は、共有の時計を B に合わせます。持っている進行は、そのままにします。その時刻は、これから戻る時計の上で決められたものだからです。</li>
+<li>そうでなければ、A は何もせず、直すのを B に任せます。</li>
+<li>A が、優先度の同じ機器との大きな誤差を、3 秒を超えて途切れることなく、5 秒より長く見続けたら、この方法では決着しません。A は、自分の優先度に、1 から 2 の 32 乗までの乱数を足します。A の時計は別の時計になったので、5.6 節に従います。</li>
+</ul>
+<p>A は、時計を合わせたときと、優先度を上げたときに、速さの補正と、重みのために学んだことを忘れます。それが誤差の原因かもしれないからです。</p>
+<h3 id="section-5.6">5.6. 2 つの時計が出会う</h3>
+<p>A が、優先度の違う機器 B との測定を得たら、優先度の高い時計を残します。</p>
+<ul>
+<li>B の優先度の方が高ければ、A は、B の共有の時計と優先度を引き継ぐ。</li>
+<li>低ければ、A は何もしない。</li>
+</ul>
+<p>どちらの時計が進んでいるかは、関係ありません。優先度は時計に付くもので、ネットワークやグループに付くものではありません。同じグループの機器は、優先度が何であっても、メッセージをやりとりします。</p>
+<p>A が、自分の時計と d だけ違う別の時計を引き継ぐときは、持っている進行のすべての時刻（決めた時刻と、開始の時刻）に d を足さなければなりません。位置が変わらずに続くようにするためです。例外は 1 つだけです。A が B を覚えていて、5.5 節のように、動いたのが A 自身だと分かったときは、d を足してはいけません。</p>
+<h3 id="section-5.7">5.7. ほかの機器を覚える</h3>
+<p>機器は、覚える機器の数を限ることができます。8 台以上を勧めます。2 台は、互いに相手を覚えている間だけ測れるので、早く入れ替えすぎてはいけません。</p>
+<ul>
+<li>覚えた機器は、10 秒以上持ち続ける。その後は順番に、最近の測定がないものから先に入れ替える。</li>
+<li>どちらかの機器がまだ加わっていないとき、優先度が違うとき、相手が自分の控えを送ってくれたときは、その相手を、3 秒持ち続けて最近の測定がないものと入れ替えられる。</li>
+<li>上限（5.3 節）を広げている途中の機器は、60 秒まで持つ。</li>
+<li>5 秒間何も聞こえない機器は、すぐに入れ替えられる。</li>
+</ul>
+<h2 id="section-6">6. 進行</h2>
+<h3 id="section-6.1">6.1. 状態と位置</h3>
+<p>進行の状態は、回、決めた時刻、決めた機器、単位、今の区間と、あれば次の区間からなります。状態は、いつも丸ごと送り、丸ごと置き換えます。</p>
+<p>共有の時刻 t に効く区間は、次の区間があって、t がその開始の時刻より前でなければ、次の区間です。そうでなければ、今の区間です。位置は次のとおりです。</p>
+<pre><code>位置 = 開始の時刻での位置 + (t - 開始の時刻) × 速さ / 65536
+</code></pre>
+<p>単位 1 で速さ 65536 が、普通の速さです。0 は停止、負の速さは逆向きです。遅れて加わった機器も、通信が切れていた機器も、状態だけから今の位置が分かります。</p>
+<h3 id="section-6.2">6.2. 状態の順序</h3>
+<p>同じ進行の 2 つの状態のうち、決めた時刻の遅い方を使います。同じなら、決めた機器の番号の大きい方を使います。それも同じなら、残りの欄を、回、単位、今の区間、次の区間の有無、次の区間の順に（区間の中は欄の順に）、数として比べ、大きい方を使います。そのため、すべての機器が同じ状態を選びます。</p>
+<h3 id="section-6.3">6.3. 進行を変える</h3>
+<p>加わっている機器は、どれでも、自分が従う進行を変えられます。次のように新しい状態を作ります。</p>
+<ul>
+<li>今の区間は、今効いている区間とする。状態を持っていなければ、今、位置 0、速さ 0 で始まる区間とする。</li>
+<li>次の区間が、変更を表す。開始の時刻は、メッセージが全員に届くだけ先にするのがよい。アプリケーションが選ぶ。</li>
+<li>決めた時刻は、今の共有の時刻とする。置き換える状態の決めた時刻が今より前でなければ、それに 1 を足した値とする。</li>
+<li>決めた機器は、自分の番号とする。</li>
+<li>回は、進行を始め直すときに 1 増やし、動いている進行を調整するだけなら変えない。</li>
+</ul>
+<p>まだ効いていない次の区間は、変更で置き換わります。値を連続して変えるアプリケーションは、変更をまとめて、新しい状態を 1 秒に約 10 個までにするのがよいです。</p>
+<h3 id="section-6.4">6.4. 受け取る</h3>
+<p>まだ加わっていない機器は、進行のメッセージを捨てます。加わっている機器は、次のすべてを満たすときだけ使います。</p>
+<ol>
+<li>優先度が自分と同じ。</li>
+<li>送った時刻が、自分の共有の時計より 3 ms を超えて先でなく、1 秒を超えて前でもない。</li>
+<li>決めた時刻が、自分の共有の時計より 5 秒を超えて先でない。</li>
+</ol>
+<p>機器は、知らせを送るたびに、自分が持つ状態にも 3 の検査をし、合わないものを捨てなければなりません。そうしないと、壊れた状態が 1 台に残り続けることがあります。</p>
+<p>6.2 節の順序で新しい状態は、持っている状態を置き換えます。まだ持っていない状態は、その進行に従っているか、預かる余裕があれば、覚えます。</p>
+<h3 id="section-6.5">6.5. 従うことと、預かること</h3>
+<p>アプリケーションは、機器が従う進行の番号を選びます。いつでも変えられます。</p>
+<p>機器は、従っていない進行も預かるのがよいです。預かった進行をほかへ渡すことで、再起動した機器に状態が戻り、互いに聞こえない機器にも届きます。余裕が足りなければ、従う進行が、従う機器の声からの時間がいちばん長い預かり物と入れ替わります。</p>
+<p>機器は、グループのすべての進行を持てるのがよいです。従う 2 台の間にいる機器に余裕がなく、その 2 台が互いに聞こえなければ、変更は伝わりません。</p>
+<h3 id="section-6.6">6.6. 送ることと、渡すこと</h3>
+<p>進行のメッセージの予定は、つながりごとに分けます。</p>
+<ul>
+<li><strong>状態を作った後</strong>：30 ms 間隔で 3 回送る。</li>
+<li><strong>新しい状態を受け取った後</strong>：2 回渡す。受け取ってから 5〜50 ms の間のでたらめな時刻と、その 60〜150 ms 後とする。ほかのつながりには、30 ms 間隔で 3 回送る。さらに新しい状態が来たら、まだ送っていない分と置き換える。</li>
+<li><strong>古い状態を聞いた後</strong>：3〜100 ms のでたらめな時間の後に、自分の状態を 1 回送る。ただし、最近 300 ms に送っているか、送る予定があれば、送らない。</li>
+<li><strong>それ以外のとき</strong>：0.4〜0.6 秒ごとに、持っている状態のうち 1 つを送る。でたらめに選び、長く送っていないものを優先する。どれを選ぶかは、ほかの機器と関係なく決める。</li>
+</ul>
+<p>機器が何を送るかは、同じ状態をほかから何回聞いたかに左右されません。でたらめな時間を使うのは、[RFC5148] のように、機器が同時に送らないようにするためです。普段の送信は、進行がいくつあっても、1 台あたり毎秒約 2 通です。</p>
+<h3 id="section-6.7">6.7. 忘れる</h3>
+<p>「従う機器の声からの時間」は、その進行に従う機器の声を、どれだけ前に聞いたかを表します。従っている機器は 0 を送ります。預かっている機器は、従う機器がいると最後に分かった時からの時間を、秒に切り上げて送ります（65535 まで）。受け手は、自分の値と受け取った値の小さい方を使います。</p>
+<p>機器は、従っていない進行を、この時間が 600 秒を超えたら捨てなければなりません。受け取った値が 600 を超える進行を、新しく預かってもいけません。</p>
+<p>これは時間であって、状態が何回渡されたかを数えるものではありません。2 つのメッセージが同じ状態を運んでいるか、メッセージを送るかどうかを決めるのにも使いません。この時間がないと、誰も従わない進行を、機器どうしが永遠に渡し合います。切り上げるのは、渡すことで時間が若返らないようにするためです。</p>
+<p>1 台だけが持つ状態は、その機器が再起動すると失われます。すべての機器が再起動すると、すべての状態が失われます。</p>
+<h2 id="section-7">7. アプリケーションとの境目</h2>
+<p>実装は、少なくとも次を提供します。</p>
+<ul>
+<li>グループの名前を設定し、動作を始め、止める。</li>
+<li>進行に従う、従うのをやめる。</li>
+<li>進行を変える（6.3 節）。</li>
+<li>共有の時刻と、加わっているかどうかを読む。</li>
+<li>進行の状態と、今の位置を読む。</li>
+<li>進行の状態が変わったこと、時計が一度に動いたことを知らせる。</li>
+<li>最近の誤差の大きさと、最後の測定からの時間を知らせる。</li>
+</ul>
+<p>このプロトコルが決めるのは、正しい位置です。出力がそこへ飛ぶか、徐々に近づくか、止まるか、通信なしでいつまで続けるか、自分の出力の遅れをどう見込むかは、アプリケーションが決めます。</p>
+<p>ほかの形式との変換は、この文書の範囲外です。</p>
+<h2 id="section-8">8. 下位層ごとの使い方</h2>
+<h3 id="section-8.1">8.1. ta-link</h3>
+<p>メッセージは、ta-link [TALINK] の、確認なしの全員宛てのデータとして送ります。中身は、ta-lslt のメッセージそのままです。同じネットワークのほかの使い手とは、先頭の 4 バイトで見分けられます。受け取った時刻は、ta-link が知らせる時刻です。</p>
+<h3 id="section-8.2">8.2. UDP</h3>
+<p>1 つの UDP [RFC768] のデータグラムが、1 つのメッセージを運びます。</p>
+<ul>
+<li>メッセージは、マルチキャストのグループ [RFC1112] に、TTL またはホップの上限を 1 にして送る。アドレスとポートは未定（付録 B）。</li>
+<li>受信の口は、グループに宛てたデータグラムを受ける。送信は、別の口から行う。機器は、送り元のアドレスとポートを自分の送信の口と比べて、自分のメッセージを捨てる。</li>
+<li>知らせと、機器が自分で作った状態を送る進行のメッセージは、同じ中身で、同じく TTL またはホップの上限を 1 にして、最近 10 秒に聞いた同じグループの機器の、送り元のアドレスとポートにも送る。32 台までとする。この写しは、送信の口で受ける。</li>
+</ul>
+<p>写しが要るのは、無線のアクセスポイントが、ふつうマルチキャストをビーコンまでためるからです [RFC9119]。10 章の測定では、中央で 0.1 秒、悪いときは 0.2 秒以上の後に届きました。先に届いた方を使い、もう一方は繰り返しとして見分けます。</p>
+<p>機器は、データグラムへの返事としてデータグラムを送ってはいけません。写しは、知っているすべての機器への、同じ時の同じメッセージです。どれかを相手に選ぶことはなく、答えも期待しません。</p>
+<h3 id="section-8.3">8.3. ほかの下位層</h3>
+<p>2 章を満たす下位層なら、何でも使えます。その下位層の仕様で、メッセージの区切り方を決めます。下位層がすでにプロトコルを見分けていて、その決まりが先頭の 4 バイトの使用を許さないときは、その下位層の仕様で省くことができます。</p>
+<h2 id="section-9">9. 定数</h2>
+<p>値は、シミュレーションと、少数の機器での試験で選びました。変わることがあります。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知らせの間隔</td>
+<td>1 秒 ± 50 ms</td>
+</tr>
+<tr>
+<td>起動の後に聞く時間</td>
+<td>3 秒</td>
+</tr>
+<tr>
+<td>1 つの知らせの控えの数</td>
+<td>3 まで</td>
+</tr>
+<tr>
+<td>測定と控えの有効な時間</td>
+<td>20 秒</td>
+</tr>
+<tr>
+<td>合計の上限：始まり、最小</td>
+<td>20 ms、2 ms</td>
+</tr>
+<tr>
+<td>上限を 2 倍にするまでの時間</td>
+<td>10 秒</td>
+</tr>
+<tr>
+<td>誤差のうち直す割合</td>
+<td>1/4</td>
+</tr>
+<tr>
+<td>修正の最大</td>
+<td>1 秒に 1 ms</td>
+</tr>
+<tr>
+<td>大きな誤差</td>
+<td>3 ms と、合計の 2 倍の、どちらも超える</td>
+</tr>
+<tr>
+<td>優先度を上げるまでの時間</td>
+<td>5 秒</td>
+</tr>
+<tr>
+<td>速さの補正の最大</td>
+<td>±100 万分の 60</td>
+</tr>
+<tr>
+<td>変更の後の繰り返し</td>
+<td>30 ms 間隔で 3 回</td>
+</tr>
+<tr>
+<td>そろっていたことを覚える機器</td>
+<td>64</td>
+</tr>
+<tr>
+<td>新しい状態を渡す回数</td>
+<td>2</td>
+</tr>
+<tr>
+<td>進行の普段の間隔（1 台あたり）</td>
+<td>0.4〜0.6 秒</td>
+</tr>
+<tr>
+<td>送った時刻の受け入れ</td>
+<td>3 ms 先から 1 秒前まで</td>
+</tr>
+<tr>
+<td>決めた時刻の受け入れ</td>
+<td>5 秒先まで</td>
+</tr>
+<tr>
+<td>忘れる</td>
+<td>600 秒</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-10">10. 実装の状況</h2>
+<p>著者による実験的な実装が 1 つあります。C の核を、変えずに、シミュレーションと、ta-link の上のマイコンと、UDP の上の 2 つの OS で使っています。まだ公開していません。この実装は、この文書が定めない、知らせの任意の項目を 1 つ使えます。印（*）の結果は、それを使って得たものです。</p>
+<ul>
+<li>3〜40 台のシミュレーション（1 割の損失、切断、再起動、記憶の破壊）：1,100 回のすべてで、長くて 27 秒のうちに、1 つの時計と 1 つの状態に戻った（*）。任意の項目を使わないと、機器の間の差は、5 台で最大 0.4 ms、12 台と 40 台で最大 1.7 ms だった。このシミュレーションの下位層は、記録した時刻より平均で 1 ms 遅れてメッセージを送る。</li>
+<li>2〜12 台のうち 1 台の時計が 3 秒飛ぶシミュレーション：3,800 回のすべてで、その後の位置は正しかった（*）。</li>
+<li>1〜20 台ずつの 2 つのグループが出会うシミュレーション：480 回のすべてで、10 秒以内に 1 つの時計になり、両方の進行が、1 ms 以内のずれで元の位置に残った（*）。</li>
+<li>両側の 6 台ずつだけが聞こえる 40 台のシミュレーション、進行 30 本、切断なし：変更は中央 40 ms、最長 0.2 秒で、従うすべての機器に届いた。進行のメッセージは、合わせて毎秒約 180 通だった。</li>
+<li>マイコン 3 台と計算機 1 台、ta-link の上、近い距離：変更は中央 1.7 ms で届いた。1 台の時計を飛ばしても、記憶を壊しても、その 1 台が 0.5 秒以内に戻り、ほかの機器の時計は動かなかった。差は最大 0.25 ms（*）。</li>
+<li>マイコン 3 台、ta-link の上、近い距離、任意の項目なし：差は中央 0.03 ms、最大 0.3 ms。5.1 節の固定の値を足さないときは、中央 0.05〜0.1 ms。</li>
+<li>計算機 2 台を無線のアクセスポイント越しにつなぎ、それぞれで 2 つずつ動かした：差は中央 0.3〜0.8 ms、最大 1.4 ms（*）。変更は 3〜8 ms で届いた。以前の版でマルチキャストだけを使うと、74 秒たってもそろわなかった。</li>
+</ul>
+<p>実装していないこと：INVITE によるグループの名前の取り込みと、乱数の機器の番号（マイコンはハードウェアのアドレスを使っている）。</p>
+<p>試していないこと：4 台を超える無線、離れた距離、混んだチャンネル、単位 2。</p>
+<h2 id="section-11">11. セキュリティについての考察</h2>
+<p>この文書は、認証も、改ざんの検出も、暗号化も定めません。下位層でメッセージを送れる人は、誰でもグループの名前を読み、進行を変え、共有の時計を変え、グループが落ち着くのを妨げられます。高い優先度を付けた、偽の知らせのやりとりが 1 回あれば、グループ全体の時計を置き換えられます。</p>
+<p>これが許されない場所では、下位層を使える人を限る必要があります。例えば、信頼できる機器だけがいる、保護された無線ネットワークを使います。</p>
+<p>UDP では、偽の送り元のアドレスにより、機器がほかの機器へ 10 秒間写しを送ることがあります。ホップの上限が 1 なので、写しはローカルのネットワークにとどまり、宛先の数にも限りがあります。通信量は少ないですが、写しの数は機器の数の 2 乗で増えます。[RFC8085] が当てはまります。</p>
+<p>ta-lslt を、非常停止や動く機械の解放など、人の安全がかかる機能に使ってはいけません。メッセージは、失われ、偽造され、遅れることがあり、このプロトコルは、機器が合意するまでの時間の上限を約束しません。</p>
+<h2 id="section-12">12. プライバシーについての考察</h2>
+<p>[RFC6973] に沿って書きます。機器の番号とグループの名前は、メッセージを受け取れる人なら誰でも見えます。変わらない機器の番号を使うと、別の時と場所で、同じ機器だと分かります。人が持ち歩く機器は、起動のたびに新しい番号を選ぶのがよいです。グループの名前には、個人の情報を入れないのがよいです。</p>
+<h2 id="section-13">13. IANA についての考察</h2>
+<p>RFC として発行する前に、UDP のポート番号とマルチキャストのアドレスを申し込みます。プロトコル番号 0x02 は、組織の識別子の持ち主が割り当てるもので、IANA が割り当てるものではありません。</p>
+<h2 id="section-14">14. 参考文献</h2>
+<p>原文を参照してください。</p>
+<h2 id="appendix-A">付録 A. メッセージの例</h2>
+<p>原文の付録 A を参照してください（値は同じです）。</p>
+<h2 id="appendix-B">付録 B. 未決のこと</h2>
+<ul>
+<li>UDP のポート番号とマルチキャストのアドレス、IPv6 での決まり。</li>
+<li>組織の識別子の、最終の値。</li>
+<li>9 章の値。特に、機器が多いとき。</li>
+<li>機器が多いときの、UDP の写しの負担。</li>
+<li>すべての機器が同時に起動すると、まず複数の時計が作られ、その後で 1 つになる。以前の版では、20 台で 7〜15 秒かかった。</li>
+<li>1 台だけ、ほかよりずっと遅れが長いと、そろうまでに 1 分以上かかることがある。</li>
+<li>時計が狂ったばかりの機器は、戻るまでの間に、同じだけずれた状態を作ることがある。次の変更まで、全員がそれで合意する。</li>
+</ul>
+<h2 id="appendix-C">付録 C. 変更の履歴</h2>
+<ul>
+<li>0.0.6（2026-12-29）：「送った時刻」に足す遅れを、固定の値にした。</li>
+<li>0.0.5（2026-12-29）：「送った時刻」に、送り手のいつもの遅れを含めることにした。</li>
+<li>0.0.4（2026-12-29）：メッセージの形を変えた。優先度を足した。どちらの時計が進んでいるかは、関係なくなった。時計が動いた機器は自分がほかへ戻り、ほかの機器はそれに引きずられない。</li>
+<li>0.0.3（2026-12-29）：精度も目標の 1 つであることを書いた。</li>
+<li>0.0.2（2026-12-29）：メッセージの形を変えた。時計の番号、段階、段数をなくした。渡すかどうかは、ほかの機器が送ったものに左右されない。普段の進行のメッセージは、1 台あたり一定の間隔で送る。既存のものとの比較を直し、足した。</li>
+<li>0.0.1（2026-12-29）：最初の草案。提出していない。</li>
+</ul>
+<h2 id="s-謝辞">謝辞</h2>
+<p>このプロトコルは、AI のコーディングアシスタントの助けを借りて設計し、実装しました。</p>
+<script>const toc = document.getElementById("toc");
+toc.querySelector("h2").addEventListener("click", e => {
+  toc.classList.toggle("active");
+});
+toc.querySelector("nav").addEventListener("click", e => {
+  toc.classList.remove("active");
+});
+</script>
+</body>
+</html>

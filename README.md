@@ -1,0 +1,83 @@
+# ta-lslt
+
+**Loosely Synchronized Leaderless Timelines**
+
+[日本語は下にあります](#日本語)
+
+ta-lslt is a small protocol with which a group of nearby devices shares one clock and any number of timelines on that clock, without a leader, a server, or an infrastructure network. Any device can change a timeline, changes can be agreed on before they take effect, and devices that were separated return to one clock and one state when they can communicate again. It is meant for things that have to happen together: sound and lighting in an installation, instruments that share a tempo, exhibits that repeat a programme.
+
+It does not depend on a particular lower layer. The specification defines its use over [ta-link](https://github.com/tadfmac/ta-link-spec-draft) and over UDP.
+
+ta-lslt does not encrypt or authenticate messages, and must not be used for functions on which the safety of people depends.
+
+## Status
+
+This is the **editor's copy** of an individual Internet-Draft, written in the IETF format. **It has not been submitted to the IETF**, and it is changing often. The boilerplate in the rendered text ("This Internet-Draft is submitted ...") describes the document as it will be once submitted.
+
+| | |
+|---|---|
+| Specification version | 0.0.6 |
+| Version field in messages | 1 (0x01) |
+| Intended status | Experimental |
+
+The Organization identifier (32:22:E5), the UDP port, and the multicast address are not final. The identifier is for experiments only and must not be used in products.
+
+There is no published implementation yet.
+
+## Files
+
+| File | Content |
+|---|---|
+| [`draft-kodama-talslt-00.md`](draft-kodama-talslt-00.md) | Source (kramdown-rfc). **The English text is normative.** |
+| [`out/draft-kodama-talslt-00.txt`](out/draft-kodama-talslt-00.txt), [`.html`](out/draft-kodama-talslt-00.html), [`.xml`](out/draft-kodama-talslt-00.xml) | Rendered draft |
+| [`draft-kodama-talslt-00.ja.md`](draft-kodama-talslt-00.ja.md), [`out/draft-kodama-talslt-00.ja.html`](out/draft-kodama-talslt-00.ja.html) | Unofficial Japanese translation |
+| [`tools/render_ja.py`](tools/render_ja.py) | Renders the Japanese translation to HTML with the same style |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CONTRIBUTING.ja.md`](CONTRIBUTING.ja.md) | How to contribute, and the terms (English is authoritative) |
+
+## License and patents
+
+- The text of this specification (the drafts, the translation, and the rendered files in `out/`) is licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE). Copyright (c) 2026 Hideyuki Kodama (TripArts Music).
+- `tools/render_ja.py` is licensed under the MIT License. See [tools/LICENSE](tools/LICENSE).
+- **The author does not assert any patent rights against implementations of this specification.** Anyone may implement it without fee or membership. The full promise, and the one asked of contributors, is in [CONTRIBUTING.md](CONTRIBUTING.md).
+- The author cannot promise that no one else holds a patent that covers an implementation. If you make or sell a product, please check this for the countries concerned.
+
+## Rendering
+
+English (needs [kramdown-rfc](https://github.com/cabo/kramdown-rfc) and [xml2rfc](https://pypi.org/project/xml2rfc/)):
+
+```sh
+kramdown-rfc draft-kodama-talslt-00.md > out/draft-kodama-talslt-00.xml
+xml2rfc --text --html out/draft-kodama-talslt-00.xml
+```
+
+Japanese (after the English HTML; needs `pip install markdown`):
+
+```sh
+python3 tools/render_ja.py draft-kodama-talslt-00.ja.md out/draft-kodama-talslt-00.html out/draft-kodama-talslt-00.ja.html
+```
+
+## Acknowledgments
+
+The protocol was designed and implemented with the help of an AI coding assistant.
+
+---
+
+## 日本語
+
+ta-lslt は、近くにある機器の集まりが、1 つの時計と、その上の任意の数の「進行」を共有するための、小さなプロトコルです。リーダーも、サーバーも、ネットワークの設備も要りません。どの機器でも進行を変えられ、変更は効く前に合意できます。離れていた機器は、再び通信できるようになれば、1 つの時計と 1 つの状態に戻ります。設備の音と照明、テンポを共有する楽器、演目を繰り返す展示など、一緒に起きる必要があるもののために作っています。
+
+特定の下位層に依存しません。仕様は、[ta-link](https://github.com/tadfmac/ta-link-spec-draft) と UDP の上での使い方を定めます。
+
+暗号化も認証もしません。人の安全がかかる機能に使ってはいけません。
+
+### 状態
+
+個人の Internet-Draft の**編集中の版**で、IETF にはまだ提出していません。頻繁に変わります。版は 0.0.6 です。
+
+組織の識別子（32:22:E5）、UDP のポート、マルチキャストのアドレスは、最終のものではありません。識別子は実験だけに使い、製品に使ってはいけません。公開している実装は、まだありません。
+
+### 許諾と特許
+
+- 仕様の文章は CC BY 4.0、`tools/render_ja.py` は MIT License です。
+- **著者は、この仕様の実装に対して特許の権利を主張しません。** 誰でも、費用も会員の資格もなしに実装できます。詳しくは [CONTRIBUTING.ja.md](CONTRIBUTING.ja.md) にあります。
+- ほかの人が、実装に関わる特許を持っていないことは、保証できません。製品を作る方や売る方は、対象の国について確かめてください。

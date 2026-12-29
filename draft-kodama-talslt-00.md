@@ -1,0 +1,939 @@
+---
+title: "ta-lslt: Loosely Synchronized Leaderless Timelines"
+abbrev: "ta-lslt"
+category: exp
+docname: draft-kodama-talslt-00
+submissiontype: independent
+ipr: trust200902
+v: 3
+date: 2026-12-29
+keyword:
+  - timeline
+  - clock synchronization
+  - leaderless
+  - show control
+  - tempo
+author:
+  -
+    fullname: "Hideyuki Kodama"
+    organization: "TripArts Music"
+    email: "tadfmac@gmail.com"
+
+normative:
+  RFC768:
+  RFC1112:
+
+informative:
+  RFC5905:
+  RFC5148:
+  RFC6973:
+  RFC7272:
+  RFC7942:
+  RFC7787:
+  RFC8085:
+  RFC9119:
+  TALINK:
+    title: "ta-link: A Low-Latency Connectionless Transport for Short-Range Radio Links"
+    author:
+      - name: Hideyuki Kodama
+    date: 2026-12
+    target: https://tadfmac.github.io/ta-link-spec-draft/
+  IEEE1588:
+    title: "IEEE Standard for a Precision Clock Synchronization Protocol for Networked Measurement and Control Systems"
+    author:
+      org: IEEE
+    date: 2020
+    seriesinfo:
+      IEEE Std: 1588-2019
+  IEEE802c:
+    title: "IEEE Standard for Local and Metropolitan Area Networks: Overview and Architecture--Amendment 2: Local Medium Access Control (MAC) Address Usage"
+    author:
+      org: IEEE
+    date: 2017
+    seriesinfo:
+      IEEE Std: 802c-2017
+  GTSP:
+    title: "Gradient Clock Synchronization in Wireless Sensor Networks"
+    author:
+      - name: P. Sommer
+      - name: R. Wattenhofer
+    date: 2009
+    seriesinfo:
+      "ACM/IEEE": "IPSN 2009, pp. 37-48"
+  PISYNC:
+    title: "Proportional-Integral Clock Synchronization in Wireless Sensor Networks"
+    author:
+      - name: K. S. Yildirim
+      - name: R. Carli
+      - name: L. Schenato
+    date: 2014
+    seriesinfo:
+      "arXiv": "1410.8176"
+  DVB-CSS:
+    title: "Digital Video Broadcasting (DVB); Companion Screens and Streams; Part 2: Content Identification and Media Synchronization"
+    author:
+      org: ETSI
+    date: 2022-01
+    seriesinfo:
+      ETSI TS: "103 286-2 V1.3.1"
+  TIMING:
+    title: "Timing Object"
+    author:
+      org: W3C Multi-Device Timing Community Group
+    date: 2024-12
+    target: https://www.w3.org/community/reports/webtiming/CG-FINAL-timingobject-20241203/
+  LINK:
+    title: "Ableton Link - A technology to synchronize music software"
+    author:
+      - name: F. Goltz
+    date: 2018
+    seriesinfo:
+      "Linux Audio Conference": "2018"
+    target: https://lac.linuxaudio.org/2018/pdf/42-paper.pdf
+  FTSP:
+    title: "The Flooding Time Synchronization Protocol"
+    author:
+      - name: M. Maroti
+      - name: B. Kusy
+      - name: G. Simon
+      - name: A. Ledeczi
+    date: 2004
+    seriesinfo:
+      "ACM": "SenSys 2004, pp. 39-49"
+
+--- abstract
+
+This document specifies ta-lslt, a small protocol with which a group
+of nearby devices shares one clock and any number of timelines on that
+clock, without a leader, a server, or an infrastructure network.  A
+timeline states which position is reached at which shared time and at
+which speed it advances, together with at most one change that takes
+effect at a stated time.  Any device can change a timeline, and
+devices that were separated return to one clock and one state when they
+can communicate again.  The protocol does not depend on a particular
+lower layer; this document defines its use over the ta-link transport
+and over UDP.  It defines no encryption or authentication.
+
+--- middle
+
+# Introduction
+
+Devices that play sound, light, images, or movement together need to
+agree on where in the performance they are.  Common practice is to let one
+device lead and the others follow it, or to connect all of them to a
+server.  Both stop working when that device or the network fails, and
+both need someone to decide which device it is.
+
+ta-lslt lets a group of devices share a clock and timelines
+without giving any device a special role.  It handles three things only:
+
+* agreeing on the current time,
+* agreeing on the current position of each timeline, and
+* agreeing on a change that will happen at a stated time.
+
+What a position means, and what a device does when a position is
+reached, is up to the application.  The protocol carries no audio,
+video, lighting levels, or device control.
+
+Examples of use are installations in which sound and lighting in
+several rooms follow separate timelines, musical devices that share a
+tempo, and unattended exhibits that repeat a programme.
+
+Anyone may implement this specification without fee or membership.
+The author does not assert any patent rights against implementations
+of this specification.
+
+## Recovery Before Prevention {#recovery}
+
+Devices lose contact, restart, and occasionally hold wrong data.
+ta-lslt does not try to prevent every temporary disagreement.  Its
+design goal is this:
+
+> Whatever state the devices are in, once they can communicate with
+> each other they return to one clock and one state for each timeline,
+> without a restart or any action by a person.
+
+This goal has the highest priority, but it is not the only one.  The
+shared clock also has to be accurate enough for its purpose, so that
+sound, light, and movement from different devices appear together.
+{{clock}} therefore contains rules that keep the difference between devices
+small.  Where the two goals conflict, returning to agreement comes
+first: a device does not refuse to come together in order to protect its accuracy.
+
+Some errors cannot be repaired.  If the contents of a timeline were damaged and the
+damaged state is the newest one, all devices use the damaged state until
+the next change.  The goal of returning to agreement does not cover devices that can only be heard or only hear, nor a
+device whose fault keeps producing new errors.
+
+## Relation to Existing Work {#related}
+
+The parts of this protocol are well known.  What the author has not
+found in an openly specified form is their combination in a protocol that
+needs no leader and does not depend on an IP network.
+
+* Ableton Link {{LINK}} is the closest relative.  It shares tempo, beat, and
+  start and stop among applications on an IP network without a leader,
+  describes the common state as a linear relation between time and
+  beats, and lets every participant change it.  ta-lslt differs in that it has any number of
+  timelines, changes that are agreed on before they take effect, a
+  clock method without requests and responses, and
+  no dependence on IP.
+* NTP {{RFC5905}} and PTP {{IEEE1588}} synchronize clocks.  They do not
+  describe timelines.  Clock Method 1 uses the calculation of NTP; as in
+  the symmetric mode of NTP, both sides send at their own
+  pace and each computes the difference by itself.
+* Clock synchronization in sensor networks without a leader, by small
+  corrections towards the neighbours, is described in {{GTSP}} and {{PISYNC}};
+  the latter also learns the oscillator rate from the
+  corrections.  FTSP {{FTSP}} uses an elected root instead.
+* {{DVB-CSS}} describes a timeline by a relation between a clock and a
+  content position with a speed, and allows several timelines.  A
+  television acts as the server.
+* {{RFC7272}} aligns media playout across receivers of RTP streams.  A
+  coordinator collects reports and returns settings.
+* The Timing Object {{TIMING}} describes a timeline by a position, a
+  velocity, an acceleration, and a time.  It does not define a protocol
+  between devices.
+* DNCP {{RFC7787}} passes the age of a state along with it, as
+  {{forget}} does.
+
+## Requirements Language
+
+{::boilerplate bcp14-tagged}
+
+## Terminology
+
+Device:
+: One participant.  It has a Device Number.
+
+Local clock:
+: A clock of the device that runs continuously, counts microseconds,
+  and is never adjusted.  Its starting value is arbitrary.
+
+Shared clock:
+: The clock that joined devices agree on, in microseconds.  Its zero is
+  arbitrary.
+
+Precedence:
+: A random number that belongs to a shared clock.  It decides which of
+  two clocks is kept when their devices meet.
+
+Joined:
+: Having a shared clock.
+
+Group:
+: The devices that are configured with the same Group Name.
+
+Link:
+: One attachment of a device to a lower layer.  A device can have more
+  than one.
+
+Timeline:
+: A position that depends on the shared clock, identified by a Timeline
+  Number.
+
+Segment:
+: A start time, the position at that time, and a rate.
+
+Following:
+: A device follows a timeline when its application has asked for it.
+
+Keeping:
+: Holding the state of a timeline that the device does not follow, in
+  order to pass it on.
+
+# Requirements on the Lower Layer {#lower}
+
+The lower layer delivers a message of up to 140 octets to the devices
+that can hear the sender, with its exact length.  Messages can be lost,
+repeated, or reordered.
+
+* A device MUST be able to record the value of its local clock close to the
+  time at which a message is sent and the time at which it arrives.
+  Any variation between the recorded and the real time reduces accuracy.
+* Delays in the two directions between two devices should be similar.
+  Half of any constant difference remains as an error that the
+  protocol cannot detect.
+* Messages have to pass in both directions, not necessarily between all
+  pairs of devices.
+
+# Message Format {#format}
+
+## Conventions
+
+All integers are sent most significant octet first.  Signed integers
+use two's complement.  Times are in microseconds.  One lower-layer
+message carries exactly one ta-lslt message.  Reserved bits and octets
+are sent as zero and ignored on receipt.
+
+## Common Header {#header}
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 3 | Organization: identifier of the organization that assigns the Protocol Number |
+| 3 | 1 | Protocol Number: 0x02 |
+| 4 | 1 | Version: 0x01 |
+| 5 | 1 | Type: 1 = ANNOUNCE, 2 = TIMELINE |
+| 6 | 1 | Flags |
+| 7 | 1 | Clock Method: 1 = the method of {{clock}} |
+| 8 | 16 | Group Name, padded with zero octets |
+{: #tab-header title="Common header"}
+
+Organization is 32:22:E5 (provisional), a value from the
+Administratively Assigned Identifier quadrant of the local address space
+of {{IEEE802c}}.  It is not registered.  It will be replaced if a
+Company ID is obtained; until then it is for experiments only and MUST
+NOT be used in products.  The first four octets are the same over every
+lower layer, so that ta-lslt messages can be told apart from others
+wherever they appear.
+
+Flags:
+
+| Bit | Name | Meaning |
+|---|---|---|
+| 0x01 | INVITE | The sender is inviting devices to its group ({{group}}) |
+| 0x02 | NEXT | A TIMELINE message contains a next segment |
+{: #tab-flags title="Flags"}
+
+A receiver MUST discard a message if the Organization, Protocol Number,
+or Version is not the one given here, if the Type is unknown, if the
+Clock Method is not the one it uses, if the Group Name differs from its
+own, or if the message is too short for its contents.
+
+## ANNOUNCE {#announce}
+
+| Offset | Size | Field |
+|---|---|---|
+| 24 | 8 | Precedence of the shared clock; 0 if the sender has not joined |
+| 32 | 8 | Device Number |
+| 40 | 4 | Boot Number |
+| 44 | 4 | Sequence Number |
+| 48 | 1 | Record Count n |
+| 49 | 3 | Reserved |
+| 52 | 8 | Send Time: local clock of the sender, see {{sending}} |
+| 60 | 8 | Offset (signed): shared clock minus local clock of the sender |
+| 68 | 24 n | Records |
+| 68 + 24 n | | Options |
+{: #tab-announce title="ANNOUNCE"}
+
+Each record describes the last ANNOUNCE message received from another
+device on the same link:
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 8 | Device Number of that device |
+| 8 | 4 | Boot Number in that message |
+| 12 | 4 | Sequence Number of that message |
+| 16 | 8 | Receive Time: local clock of the sender of the record |
+{: #tab-record title="Record"}
+
+A record is a report of what was received.  It does not ask the other device to
+send anything, and it does not change when or how often that device
+sends.
+
+An option is a type octet, a length octet, and that many octets of
+contents.  This version defines no options.  Type 1 is reserved.  A
+receiver MUST skip options that it does not know, and MUST discard the
+message if an option extends beyond its end.
+
+The Device Number is a random number that the device chooses, at each
+start or once; it is not an address.  It MUST NOT be 0.  The Boot
+Number MUST change at each restart of the device and MUST differ between its links.
+The Sequence Number starts at 1 and increases by one with each ANNOUNCE
+message on the link.
+
+## TIMELINE {#timeline-msg}
+
+| Offset | Size | Field |
+|---|---|---|
+| 24 | 8 | Precedence of the shared clock |
+| 32 | 8 | Send Time: shared clock |
+| 40 | 4 | Timeline Number, not 0 |
+| 44 | 4 | Run |
+| 48 | 8 | Decision Time: shared clock, not 0 |
+| 56 | 8 | Decider: Device Number |
+| 64 | 1 | Unit of the position |
+| 65 | 1 | Reserved |
+| 66 | 2 | Follower Age, in seconds |
+| 68 | 20 | Current segment |
+| 88 | 20 | Next segment; present only if NEXT is set |
+{: #tab-timeline title="TIMELINE"}
+
+A segment consists of:
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 8 | Start Time: shared clock |
+| 8 | 8 | Position at the Start Time (signed) |
+| 16 | 4 | Rate (signed): change of position per microsecond, times 65536 |
+{: #tab-segment title="Segment"}
+
+| Unit | Meaning |
+|---|---|
+| 0 | Defined by the application |
+| 1 | Microseconds |
+| 2 | Millionths of a quarter note |
+{: #tab-unit title="Units"}
+
+A receiver treats other values of Unit like 0 and passes them on
+unchanged.  Follower Age is explained in {{forget}}.
+
+# Groups {#group}
+
+Devices act together only if their Group Names are equal in all 16
+octets.  There is no default name: a device whose name is not
+configured sends nothing and accepts nothing.  Two groups can therefore
+operate in the same place without affecting each other, except that
+they share the capacity of the lower layer.
+
+To add a device without typing the name, a person can make a member
+send messages with INVITE set and make the new device listen.  The new
+device takes the name from messages with INVITE set.  If it sees two
+different names with INVITE set, it MUST NOT choose either and SHOULD
+report this.  A device MUST NOT take a name unless a person has
+asked it to.
+
+The name separates groups.  It is not a secret and gives no protection
+({{security}}).
+
+# Clock Method 1 {#clock}
+
+This section defines how devices agree on the shared clock.  Other
+methods can be defined later.  All devices of a group MUST use the
+same method.
+
+There is no reference device.  Every device sends ANNOUNCE messages at
+its own pace and adjusts itself using the messages it hears.  A
+device MUST NOT send an ANNOUNCE message in response to the arrival of
+a message, and does not repeat one that was not received.
+
+## Sending {#sending}
+
+A device sends one ANNOUNCE message about every second on each link,
+with a random variation of +/- 50 ms, whether it has joined or not.
+
+The message SHOULD contain up to three records.  If more devices
+have been heard within the last 20 seconds, the device takes them in turn.
+Records and Sequence Numbers are kept separately for each link; the
+shared clock and the timelines are common to all links.
+
+Send Time is the time at which the sender expects the message to leave.
+There is usually a delay between writing a message and its actual
+transmission, and it differs between kinds of devices; half of the
+difference between two devices would remain as an error.  An implementation
+SHOULD therefore add a fixed value for its kind of device to the time at which it
+writes the message.  The value is determined once, when the implementation is made for that
+kind of device, and is not adjusted in operation.  It should be close to the shortest delays that occur: a value
+that is too large makes the total of {{measure}} negative, and the measurement is lost.
+
+## Joining {#join}
+
+A device that starts has not joined.  It listens for 3 seconds, while
+sending ANNOUNCE messages with Precedence 0.
+
+* If it obtains a measurement ({{measure}}) with a joined device,
+  it takes over the shared clock computed from that measurement, and its
+  Precedence.
+* If it has heard no joined device within the last 3 seconds, it
+  creates a shared clock that starts at 0, and chooses a random Precedence between 1 and
+  2^63.
+
+A device that restarts does the same and does not need to remember
+anything.
+
+A shared clock of 10^18 or more in magnitude, or a Precedence above
+2^64 - 2^40, is impossible.  A device that finds itself with such a value MUST act as if it had
+just started, and a device MUST ignore ANNOUNCE messages with such
+values.
+
+## Measuring {#measure}
+
+Device A can compare its clock with device B when it receives an
+ANNOUNCE message from B that contains a record of one of A's own
+messages.  Let
+
+* t1 be the Send Time that A wrote in its message,
+* t2 be the Receive Time in B's record of it,
+* t3 be the Send Time in B's message, and
+* t4 be the local clock of A when B's message arrived.
+
+Then
+
+~~~
+total  = (t2 - t1) + (t4 - t3)
+diff   = ((t2 - t1) - (t4 - t3)) / 2       local clock of B minus A
+error  = diff + Offset(B) - Offset(A)      shared clock of B minus A
+~~~
+
+A MUST ignore the record unless its Boot Number and Sequence Number
+match a message that A sent on this link since its last start and
+within the last 20 seconds.  A MUST ignore an ANNOUNCE message with the
+same Boot Number and a Sequence Number that is not newer than the last
+one from that device, unless nothing was heard from that device for 3
+seconds.
+
+A MUST ignore a measurement whose total is negative or is not below the
+limit for that device.  The limit:
+
+* starts at 20 ms, or at twice the usual limit of the link if that is
+  smaller;
+* is doubled if no measurement was accepted from that device for 10
+  seconds although records arrived; and
+* is multiplied by 0.9 after each accepted measurement whose total is below half
+  of the limit, but does not become smaller than 2 ms.
+
+The usual limit of a link is a moving average, over the accepted measurements of
+that link, of twice the total.
+
+The limit has to be able to grow, because a fixed limit would keep
+devices apart forever on a slow link.
+
+## Small Corrections {#small}
+
+When A and B have the same Precedence and the error is small ({{step}}), A moves its shared clock towards that of B by
+
+~~~
+correction = error / 4 * weight            0.25 <= weight <= 1
+~~~
+
+and changes its shared clock by no more than 1 ms per second in total.
+The same calculation is used for either sign of the error.
+A does this for each device separately, when the measurement is made.
+
+The weight is a local choice; 1 is always allowed.  It is RECOMMENDED to
+use a larger weight for a measurement whose total is close to the
+smallest recent total of the same device, and for a device whose errors
+vary less.  The weight MUST NOT become smaller than 0.25, and
+a device MUST NOT be excluded because its error is large; otherwise two
+parts of a group can stay apart.
+
+A device SHOULD also learn the rate of its own oscillator from its
+corrections: for each correction of 1 ms it changes a rate compensation
+by 20 parts per million, limited to +/- 60 parts per million, and
+reduces the compensation by 0.01 percent at each step.  The
+compensation keeps the clock close while the device is out of contact.
+
+## Large Errors {#step}
+
+An error is large if its magnitude exceeds both 3 ms and twice the
+total of the measurement.  Devices with the same Precedence were aligned at
+some time, so a large error between them means that the clock of at least one
+has moved.  Which one is found by looking at what has changed, not at
+the values of the clocks.
+
+For this, a device remembers with which devices it was aligned, that is, had the same
+Precedence and a small error, and what their Offset was at that time.  Room for 64 devices is
+RECOMMENDED.  If A finds a large error with B at the same Precedence:
+
+* If A remembers B, and the Offset of B has changed by less than half of
+  the error since then, B has not moved, so A has.  A sets its shared
+  clock to that of B.  It keeps its timelines as they are, because
+  their times were given on the clock to which it returns.
+* Otherwise A does nothing and leaves the correction to B.
+* If A has seen large errors at the same Precedence for more than 5
+  seconds, without a pause of more than 3 seconds, the case is not going to be
+  resolved in this way.  A then adds a random number between 1 and 2^32 to its
+  Precedence.  Its clock is now a different one, and {{merge}} applies.
+
+Whenever A sets its clock or raises its Precedence, it forgets the rate
+compensation and what it learned for the weights, because they may be the cause of
+the error.
+
+## Two Clocks Meet {#merge}
+
+If A obtains a measurement with a device B of a different Precedence,
+the clock with the higher Precedence is kept:
+
+* If the Precedence of B is higher, A takes over the shared clock of B and its
+  Precedence.
+* If it is lower, A does nothing.
+
+This does not depend on which clock is ahead.  The Precedence is a property of a clock, not of a
+network or a group: devices of one group exchange messages whatever
+their Precedence is.
+
+When A takes over another clock that differs from its own by d, it MUST add d to
+all times in the timelines it holds, Decision Time and Start Times, so that
+the positions continue unchanged.  The only exception is that A
+remembers B and finds, as in {{step}}, that A itself has moved; then it
+MUST NOT add d.
+
+## Remembering Other Devices {#peers}
+
+A device can limit the number of devices it remembers; at least 8 are
+RECOMMENDED.  Two devices can only measure each other while each
+remembers the other, so an entry must not be replaced too early:
+
+* An entry is kept for at least 10 seconds, after which entries are replaced in
+  turn, and those without a recent measurement first.
+* A device can, if either of the two has not joined, if their Precedence
+  differs, or if it has sent a record of this device, replace an entry that has been
+  kept for 3 seconds and has no recent measurement.
+* An entry whose limit ({{measure}}) is being raised is kept for up to
+  60 seconds.
+* An entry can be replaced at once if nothing was heard for 5 seconds.
+
+# Timelines {#timelines}
+
+## State and Position
+
+The state of a timeline consists of the Run, Decision Time, Decider,
+Unit, the current segment, and optionally the next segment.  The state
+is always sent and replaced as a whole.
+
+The segment in effect at shared time t is the next segment if there is
+one and t is not before its Start Time, and the current segment
+otherwise.  The position is
+
+~~~
+position = Position + (t - Start Time) * Rate / 65536
+~~~
+
+A Rate of 65536 with Unit 1 is normal speed; 0 stops the timeline, and a
+negative Rate runs it backwards.  A device that joins late or was out of
+contact obtains the present position from the state alone.
+
+## Order of States {#order}
+
+Of two states of the same timeline, the one with the later Decision
+Time is used.  If these are equal, the one with the higher Decider is
+used.  If these are also equal, the remaining fields are compared as
+numbers in the order Run, Unit, current segment, presence of a next
+segment, next segment, each segment in the order of its fields; the higher
+value is used.  All devices therefore select the same state.
+
+## Changing a Timeline {#change}
+
+Any joined device can change a timeline that it follows.  It creates a new state:
+
+* The current segment is the segment in effect now, or, if the device
+  has no state, a segment that starts now at position 0 with Rate 0.
+* The next segment describes the change.  Its Start Time SHOULD be far enough
+  in the future for the message to reach all devices; the application
+  chooses it.
+* The Decision Time is the present shared time, or, if the state being
+  replaced has a Decision Time that is not earlier, that value plus one.
+* The Decider is the Device Number.
+* Run increases by one if the timeline starts anew, and stays the same
+  if a running timeline is adjusted.
+
+A pending next segment is replaced by the change.  An application that
+changes a value continuously SHOULD combine changes, so that no more
+than about ten states per second are created.
+
+## Receiving {#tl-rx}
+
+A device that has not joined discards TIMELINE messages.  A joined device
+uses a TIMELINE message only if
+
+1. the Precedence is its own,
+2. the Send Time is not more than 3 ms ahead of and not more than 1 second
+   behind its shared clock, and
+3. the Decision Time is not more than 5 seconds ahead of its shared
+   clock.
+
+Whenever it sends an ANNOUNCE message, a device MUST apply the third
+check to the states it holds and discard those that fail.  Without this, a damaged
+state could remain in one device forever.
+
+A state that is newer in the order of {{order}} replaces the one
+held.  A state that is not held yet is stored if the device follows the
+timeline or has room to keep it.
+
+## Following and Keeping {#keep}
+
+The application selects the Timeline Numbers that the device follows
+and can change them at any time.
+
+A device SHOULD also keep timelines that it does not follow.  It passes
+them on, which returns the state to a device that restarted and carries it to
+devices that cannot hear each other.  If room is short, a followed
+timeline takes the place of the kept one with the highest Follower Age.
+
+A device SHOULD have room for all timelines of the group.  If the
+devices between two followers have no room, and the followers cannot
+hear each other, changes do not pass between them.
+
+## Sending and Passing On {#relay}
+
+TIMELINE messages are scheduled separately for each link.
+
+After creating a state:
+: The device sends it three times, 30 ms apart.
+
+After receiving a newer state:
+: The device sends it on twice: at a random time 5 to 50 ms after receipt,
+  and again 60 to 150 ms later.  On its other links it sends the state
+  three times, 30 ms apart.  A still newer state replaces what has not been
+  sent yet.
+
+After hearing an older state:
+: The device sends its own state once after a random time of 3 to 100
+  ms, unless it has sent it within the last 300 ms or is about to.
+
+At other times:
+: The device sends one of the states it holds every 0.4 to 0.6 seconds.
+  It chooses at random, and prefers those that it has not sent for
+  long.  The choice of one device is independent of that of others.
+
+What a device sends does not depend on how often it has heard the same
+state from others.  The random times keep devices from sending together, as in
+{{RFC5148}}.  The regular traffic of a device is about two messages per second,
+however many timelines there are.
+
+## Forgetting {#forget}
+
+Follower Age tells how long ago a device that follows the timeline was
+heard.  A follower sends 0.  A device that keeps the timeline sends the time
+since the last evidence of a follower, rounded up to the next
+second, at most 65535.  A receiver takes the smaller of its own age and
+the received one.
+
+A device MUST discard a timeline that it does not follow when its age
+exceeds 600 seconds, and MUST NOT start to keep one whose received
+Follower Age exceeds 600.
+
+Follower Age is a time.  It does not count how often a state was passed on, and
+it is not used to decide whether two messages carry the same state or
+whether to send a message.  Without the age, devices would hand a timeline that nobody
+follows to each other forever.  Rounding up prevents the age from being reset by
+passing it on.
+
+A state that only one device holds is lost when that device
+restarts.  If all devices restart, all states are lost.
+
+# Interface to the Application {#interface}
+
+An implementation provides at least the following.  Names are
+examples.
+
+* Configure the Group Name and start or stop.
+* Follow or stop following a timeline.
+* Change a timeline ({{change}}).
+* Read the shared time, and whether the device has joined.
+* Read the state and the present position of a timeline.
+* Report that the state of a timeline changed or that the clock moved at
+  once.
+* Report the size of recent errors and the time since the last
+  measurement.
+
+The protocol determines the correct position.  Whether an output jumps
+to it, approaches it gradually, or stops, how long it continues without
+contact, and how its own output delay is taken into account are
+decisions of the application.
+
+Conversion to and from other formats is outside the scope of this
+document.
+
+# Use over Specific Lower Layers {#bindings}
+
+## ta-link {#over-talink}
+
+Messages are sent as unacknowledged broadcast data of ta-link
+{{TALINK}}.  The contents are exactly the ta-lslt message.  Other users of the same
+network can be told apart by the first four octets.  The receive time
+is the time that ta-link reports.
+
+## UDP {#over-udp}
+
+Each UDP {{RFC768}} datagram carries one message.
+
+* Messages are sent to a multicast group {{RFC1112}} with a TTL or hop limit of 1.
+  Address and port are to be determined ({{open}}).
+* The receiving socket accepts datagrams sent to the group.  Messages
+  are sent from a second socket.  A device discards its own messages by
+  comparing the source address and port with those of its second socket.
+* Each ANNOUNCE message, and each TIMELINE message with which a device
+  sends a state that it has created, is additionally sent, with the same contents and also with a
+  TTL or hop limit of 1, to the source address and port of each device of the
+  same group heard within the last 10 seconds, for up to 32 devices.
+  These copies are accepted on the second socket.
+
+The additional copies are needed because wireless access points commonly
+hold multicast traffic until a beacon {{RFC9119}}; in the measurements of {{status}}, it
+arrived after 0.1 seconds in the median and 0.2 seconds or more at worst.  The
+copy that arrives first is used, the other is recognized as repeated.
+
+A device MUST NOT send a datagram as a reply to a datagram.  The copies are
+the same message at the same time to all known devices; none of them is
+chosen as a partner, and none is expected to answer.
+
+## Other Lower Layers
+
+Any lower layer that meets {{lower}} can be used.  Its specification
+states how messages are delimited.  Where a lower layer
+already identifies the protocol and its rules do not allow
+the use of the first four octets, its specification can omit them.
+
+# Constants {#constants}
+
+The values were chosen by simulation and by tests with few devices.  They may
+change.
+
+| Name | Value |
+|---|---|
+| Interval of ANNOUNCE | 1 s +/-  50 ms |
+| Listening time after start | 3 s |
+| Records per message | up to 3 |
+| Validity of a measurement or record | 20 s |
+| Limit of the total: initial, minimum | 20 ms, 2 ms |
+| Time until the limit is doubled | 10 s |
+| Share of the error corrected | 1/4 |
+| Greatest correction | 1 ms per second |
+| Large error | more than 3 ms and more than twice the total |
+| Time until the Precedence is raised | 5 s |
+| Greatest rate compensation | +/- 60 parts per million |
+| Repetition after a change | 3 times, 30 ms apart |
+| Devices remembered as aligned | 64 |
+| Times a newer state is passed on | 2 |
+| Regular interval of TIMELINE, per device | 0.4 to 0.6 s |
+| Acceptance of Send Time | 3 ms ahead to 1 s behind |
+| Acceptance of Decision Time | up to 5 s ahead |
+| Forgetting | 600 s |
+{: #tab-constants title="Constants"}
+
+# Implementation Status {#status}
+{:removeInRFC="true"}
+
+This section follows {{RFC7942}}.  There is one experimental
+implementation by the author, a C core used unchanged in a
+simulation, on microcontrollers over ta-link, and on two operating
+systems over UDP.  It is not published yet.  It can additionally use an option of ANNOUNCE
+that this document does not define; the results marked with an asterisk
+were obtained with it.
+
+* Simulation with 3 to 40 devices, 10 percent loss, disconnection,
+  restart, and damaged memory: all of 1100 runs returned to one clock and one state(*), after at
+  most 27 seconds.  Without the option, the
+  difference between devices was at most 0.4 ms with 5 devices and 1.7
+  ms with 12 and with 40 devices, because the simulated lower layer sends a message 1
+  ms after the recorded time on average.
+* Simulation of a clock step of 3 seconds in one device, with 2 to 12
+  devices: in all of 3800 runs the positions were correct afterwards(*).
+* Simulation of two groups that meet, 1 to 20 devices each: in all of 480
+  runs one clock remained, after at most 10 seconds, and the timelines of both groups kept their
+  positions within 1 ms(*).
+* Simulation of 40 devices that hear only 6 neighbours on each side, with 30
+  timelines and no disconnection: changes reached all followers in 40 ms in the median and
+  0.2 seconds at worst; about 180 TIMELINE messages per second in total.
+* Three microcontrollers and a computer over ta-link, close together:
+  changes arrived in 1.7 ms in the median.  After a clock step or damaged memory in one
+  device, that device returned within 0.5 seconds and the clocks of the others did
+  not move.  Differences were at most 0.25 ms(*).
+* Three microcontrollers over ta-link, close together, without the
+  option: 0.03 ms in the median and 0.3 ms at most.  Without the fixed value
+  of {{sending}}, 0.05 to 0.1 ms in the median.
+* Two computers through a wireless access point, two instances on
+  each: differences of 0.3 to 0.8 ms in the median and at most 1.4 ms(*).
+  Changes arrived in 3 to 8 ms.  With an earlier version and multicast
+  only, the instances did not come together within 74 seconds.
+
+Not implemented: taking a Group Name by INVITE, and random Device
+Numbers (the microcontrollers use a hardware address).
+
+Not tested: more than four devices on radio, larger distances,
+congested channels, and Unit 2.
+
+# Security Considerations {#security}
+
+This document defines no authentication, integrity protection, or
+confidentiality.  Anyone who can send messages on the lower layer can
+read the Group Name and can then change timelines, change the shared clock,
+or keep a group from settling.  A single forged ANNOUNCE exchange with a high
+Precedence can replace the clock of a whole group.
+
+Where this is not acceptable, access to the lower layer has to be
+restricted, for example by a protected wireless network with only
+trusted devices.
+
+Over UDP, forged source addresses can cause a device to send copies to
+another host for 10 seconds.  The hop limit of 1 keeps these on the local network, and the
+number of destinations is limited.  Traffic is low, but
+the number of copies grows with the square of the number of devices;
+{{RFC8085}} applies.
+
+ta-lslt MUST NOT be used for functions on which the safety of people
+depends, such as emergency stops or the release of moving machinery.
+Messages can be lost, forged, or late, and the protocol gives no upper
+bound for the time until devices agree.
+
+# Privacy Considerations {#privacy}
+
+Following {{RFC6973}}: Device Numbers and Group Names are visible to
+anyone who can receive the messages.  A constant Device Number allows a device to be
+recognized at another time and place.  Devices that people carry SHOULD
+choose a new number at each start.  Group Names SHOULD NOT
+contain personal information.
+
+# IANA Considerations
+
+A UDP port number and a multicast address will be requested before
+publication as an RFC.  Protocol Number 0x02 is assigned by the holder of
+the Organization identifier, not by IANA.
+
+--- back
+
+# Example Messages {#examples}
+
+These messages use the provisional Organization identifier.
+
+ANNOUNCE with one record, sent one second after its sender created the shared clock (92 octets):
+
+~~~
+32 22 e5 02 01 01 00 01  62 65 6e 63 68 2d 30 31
+00 00 00 00 00 00 00 00  08 91 19 a2 2a b3 3b 81
+00 00 00 00 00 00 00 a1  55 66 77 01 00 00 00 02
+01 00 00 00 00 00 00 00  00 4c 4b 40 ff ff ff ff
+ff c2 f7 00 00 00 00 00  00 00 00 b2 55 66 77 01
+00 00 00 01 00 00 00 00  00 16 e3 60
+~~~
+
+TIMELINE with a next segment: timeline 1 starts in 0.5 seconds at position 0 with normal speed (108 octets):
+
+~~~
+32 22 e5 02 01 02 02 01  62 65 6e 63 68 2d 30 31
+00 00 00 00 00 00 00 00  08 91 19 a2 2a b3 3b 81
+00 00 00 00 00 16 e3 60  00 00 00 01 00 00 00 01
+00 00 00 00 00 16 e3 60  00 00 00 00 00 00 00 a1
+01 00 00 00 00 00 00 00  00 16 e3 60 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 1e 84 80
+00 00 00 00 00 00 00 00  00 01 00 00
+~~~
+
+# Open Issues {#open}
+{:removeInRFC="true"}
+
+* UDP port number and multicast addresses, and the rules for IPv6.
+* The final Organization identifier.
+* The values of {{constants}}, in particular with many devices.
+* The cost of additional copies over UDP with many devices.
+* When all devices start at the same time, several clocks are created
+  first and then come together.  With an earlier version and 20 devices this took 7
+  to 15 seconds.
+* If one device has a much longer delay than all others, it can take
+  more than a minute until it is aligned.
+* A device whose clock has just gone wrong can, until it returns, create a state that is
+  off by the same amount.  All devices agree on it until the next
+  change.
+
+# Change Log
+{:removeInRFC="true"}
+
+* 0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.
+* 0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.
+* 0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
+  longer matters.  A device whose own clock has moved returns to the others, and the
+  others do not follow it.
+* 0.0.3 (2026-12-29): stated that accuracy is also a goal.
+* 0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
+  Stage, and the Hops.
+  Passing on no longer depends on what others have sent.  Regular
+  TIMELINE messages are sent at a fixed rate per device.  Corrected and
+  extended the comparison with existing work.
+* 0.0.1 (2026-12-29): first draft.  Not submitted.
+
+# Acknowledgments
+{:numbered="false"}
+
+This protocol was designed and implemented with the help of an AI
+coding assistant.
