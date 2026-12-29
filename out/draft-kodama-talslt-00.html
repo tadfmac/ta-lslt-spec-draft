@@ -8,12 +8,12 @@
 <meta content="Hideyuki Kodama" name="author">
 <meta content="
        This document specifies ta-lslt, a small protocol with which a group
-of nearby devices shares one clock and any number of timelines on that
-clock, without a leader, a server, or an infrastructure network.  A
+of nearby devices shares one time base and any number of timelines on that
+time base, without a leader, a server, or an infrastructure network.  A
 timeline states which position is reached at which shared time and at
 which speed it advances, together with at most one change that takes
 effect at a stated time.  Any device can change a timeline, and
-devices that were separated return to one clock and one state when they
+devices that were separated return to one time base and one state when they
 can communicate again.  The protocol does not depend on a particular
 lower layer; this document defines its use over UDP, over
 lines between two devices, and over simple radio systems.  It defines no encryption or authentication. 
@@ -1264,12 +1264,12 @@ li > p:last-of-type:only-child {
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">This document specifies ta-lslt, a small protocol with which a group
-of nearby devices shares one clock and any number of timelines on that
-clock, without a leader, a server, or an infrastructure network.  A
+of nearby devices shares one time base and any number of timelines on that
+time base, without a leader, a server, or an infrastructure network.  A
 timeline states which position is reached at which shared time and at
 which speed it advances, together with at most one change that takes
 effect at a stated time.  Any device can change a timeline, and
-devices that were separated return to one clock and one state when they
+devices that were separated return to one time base and one state when they
 can communicate again.  The protocol does not depend on a particular
 lower layer; this document defines its use over UDP, over
 lines between two devices, and over simple radio systems.  It defines no encryption or authentication.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
@@ -1363,7 +1363,7 @@ lines between two devices, and over simple radio systems.  It defines no encrypt
             <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-groups" class="internal xref">Groups</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
-            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-clock-method-1" class="internal xref">Clock Method 1</a></p>
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-synchronization-method-1" class="internal xref">Synchronization Method 1</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
                 <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-sending" class="internal xref">Sending</a></p>
@@ -1381,7 +1381,7 @@ lines between two devices, and over simple radio systems.  It defines no encrypt
                 <p id="section-toc.1-1.5.2.5.1"><a href="#section-5.5" class="auto internal xref">5.5</a>.  <a href="#name-large-errors" class="internal xref">Large Errors</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.6">
-                <p id="section-toc.1-1.5.2.6.1"><a href="#section-5.6" class="auto internal xref">5.6</a>.  <a href="#name-two-clocks-meet" class="internal xref">Two Clocks Meet</a></p>
+                <p id="section-toc.1-1.5.2.6.1"><a href="#section-5.6" class="auto internal xref">5.6</a>.  <a href="#name-two-time-bases-meet" class="internal xref">Two Time Bases Meet</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.7">
                 <p id="section-toc.1-1.5.2.7.1"><a href="#section-5.7" class="auto internal xref">5.7</a>.  <a href="#name-remembering-other-devices" class="internal xref">Remembering Other Devices</a></p>
@@ -1493,7 +1493,7 @@ a USB cable, small battery-powered devices on a radio link that knows
 nothing of IP.  Each of these networks can keep its own devices together, but not
 all of them as one.<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">ta-lslt lets devices on different kinds of local networks share one
-clock and timelines.  It makes few demands on a network: messages of about a hundred
+time base and timelines.  It makes few demands on a network: messages of about a hundred
 octets that pass in both directions (<a href="#lower" class="auto internal xref">Section 2</a>).  A cable between two
 devices is enough, as is Ethernet, Wi-Fi, or a simple radio link.  A device that is
 attached to two networks connects them without being configured for it
@@ -1515,12 +1515,15 @@ The protocol handles three things only:<a href="#section-1-3" class="pilcrow">¶
 <p id="section-1-5">What a position means, and what a device does when a position is
 reached, is up to the application.  The protocol carries no audio,
 video, lighting levels, or device control.<a href="#section-1-5" class="pilcrow">¶</a></p>
-<p id="section-1-6">Examples of use are installations in which sound and lighting in
+<p id="section-1-6">The shared time base counts microseconds from a start that has no meaning.  It is
+not the time of day: devices do not know what time it is, and do not need to.  ta-lslt does not replace
+protocols such as NTP that set clocks to the time of day, and can be used together with them.<a href="#section-1-6" class="pilcrow">¶</a></p>
+<p id="section-1-7">Examples of use are installations in which sound and lighting in
 several rooms follow separate timelines, musical devices that share a
-tempo, and unattended exhibits that repeat a programme.<a href="#section-1-6" class="pilcrow">¶</a></p>
-<p id="section-1-7">Anyone may implement this specification without fee or membership.
+tempo, and unattended exhibits that repeat a programme.<a href="#section-1-7" class="pilcrow">¶</a></p>
+<p id="section-1-8">Anyone may implement this specification without fee or membership.
 The author does not assert any patent rights against implementations
-of this specification.<a href="#section-1-7" class="pilcrow">¶</a></p>
+of this specification.<a href="#section-1-8" class="pilcrow">¶</a></p>
 <div id="scope">
 <section id="section-1.1">
         <h3 id="name-scope">
@@ -1550,12 +1553,12 @@ design goal is this:<a href="#section-1.2-1" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
 <li class="normal ulEmpty" id="section-1.2-2.1">
             <p id="section-1.2-2.1.1">Whatever state the devices are in, once they can communicate with
-each other they return to one clock and one state for each timeline,
+each other they return to one time base and one state for each timeline,
 without a restart or any action by a person.<a href="#section-1.2-2.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-1.2-3">This goal has the highest priority, but it is not the only one.  The
-shared clock also has to be accurate enough for its purpose, so that
+shared time base also has to be accurate enough for its purpose, so that
 sound, light, and movement from different devices appear together.
 <a href="#clock" class="auto internal xref">Section 5</a> therefore contains rules that keep the difference between devices
 small.  Where the two goals conflict, returning to agreement comes
@@ -1581,7 +1584,7 @@ start and stop among applications on an IP network without a leader,
 describes the common state as a linear relation between time and
 beats, and lets every participant change it.  ta-lslt differs in that it has any number of
 timelines, changes that are agreed on before they take effect, a
-clock method without requests and responses, and
+method of synchronization without requests and responses, and
 no dependence on IP.<a href="#section-1.3-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.3-2.2">
@@ -1591,7 +1594,7 @@ one device, the grandmaster, provides the time.  It does not describe timelines.
 </li>
           <li class="normal" id="section-1.3-2.3">
             <p id="section-1.3-2.3.1">NTP <span>[<a href="#RFC5905" class="cite xref">RFC5905</a>]</span> and PTP <span>[<a href="#IEEE1588" class="cite xref">IEEE1588</a>]</span> synchronize clocks.  They do not
-describe timelines.  Clock Method 1 uses the calculation of NTP; as in
+describe timelines.  Synchronization Method 1 uses the calculation of NTP; as in
 the symmetric mode of NTP, both sides send at their own
 pace and each computes the difference by itself.<a href="#section-1.3-2.3.1" class="pilcrow">¶</a></p>
 </li>
@@ -1650,21 +1653,21 @@ appear in all capitals, as shown here.<a href="#section-1.4-1" class="pilcrow">�
 and is never adjusted.  Its starting value is arbitrary.<a href="#section-1.5-1.4.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.5-1.5">Shared clock:</dt>
+<dt id="section-1.5-1.5">Shared time base:</dt>
           <dd style="margin-left: 1.5em" id="section-1.5-1.6">
-            <p id="section-1.5-1.6.1">The clock that joined devices agree on, in microseconds.  Its zero is
-arbitrary.<a href="#section-1.5-1.6.1" class="pilcrow">¶</a></p>
+            <p id="section-1.5-1.6.1">The count of elapsed time that joined devices agree on, in microseconds.  Its zero is
+arbitrary, and it is not related to the time of day.  A shared time is a point on it.<a href="#section-1.5-1.6.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-1.5-1.7">Precedence:</dt>
           <dd style="margin-left: 1.5em" id="section-1.5-1.8">
-            <p id="section-1.5-1.8.1">A random number that belongs to a shared clock.  It decides which of
-two clocks is kept when their devices meet.<a href="#section-1.5-1.8.1" class="pilcrow">¶</a></p>
+            <p id="section-1.5-1.8.1">A random number that belongs to a shared time base.  It decides which of
+two time bases is kept when their devices meet.<a href="#section-1.5-1.8.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-1.5-1.9">Joined:</dt>
           <dd style="margin-left: 1.5em" id="section-1.5-1.10">
-            <p id="section-1.5-1.10.1">Having a shared clock.<a href="#section-1.5-1.10.1" class="pilcrow">¶</a></p>
+            <p id="section-1.5-1.10.1">Having a shared time base.<a href="#section-1.5-1.10.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-1.5-1.11">Group:</dt>
@@ -1680,7 +1683,7 @@ than one.<a href="#section-1.5-1.14.1" class="pilcrow">¶</a></p>
           <dd class="break"></dd>
 <dt id="section-1.5-1.15">Timeline:</dt>
           <dd style="margin-left: 1.5em" id="section-1.5-1.16">
-            <p id="section-1.5-1.16.1">A position that depends on the shared clock, identified by a Timeline
+            <p id="section-1.5-1.16.1">A position that depends on the shared time base, identified by a Timeline
 Number.<a href="#section-1.5-1.16.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
@@ -1794,7 +1797,7 @@ are sent as zero and ignored on receipt.<a href="#section-3.1-1" class="pilcrow"
             <tr>
               <td class="text-left" rowspan="1" colspan="1">7</td>
               <td class="text-left" rowspan="1" colspan="1">1</td>
-              <td class="text-left" rowspan="1" colspan="1">Clock Method: 1 = the method of <a href="#clock" class="auto internal xref">Section 5</a>
+              <td class="text-left" rowspan="1" colspan="1">Synchronization Method: 1 = the method of <a href="#clock" class="auto internal xref">Section 5</a>
 </td>
             </tr>
             <tr>
@@ -1841,7 +1844,7 @@ wherever they appear.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
 </div>
 <p id="section-3.2-5">A receiver <span class="bcp14">MUST</span> discard a message if the Organization, Protocol Number,
 or Version is not the one given here, if the Type is unknown, if the
-Clock Method is not the one it uses, if the Group Name differs from its
+Synchronization Method is not the one it uses, if the Group Name differs from its
 own, or if the message is too short for its contents.<a href="#section-3.2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1867,7 +1870,7 @@ own, or if the message is too short for its contents.<a href="#section-3.2-5" cl
             <tr>
               <td class="text-left" rowspan="1" colspan="1">24</td>
               <td class="text-left" rowspan="1" colspan="1">8</td>
-              <td class="text-left" rowspan="1" colspan="1">Precedence of the shared clock; 0 if the sender has not joined</td>
+              <td class="text-left" rowspan="1" colspan="1">Precedence of the shared time base; 0 if the sender has not joined</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">32</td>
@@ -1903,7 +1906,7 @@ own, or if the message is too short for its contents.<a href="#section-3.2-5" cl
             <tr>
               <td class="text-left" rowspan="1" colspan="1">60</td>
               <td class="text-left" rowspan="1" colspan="1">8</td>
-              <td class="text-left" rowspan="1" colspan="1">Offset (signed): shared clock minus local clock of the sender</td>
+              <td class="text-left" rowspan="1" colspan="1">Offset (signed): shared time base minus local clock of the sender</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">68</td>
@@ -1993,12 +1996,12 @@ message on the link.<a href="#section-3.3-6" class="pilcrow">¶</a></p>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">24</td>
               <td class="text-left" rowspan="1" colspan="1">8</td>
-              <td class="text-left" rowspan="1" colspan="1">Precedence of the shared clock</td>
+              <td class="text-left" rowspan="1" colspan="1">Precedence of the shared time base</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">32</td>
               <td class="text-left" rowspan="1" colspan="1">8</td>
-              <td class="text-left" rowspan="1" colspan="1">Send Time: shared clock</td>
+              <td class="text-left" rowspan="1" colspan="1">Send Time: shared time base</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">40</td>
@@ -2013,7 +2016,7 @@ message on the link.<a href="#section-3.3-6" class="pilcrow">¶</a></p>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">48</td>
               <td class="text-left" rowspan="1" colspan="1">8</td>
-              <td class="text-left" rowspan="1" colspan="1">Decision Time: shared clock, not 0</td>
+              <td class="text-left" rowspan="1" colspan="1">Decision Time: shared time base, not 0</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">56</td>
@@ -2066,7 +2069,7 @@ message on the link.<a href="#section-3.3-6" class="pilcrow">¶</a></p>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0</td>
               <td class="text-left" rowspan="1" colspan="1">8</td>
-              <td class="text-left" rowspan="1" colspan="1">Start Time: shared clock</td>
+              <td class="text-left" rowspan="1" colspan="1">Start Time: shared time base</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">8</td>
@@ -2137,10 +2140,10 @@ asked it to.<a href="#section-4-2" class="pilcrow">¶</a></p>
 </div>
 <div id="clock">
 <section id="section-5">
-      <h2 id="name-clock-method-1">
-<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-clock-method-1" class="section-name selfRef">Clock Method 1</a>
+      <h2 id="name-synchronization-method-1">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-synchronization-method-1" class="section-name selfRef">Synchronization Method 1</a>
       </h2>
-<p id="section-5-1">This section defines how devices agree on the shared clock.  Other
+<p id="section-5-1">This section defines how devices agree on the shared time base.  Other
 methods can be defined later.  All devices of a group <span class="bcp14">MUST</span> use the
 same method.<a href="#section-5-1" class="pilcrow">¶</a></p>
 <p id="section-5-2">There is no reference device.  Every device sends ANNOUNCE messages at
@@ -2157,7 +2160,7 @@ with a random variation of +/- 50 ms, whether it has joined or not.<a href="#sec
 <p id="section-5.1-2">The message <span class="bcp14">SHOULD</span> contain up to three records.  If more devices
 have been heard within the last 20 seconds, the device takes them in turn.
 Records and Sequence Numbers are kept separately for each link; the
-shared clock and the timelines are common to all links.<a href="#section-5.1-2" class="pilcrow">¶</a></p>
+shared time base and the timelines are common to all links.<a href="#section-5.1-2" class="pilcrow">¶</a></p>
 <p id="section-5.1-3">Send Time is the time at which the sender expects the message to leave.
 There is usually a delay between writing a message and its actual
 transmission, and it differs between kinds of devices; half of the
@@ -2178,18 +2181,18 @@ sending ANNOUNCE messages with Precedence 0.<a href="#section-5.2-1" class="pilc
 <ul class="normal">
 <li class="normal" id="section-5.2-2.1">
             <p id="section-5.2-2.1.1">If it obtains a measurement (<a href="#measure" class="auto internal xref">Section 5.3</a>) with a joined device,
-it takes over the shared clock computed from that measurement, and its
+it takes over the shared time base computed from that measurement, and its
 Precedence.<a href="#section-5.2-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.2-2.2">
             <p id="section-5.2-2.2.1">If it has heard no joined device within the last 3 seconds, it
-creates a shared clock that starts at 0, and chooses a random Precedence between 1 and
+creates a shared time base that starts at 0, and chooses a random Precedence between 1 and
 2^63.<a href="#section-5.2-2.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-5.2-3">A device that restarts does the same and does not need to remember
 anything.<a href="#section-5.2-3" class="pilcrow">¶</a></p>
-<p id="section-5.2-4">A shared clock of 10^18 or more in magnitude, or a Precedence above
+<p id="section-5.2-4">A shared time base of 10^18 or more in magnitude, or a Precedence above
 2^64 - 2^40, is impossible.  A device that finds itself with such a value <span class="bcp14">MUST</span> act as if it had
 just started, and a device <span class="bcp14">MUST</span> ignore ANNOUNCE messages with such
 values.<a href="#section-5.2-4" class="pilcrow">¶</a></p>
@@ -2221,8 +2224,8 @@ messages.  Let<a href="#section-5.3-1" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-5.3-4">
 <pre>
 total  = (t2 - t1) + (t4 - t3)
-diff   = ((t2 - t1) - (t4 - t3)) / 2       local clock of B minus A
-error  = diff + Offset(B) - Offset(A)      shared clock of B minus A
+diff   = ((t2 - t1) - (t4 - t3)) / 2    local clock of B minus A
+error  = diff + Offset(B) - Offset(A)   shared time base of B minus A
 </pre><a href="#section-5.3-4" class="pilcrow">¶</a>
 </div>
 <p id="section-5.3-5">A <span class="bcp14">MUST</span> ignore the record unless its Boot Number and Sequence Number
@@ -2258,13 +2261,13 @@ devices apart forever on a slow link.<a href="#section-5.3-9" class="pilcrow">¶
         <h3 id="name-small-corrections">
 <a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-small-corrections" class="section-name selfRef">Small Corrections</a>
         </h3>
-<p id="section-5.4-1">When A and B have the same Precedence and the error is small (<a href="#step" class="auto internal xref">Section 5.5</a>), A moves its shared clock towards that of B by<a href="#section-5.4-1" class="pilcrow">¶</a></p>
+<p id="section-5.4-1">When A and B have the same Precedence and the error is small (<a href="#step" class="auto internal xref">Section 5.5</a>), A moves its shared time base towards that of B by<a href="#section-5.4-1" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-5.4-2">
 <pre>
 correction = error / 4 * weight            0.25 &lt;= weight &lt;= 1
 </pre><a href="#section-5.4-2" class="pilcrow">¶</a>
 </div>
-<p id="section-5.4-3">and changes its shared clock by no more than 1 ms per second in total.
+<p id="section-5.4-3">and changes its shared time base by no more than 1 ms per second in total.
 The same calculation is used for either sign of the error.
 A does this for each device separately, when the measurement is made.<a href="#section-5.4-3" class="pilcrow">¶</a></p>
 <p id="section-5.4-4">The weight is a local choice; 1 is always allowed.  It is <span class="bcp14">RECOMMENDED</span> to
@@ -2277,7 +2280,7 @@ parts of a group can stay apart.<a href="#section-5.4-4" class="pilcrow">¶</a><
 corrections: for each correction of 1 ms it changes a rate compensation
 by 20 parts per million, limited to +/- 60 parts per million, and
 reduces the compensation by 0.01 percent at each step.  The
-compensation keeps the clock close while the device is out of contact.<a href="#section-5.4-5" class="pilcrow">¶</a></p>
+compensation keeps the time base close while the device is out of contact.<a href="#section-5.4-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="step">
@@ -2287,9 +2290,9 @@ compensation keeps the clock close while the device is out of contact.<a href="#
         </h3>
 <p id="section-5.5-1">An error is large if its magnitude exceeds both 3 ms and twice the
 total of the measurement.  Devices with the same Precedence were aligned at
-some time, so a large error between them means that the clock of at least one
+some time, so a large error between them means that the time base of at least one
 has moved.  Which one is found by looking at what has changed, not at
-the values of the clocks.<a href="#section-5.5-1" class="pilcrow">¶</a></p>
+the values of the time bases.<a href="#section-5.5-1" class="pilcrow">¶</a></p>
 <p id="section-5.5-2">For this, a device remembers with which devices it was aligned, that is, had the same
 Precedence and a small error, and what their Offset was at that time.  Room for 64 devices is
 <span class="bcp14">RECOMMENDED</span>.  If A finds a large error with B at the same Precedence:<a href="#section-5.5-2" class="pilcrow">¶</a></p>
@@ -2297,8 +2300,8 @@ Precedence and a small error, and what their Offset was at that time.  Room for 
 <li class="normal" id="section-5.5-3.1">
             <p id="section-5.5-3.1.1">If A remembers B, and the Offset of B has changed by less than half of
 the error since then, B has not moved, so A has.  A sets its shared
-clock to that of B.  It keeps its timelines as they are, because
-their times were given on the clock to which it returns.<a href="#section-5.5-3.1.1" class="pilcrow">¶</a></p>
+time base to that of B.  It keeps its timelines as they are, because
+their times were given on the time base to which it returns.<a href="#section-5.5-3.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.5-3.2">
             <p id="section-5.5-3.2.1">Otherwise A does nothing and leaves the correction to B.<a href="#section-5.5-3.2.1" class="pilcrow">¶</a></p>
@@ -2307,34 +2310,34 @@ their times were given on the clock to which it returns.<a href="#section-5.5-3.
             <p id="section-5.5-3.3.1">If A has seen large errors at the same Precedence for more than 5
 seconds, without a pause of more than 3 seconds, the case is not going to be
 resolved in this way.  A then adds a random number between 1 and 2^32 to its
-Precedence.  Its clock is now a different one, and <a href="#merge" class="auto internal xref">Section 5.6</a> applies.<a href="#section-5.5-3.3.1" class="pilcrow">¶</a></p>
+Precedence.  Its time base is now a different one, and <a href="#merge" class="auto internal xref">Section 5.6</a> applies.<a href="#section-5.5-3.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-5.5-4">Whenever A sets its clock or raises its Precedence, it forgets the rate
+<p id="section-5.5-4">Whenever A sets its time base or raises its Precedence, it forgets the rate
 compensation and what it learned for the weights, because they may be the cause of
 the error.<a href="#section-5.5-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="merge">
 <section id="section-5.6">
-        <h3 id="name-two-clocks-meet">
-<a href="#section-5.6" class="section-number selfRef">5.6. </a><a href="#name-two-clocks-meet" class="section-name selfRef">Two Clocks Meet</a>
+        <h3 id="name-two-time-bases-meet">
+<a href="#section-5.6" class="section-number selfRef">5.6. </a><a href="#name-two-time-bases-meet" class="section-name selfRef">Two Time Bases Meet</a>
         </h3>
 <p id="section-5.6-1">If A obtains a measurement with a device B of a different Precedence,
-the clock with the higher Precedence is kept:<a href="#section-5.6-1" class="pilcrow">¶</a></p>
+the time base with the higher Precedence is kept:<a href="#section-5.6-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-5.6-2.1">
-            <p id="section-5.6-2.1.1">If the Precedence of B is higher, A takes over the shared clock of B and its
+            <p id="section-5.6-2.1.1">If the Precedence of B is higher, A takes over the shared time base of B and its
 Precedence.<a href="#section-5.6-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.6-2.2">
             <p id="section-5.6-2.2.1">If it is lower, A does nothing.<a href="#section-5.6-2.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-5.6-3">This does not depend on which clock is ahead.  The Precedence is a property of a clock, not of a
+<p id="section-5.6-3">This does not depend on which time base is ahead.  The Precedence is a property of a time base, not of a
 network or a group: devices of one group exchange messages whatever
 their Precedence is.<a href="#section-5.6-3" class="pilcrow">¶</a></p>
-<p id="section-5.6-4">When A takes over another clock that differs from its own by d, it <span class="bcp14">MUST</span> add d to
+<p id="section-5.6-4">When A takes over another time base that differs from its own by d, it <span class="bcp14">MUST</span> add d to
 all times in the timelines it holds, Decision Time and Start Times, so that
 the positions continue unchanged.  The only exception is that A
 remembers B and finds, as in <a href="#step" class="auto internal xref">Section 5.5</a>, that A itself has moved; then it
@@ -2456,11 +2459,11 @@ uses a TIMELINE message only if<a href="#section-6.4-1" class="pilcrow">¶</a></
 </li>
           <li id="section-6.4-2.2">
             <p id="section-6.4-2.2.1">the Send Time is not more than 3 ms ahead of and not more than 1 second
-behind its shared clock, and<a href="#section-6.4-2.2.1" class="pilcrow">¶</a></p>
+behind its shared time base, and<a href="#section-6.4-2.2.1" class="pilcrow">¶</a></p>
 </li>
           <li id="section-6.4-2.3">
             <p id="section-6.4-2.3.1">the Decision Time is not more than 5 seconds ahead of its shared
-clock.<a href="#section-6.4-2.3.1" class="pilcrow">¶</a></p>
+time base.<a href="#section-6.4-2.3.1" class="pilcrow">¶</a></p>
 </li>
         </ol>
 <p id="section-6.4-3">Whenever it sends an ANNOUNCE message, a device <span class="bcp14">MUST</span> apply the third
@@ -2575,7 +2578,7 @@ examples.<a href="#section-7-1" class="pilcrow">¶</a></p>
           <p id="section-7-2.5.1">Read the state and the present position of a timeline.<a href="#section-7-2.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-7-2.6">
-          <p id="section-7-2.6.1">Report that the state of a timeline changed or that the clock moved at
+          <p id="section-7-2.6.1">Report that the state of a timeline changed or that the time base moved at
 once.<a href="#section-7-2.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-7-2.7">
@@ -2812,19 +2815,19 @@ were obtained with it.<a href="#section-10-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-10-3.1">
           <p id="section-10-3.1.1">Simulation with 3 to 40 devices, 10 percent loss, disconnection,
-restart, and damaged memory: all of 1100 runs returned to one clock and one state(*), after at
+restart, and damaged memory: all of 1100 runs returned to one time base and one state(*), after at
 most 27 seconds.  Without the option, the
 difference between devices was at most 0.4 ms with 5 devices and 1.7
 ms with 12 and with 40 devices, because the simulated lower layer sends a message 1
 ms after the recorded time on average.<a href="#section-10-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-3.2">
-          <p id="section-10-3.2.1">Simulation of a clock step of 3 seconds in one device, with 2 to 12
+          <p id="section-10-3.2.1">Simulation of a time base step of 3 seconds in one device, with 2 to 12
 devices: in all of 3800 runs the positions were correct afterwards(*).<a href="#section-10-3.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-3.3">
           <p id="section-10-3.3.1">Simulation of two groups that meet, 1 to 20 devices each: in all of 480
-runs one clock remained, after at most 10 seconds, and the timelines of both groups kept their
+runs one time base remained, after at most 10 seconds, and the timelines of both groups kept their
 positions within 1 ms(*).<a href="#section-10-3.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-3.4">
@@ -2834,8 +2837,8 @@ timelines and no disconnection: changes reached all followers in 40 ms in the me
 </li>
         <li class="normal" id="section-10-3.5">
           <p id="section-10-3.5.1">Three microcontrollers and a computer over ta-link, close together:
-changes arrived in 1.7 ms in the median.  After a clock step or damaged memory in one
-device, that device returned within 0.5 seconds and the clocks of the others did
+changes arrived in 1.7 ms in the median.  After a time base step or damaged memory in one
+device, that device returned within 0.5 seconds and the time bases of the others did
 not move.  Differences were at most 0.25 ms(*).<a href="#section-10-3.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-3.6">
@@ -2847,8 +2850,8 @@ of <a href="#sending" class="auto internal xref">Section 5.1</a>, 0.05 to 0.1 ms
           <p id="section-10-3.7.1">Three networks as one: two computers and a single-board computer over UDP and Wi-Fi, a microcontroller on
 the USB port of one of them, and two more microcontrollers behind it over ESP-NOW, with the
 implementation without the option.  Differences between the wireless microcontrollers and a
-computer were 0.3 to 0.6 ms in the median and at most 0.9 ms.  When the clock of one microcontroller was moved and the memory
-of another was damaged, the clocks of the computers did not move.<a href="#section-10-3.7.1" class="pilcrow">¶</a></p>
+computer were 0.3 to 0.6 ms in the median and at most 0.9 ms.  When the time base of one microcontroller was moved and the memory
+of another was damaged, the time bases of the computers did not move.<a href="#section-10-3.7.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-3.8">
           <p id="section-10-3.8.1">Two computers through a wireless access point, two instances on
@@ -2870,9 +2873,9 @@ congested channels, and Unit 2.<a href="#section-10-5" class="pilcrow">¶</a></p
       </h2>
 <p id="section-11-1">This document defines no authentication, integrity protection, or
 confidentiality.  Anyone who can send messages on the lower layer can
-read the Group Name and can then change timelines, change the shared clock,
+read the Group Name and can then change timelines, change the shared time base,
 or keep a group from settling.  A single forged ANNOUNCE exchange with a high
-Precedence can replace the clock of a whole group.<a href="#section-11-1" class="pilcrow">¶</a></p>
+Precedence can replace the time base of a whole group.<a href="#section-11-1" class="pilcrow">¶</a></p>
 <p id="section-11-2">Where this is not acceptable, access to the lower layer has to be
 restricted, for example by a protected wireless network with only
 trusted devices.<a href="#section-11-2" class="pilcrow">¶</a></p>
@@ -3052,7 +3055,7 @@ the Organization identifier, not by IANA.<a href="#section-13-1" class="pilcrow"
 <a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-example-messages" class="section-name selfRef">Example Messages</a>
       </h2>
 <p id="appendix-A-1">These messages use the provisional Organization identifier.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
-<p id="appendix-A-2">ANNOUNCE with one record, sent one second after its sender created the shared clock (92 octets):<a href="#appendix-A-2" class="pilcrow">¶</a></p>
+<p id="appendix-A-2">ANNOUNCE with one record, sent one second after its sender created the shared time base (92 octets):<a href="#appendix-A-2" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="appendix-A-3">
 <pre>
 32 22 e5 02 01 01 00 01  62 65 6e 63 68 2d 30 31
@@ -3097,7 +3100,7 @@ ff c2 f7 00 00 00 00 00  00 00 00 b2 55 66 77 01
           <p id="appendix-B-2.4.1">The cost of additional copies over UDP with many devices.<a href="#appendix-B-2.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.5">
-          <p id="appendix-B-2.5.1">When all devices start at the same time, several clocks are created
+          <p id="appendix-B-2.5.1">When all devices start at the same time, several time bases are created
 first and then come together.  With an earlier version and 20 devices this took 7
 to 15 seconds.<a href="#appendix-B-2.5.1" class="pilcrow">¶</a></p>
 </li>
@@ -3106,7 +3109,7 @@ to 15 seconds.<a href="#appendix-B-2.5.1" class="pilcrow">¶</a></p>
 more than a minute until it is aligned.<a href="#appendix-B-2.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.7">
-          <p id="appendix-B-2.7.1">A device whose clock has just gone wrong can, until it returns, create a state that is
+          <p id="appendix-B-2.7.1">A device whose time base has just gone wrong can, until it returns, create a state that is
 off by the same amount.  All devices agree on it until the next
 change.<a href="#appendix-B-2.7.1" class="pilcrow">¶</a></p>
 </li>
@@ -3121,38 +3124,42 @@ change.<a href="#appendix-B-2.7.1" class="pilcrow">¶</a></p>
 <p id="appendix-C-1">This section is to be removed before publishing as an RFC.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-C-2.1">
-          <p id="appendix-C-2.1.1">0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.
-Defined the use over lines between two devices and over connectionless radio.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.1.1">0.0.10 (2026-12-30): what was called "shared clock" is now called "shared time base", and the text says that it is
+not the time of day.  The messages are unchanged.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.2">
-          <p id="appendix-C-2.2.1">0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.2.1">0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.
+Defined the use over lines between two devices and over connectionless radio.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.3">
-          <p id="appendix-C-2.3.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.3.1">0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.4">
-          <p id="appendix-C-2.4.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.4.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.5">
-          <p id="appendix-C-2.5.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.5.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.6">
-          <p id="appendix-C-2.6.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
-longer matters.  A device whose own clock has moved returns to the others, and the
-others do not follow it.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.6.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.7">
-          <p id="appendix-C-2.7.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.7.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
+longer matters.  A device whose own clock has moved returns to the others, and the
+others do not follow it.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.8">
-          <p id="appendix-C-2.8.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
+          <p id="appendix-C-2.8.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.8.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-C-2.9">
+          <p id="appendix-C-2.9.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
 Stage, and the Hops.
 Passing on no longer depends on what others have sent.  Regular
 TIMELINE messages are sent at a fixed rate per device.  Corrected and
-extended the comparison with existing work.<a href="#appendix-C-2.8.1" class="pilcrow">¶</a></p>
+extended the comparison with existing work.<a href="#appendix-C-2.9.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-2.9">
-          <p id="appendix-C-2.9.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.9.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.10">
+          <p id="appendix-C-2.10.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.10.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>

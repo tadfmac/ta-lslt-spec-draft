@@ -128,12 +128,12 @@ informative:
 --- abstract
 
 This document specifies ta-lslt, a small protocol with which a group
-of nearby devices shares one clock and any number of timelines on that
-clock, without a leader, a server, or an infrastructure network.  A
+of nearby devices shares one time base and any number of timelines on that
+time base, without a leader, a server, or an infrastructure network.  A
 timeline states which position is reached at which shared time and at
 which speed it advances, together with at most one change that takes
 effect at a stated time.  Any device can change a timeline, and
-devices that were separated return to one clock and one state when they
+devices that were separated return to one time base and one state when they
 can communicate again.  The protocol does not depend on a particular
 lower layer; this document defines its use over UDP, over
 lines between two devices, and over simple radio systems.  It defines no encryption or authentication.
@@ -152,7 +152,7 @@ nothing of IP.  Each of these networks can keep its own devices together, but no
 all of them as one.
 
 ta-lslt lets devices on different kinds of local networks share one
-clock and timelines.  It makes few demands on a network: messages of about a hundred
+time base and timelines.  It makes few demands on a network: messages of about a hundred
 octets that pass in both directions ({{lower}}).  A cable between two
 devices is enough, as is Ethernet, Wi-Fi, or a simple radio link.  A device that is
 attached to two networks connects them without being configured for it
@@ -169,6 +169,10 @@ The protocol handles three things only:
 What a position means, and what a device does when a position is
 reached, is up to the application.  The protocol carries no audio,
 video, lighting levels, or device control.
+
+The shared time base counts microseconds from a start that has no meaning.  It is
+not the time of day: devices do not know what time it is, and do not need to.  ta-lslt does not replace
+protocols such as NTP that set clocks to the time of day, and can be used together with them.
 
 Examples of use are installations in which sound and lighting in
 several rooms follow separate timelines, musical devices that share a
@@ -201,11 +205,11 @@ ta-lslt does not try to prevent every temporary disagreement.  Its
 design goal is this:
 
 > Whatever state the devices are in, once they can communicate with
-> each other they return to one clock and one state for each timeline,
+> each other they return to one time base and one state for each timeline,
 > without a restart or any action by a person.
 
 This goal has the highest priority, but it is not the only one.  The
-shared clock also has to be accurate enough for its purpose, so that
+shared time base also has to be accurate enough for its purpose, so that
 sound, light, and movement from different devices appear together.
 {{clock}} therefore contains rules that keep the difference between devices
 small.  Where the two goals conflict, returning to agreement comes
@@ -227,13 +231,13 @@ connects different kinds of local networks, needs no leader, and does not depend
   describes the common state as a linear relation between time and
   beats, and lets every participant change it.  ta-lslt differs in that it has any number of
   timelines, changes that are agreed on before they take effect, a
-  clock method without requests and responses, and
+  method of synchronization without requests and responses, and
   no dependence on IP.
 * The generalized PTP of {{IEEE802.1AS}} passes a clock across different media, such as
   Ethernet and Wi-Fi.  It requires support for it in every bridge on the way, and
   one device, the grandmaster, provides the time.  It does not describe timelines.
 * NTP {{RFC5905}} and PTP {{IEEE1588}} synchronize clocks.  They do not
-  describe timelines.  Clock Method 1 uses the calculation of NTP; as in
+  describe timelines.  Synchronization Method 1 uses the calculation of NTP; as in
   the symmetric mode of NTP, both sides send at their own
   pace and each computes the difference by itself.
 * Clock synchronization in sensor networks without a leader, by small
@@ -264,16 +268,16 @@ Local clock:
 : A clock of the device that runs continuously, counts microseconds,
   and is never adjusted.  Its starting value is arbitrary.
 
-Shared clock:
-: The clock that joined devices agree on, in microseconds.  Its zero is
-  arbitrary.
+Shared time base:
+: The count of elapsed time that joined devices agree on, in microseconds.  Its zero is
+  arbitrary, and it is not related to the time of day.  A shared time is a point on it.
 
 Precedence:
-: A random number that belongs to a shared clock.  It decides which of
-  two clocks is kept when their devices meet.
+: A random number that belongs to a shared time base.  It decides which of
+  two time bases is kept when their devices meet.
 
 Joined:
-: Having a shared clock.
+: Having a shared time base.
 
 Group:
 : The devices that are configured with the same Group Name.
@@ -283,7 +287,7 @@ Link:
   than one.
 
 Timeline:
-: A position that depends on the shared clock, identified by a Timeline
+: A position that depends on the shared time base, identified by a Timeline
   Number.
 
 Segment:
@@ -329,7 +333,7 @@ are sent as zero and ignored on receipt.
 | 4 | 1 | Version: 0x01 |
 | 5 | 1 | Type: 1 = ANNOUNCE, 2 = TIMELINE |
 | 6 | 1 | Flags |
-| 7 | 1 | Clock Method: 1 = the method of {{clock}} |
+| 7 | 1 | Synchronization Method: 1 = the method of {{clock}} |
 | 8 | 16 | Group Name, padded with zero octets |
 {: #tab-header title="Common header"}
 
@@ -351,21 +355,21 @@ Flags:
 
 A receiver MUST discard a message if the Organization, Protocol Number,
 or Version is not the one given here, if the Type is unknown, if the
-Clock Method is not the one it uses, if the Group Name differs from its
+Synchronization Method is not the one it uses, if the Group Name differs from its
 own, or if the message is too short for its contents.
 
 ## ANNOUNCE {#announce}
 
 | Offset | Size | Field |
 |---|---|---|
-| 24 | 8 | Precedence of the shared clock; 0 if the sender has not joined |
+| 24 | 8 | Precedence of the shared time base; 0 if the sender has not joined |
 | 32 | 8 | Device Number |
 | 40 | 4 | Boot Number |
 | 44 | 4 | Sequence Number |
 | 48 | 1 | Record Count n |
 | 49 | 3 | Reserved |
 | 52 | 8 | Send Time: local clock of the sender, see {{sending}} |
-| 60 | 8 | Offset (signed): shared clock minus local clock of the sender |
+| 60 | 8 | Offset (signed): shared time base minus local clock of the sender |
 | 68 | 24 n | Records |
 | 68 + 24 n | | Options |
 {: #tab-announce title="ANNOUNCE"}
@@ -400,11 +404,11 @@ message on the link.
 
 | Offset | Size | Field |
 |---|---|---|
-| 24 | 8 | Precedence of the shared clock |
-| 32 | 8 | Send Time: shared clock |
+| 24 | 8 | Precedence of the shared time base |
+| 32 | 8 | Send Time: shared time base |
 | 40 | 4 | Timeline Number, not 0 |
 | 44 | 4 | Run |
-| 48 | 8 | Decision Time: shared clock, not 0 |
+| 48 | 8 | Decision Time: shared time base, not 0 |
 | 56 | 8 | Decider: Device Number |
 | 64 | 1 | Unit of the position |
 | 65 | 1 | Reserved |
@@ -417,7 +421,7 @@ A segment consists of:
 
 | Offset | Size | Field |
 |---|---|---|
-| 0 | 8 | Start Time: shared clock |
+| 0 | 8 | Start Time: shared time base |
 | 8 | 8 | Position at the Start Time (signed) |
 | 16 | 4 | Rate (signed): change of position per microsecond, times 65536 |
 {: #tab-segment title="Segment"}
@@ -450,9 +454,9 @@ asked it to.
 The name separates groups.  It is not a secret and gives no protection
 ({{security}}).
 
-# Clock Method 1 {#clock}
+# Synchronization Method 1 {#clock}
 
-This section defines how devices agree on the shared clock.  Other
+This section defines how devices agree on the shared time base.  Other
 methods can be defined later.  All devices of a group MUST use the
 same method.
 
@@ -469,7 +473,7 @@ with a random variation of +/- 50 ms, whether it has joined or not.
 The message SHOULD contain up to three records.  If more devices
 have been heard within the last 20 seconds, the device takes them in turn.
 Records and Sequence Numbers are kept separately for each link; the
-shared clock and the timelines are common to all links.
+shared time base and the timelines are common to all links.
 
 Send Time is the time at which the sender expects the message to leave.
 There is usually a delay between writing a message and its actual
@@ -486,16 +490,16 @@ A device that starts has not joined.  It listens for 3 seconds, while
 sending ANNOUNCE messages with Precedence 0.
 
 * If it obtains a measurement ({{measure}}) with a joined device,
-  it takes over the shared clock computed from that measurement, and its
+  it takes over the shared time base computed from that measurement, and its
   Precedence.
 * If it has heard no joined device within the last 3 seconds, it
-  creates a shared clock that starts at 0, and chooses a random Precedence between 1 and
+  creates a shared time base that starts at 0, and chooses a random Precedence between 1 and
   2^63.
 
 A device that restarts does the same and does not need to remember
 anything.
 
-A shared clock of 10^18 or more in magnitude, or a Precedence above
+A shared time base of 10^18 or more in magnitude, or a Precedence above
 2^64 - 2^40, is impossible.  A device that finds itself with such a value MUST act as if it had
 just started, and a device MUST ignore ANNOUNCE messages with such
 values.
@@ -515,8 +519,8 @@ Then
 
 ~~~
 total  = (t2 - t1) + (t4 - t3)
-diff   = ((t2 - t1) - (t4 - t3)) / 2       local clock of B minus A
-error  = diff + Offset(B) - Offset(A)      shared clock of B minus A
+diff   = ((t2 - t1) - (t4 - t3)) / 2    local clock of B minus A
+error  = diff + Offset(B) - Offset(A)   shared time base of B minus A
 ~~~
 
 A MUST ignore the record unless its Boot Number and Sequence Number
@@ -544,13 +548,13 @@ devices apart forever on a slow link.
 
 ## Small Corrections {#small}
 
-When A and B have the same Precedence and the error is small ({{step}}), A moves its shared clock towards that of B by
+When A and B have the same Precedence and the error is small ({{step}}), A moves its shared time base towards that of B by
 
 ~~~
 correction = error / 4 * weight            0.25 <= weight <= 1
 ~~~
 
-and changes its shared clock by no more than 1 ms per second in total.
+and changes its shared time base by no more than 1 ms per second in total.
 The same calculation is used for either sign of the error.
 A does this for each device separately, when the measurement is made.
 
@@ -565,15 +569,15 @@ A device SHOULD also learn the rate of its own oscillator from its
 corrections: for each correction of 1 ms it changes a rate compensation
 by 20 parts per million, limited to +/- 60 parts per million, and
 reduces the compensation by 0.01 percent at each step.  The
-compensation keeps the clock close while the device is out of contact.
+compensation keeps the time base close while the device is out of contact.
 
 ## Large Errors {#step}
 
 An error is large if its magnitude exceeds both 3 ms and twice the
 total of the measurement.  Devices with the same Precedence were aligned at
-some time, so a large error between them means that the clock of at least one
+some time, so a large error between them means that the time base of at least one
 has moved.  Which one is found by looking at what has changed, not at
-the values of the clocks.
+the values of the time bases.
 
 For this, a device remembers with which devices it was aligned, that is, had the same
 Precedence and a small error, and what their Offset was at that time.  Room for 64 devices is
@@ -581,32 +585,32 @@ RECOMMENDED.  If A finds a large error with B at the same Precedence:
 
 * If A remembers B, and the Offset of B has changed by less than half of
   the error since then, B has not moved, so A has.  A sets its shared
-  clock to that of B.  It keeps its timelines as they are, because
-  their times were given on the clock to which it returns.
+  time base to that of B.  It keeps its timelines as they are, because
+  their times were given on the time base to which it returns.
 * Otherwise A does nothing and leaves the correction to B.
 * If A has seen large errors at the same Precedence for more than 5
   seconds, without a pause of more than 3 seconds, the case is not going to be
   resolved in this way.  A then adds a random number between 1 and 2^32 to its
-  Precedence.  Its clock is now a different one, and {{merge}} applies.
+  Precedence.  Its time base is now a different one, and {{merge}} applies.
 
-Whenever A sets its clock or raises its Precedence, it forgets the rate
+Whenever A sets its time base or raises its Precedence, it forgets the rate
 compensation and what it learned for the weights, because they may be the cause of
 the error.
 
-## Two Clocks Meet {#merge}
+## Two Time Bases Meet {#merge}
 
 If A obtains a measurement with a device B of a different Precedence,
-the clock with the higher Precedence is kept:
+the time base with the higher Precedence is kept:
 
-* If the Precedence of B is higher, A takes over the shared clock of B and its
+* If the Precedence of B is higher, A takes over the shared time base of B and its
   Precedence.
 * If it is lower, A does nothing.
 
-This does not depend on which clock is ahead.  The Precedence is a property of a clock, not of a
+This does not depend on which time base is ahead.  The Precedence is a property of a time base, not of a
 network or a group: devices of one group exchange messages whatever
 their Precedence is.
 
-When A takes over another clock that differs from its own by d, it MUST add d to
+When A takes over another time base that differs from its own by d, it MUST add d to
 all times in the timelines it holds, Decision Time and Start Times, so that
 the positions continue unchanged.  The only exception is that A
 remembers B and finds, as in {{step}}, that A itself has moved; then it
@@ -682,9 +686,9 @@ uses a TIMELINE message only if
 
 1. the Precedence is its own,
 2. the Send Time is not more than 3 ms ahead of and not more than 1 second
-   behind its shared clock, and
+   behind its shared time base, and
 3. the Decision Time is not more than 5 seconds ahead of its shared
-   clock.
+   time base.
 
 Whenever it sends an ANNOUNCE message, a device MUST apply the third
 check to the states it holds and discard those that fail.  Without this, a damaged
@@ -766,7 +770,7 @@ examples.
 * Change a timeline ({{change}}).
 * Read the shared time, and whether the device has joined.
 * Read the state and the present position of a timeline.
-* Report that the state of a timeline changed or that the clock moved at
+* Report that the state of a timeline changed or that the time base moved at
   once.
 * Report the size of recent errors and the time since the last
   measurement.
@@ -894,22 +898,22 @@ that this document does not define; the results marked with an asterisk
 were obtained with it.
 
 * Simulation with 3 to 40 devices, 10 percent loss, disconnection,
-  restart, and damaged memory: all of 1100 runs returned to one clock and one state(*), after at
+  restart, and damaged memory: all of 1100 runs returned to one time base and one state(*), after at
   most 27 seconds.  Without the option, the
   difference between devices was at most 0.4 ms with 5 devices and 1.7
   ms with 12 and with 40 devices, because the simulated lower layer sends a message 1
   ms after the recorded time on average.
-* Simulation of a clock step of 3 seconds in one device, with 2 to 12
+* Simulation of a time base step of 3 seconds in one device, with 2 to 12
   devices: in all of 3800 runs the positions were correct afterwards(*).
 * Simulation of two groups that meet, 1 to 20 devices each: in all of 480
-  runs one clock remained, after at most 10 seconds, and the timelines of both groups kept their
+  runs one time base remained, after at most 10 seconds, and the timelines of both groups kept their
   positions within 1 ms(*).
 * Simulation of 40 devices that hear only 6 neighbours on each side, with 30
   timelines and no disconnection: changes reached all followers in 40 ms in the median and
   0.2 seconds at worst; about 180 TIMELINE messages per second in total.
 * Three microcontrollers and a computer over ta-link, close together:
-  changes arrived in 1.7 ms in the median.  After a clock step or damaged memory in one
-  device, that device returned within 0.5 seconds and the clocks of the others did
+  changes arrived in 1.7 ms in the median.  After a time base step or damaged memory in one
+  device, that device returned within 0.5 seconds and the time bases of the others did
   not move.  Differences were at most 0.25 ms(*).
 * Three microcontrollers over ta-link, close together, without the
   option: 0.03 ms in the median and 0.3 ms at most.  Without the fixed value
@@ -917,8 +921,8 @@ were obtained with it.
 * Three networks as one: two computers and a single-board computer over UDP and Wi-Fi, a microcontroller on
   the USB port of one of them, and two more microcontrollers behind it over ESP-NOW, with the
   implementation without the option.  Differences between the wireless microcontrollers and a
-  computer were 0.3 to 0.6 ms in the median and at most 0.9 ms.  When the clock of one microcontroller was moved and the memory
-  of another was damaged, the clocks of the computers did not move.
+  computer were 0.3 to 0.6 ms in the median and at most 0.9 ms.  When the time base of one microcontroller was moved and the memory
+  of another was damaged, the time bases of the computers did not move.
 * Two computers through a wireless access point, two instances on
   each: differences of 0.3 to 0.8 ms in the median and at most 1.4 ms(*).
   Changes arrived in 3 to 8 ms.  With an earlier version and multicast
@@ -934,9 +938,9 @@ congested channels, and Unit 2.
 
 This document defines no authentication, integrity protection, or
 confidentiality.  Anyone who can send messages on the lower layer can
-read the Group Name and can then change timelines, change the shared clock,
+read the Group Name and can then change timelines, change the shared time base,
 or keep a group from settling.  A single forged ANNOUNCE exchange with a high
-Precedence can replace the clock of a whole group.
+Precedence can replace the time base of a whole group.
 
 Where this is not acceptable, access to the lower layer has to be
 restricted, for example by a protected wireless network with only
@@ -973,7 +977,7 @@ the Organization identifier, not by IANA.
 
 These messages use the provisional Organization identifier.
 
-ANNOUNCE with one record, sent one second after its sender created the shared clock (92 octets):
+ANNOUNCE with one record, sent one second after its sender created the shared time base (92 octets):
 
 ~~~
 32 22 e5 02 01 01 00 01  62 65 6e 63 68 2d 30 31
@@ -1003,18 +1007,20 @@ TIMELINE with a next segment: timeline 1 starts in 0.5 seconds at position 0 wit
 * The final Organization identifier.
 * The values of {{constants}}, in particular with many devices.
 * The cost of additional copies over UDP with many devices.
-* When all devices start at the same time, several clocks are created
+* When all devices start at the same time, several time bases are created
   first and then come together.  With an earlier version and 20 devices this took 7
   to 15 seconds.
 * If one device has a much longer delay than all others, it can take
   more than a minute until it is aligned.
-* A device whose clock has just gone wrong can, until it returns, create a state that is
+* A device whose time base has just gone wrong can, until it returns, create a state that is
   off by the same amount.  All devices agree on it until the next
   change.
 
 # Change Log
 {:removeInRFC="true"}
 
+* 0.0.10 (2026-12-30): what was called "shared clock" is now called "shared time base", and the text says that it is
+  not the time of day.  The messages are unchanged.
 * 0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.
   Defined the use over lines between two devices and over connectionless radio.
 * 0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.

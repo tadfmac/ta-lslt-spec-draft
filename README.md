@@ -4,7 +4,7 @@
 
 [日本語は下にあります](#日本語)
 
-ta-lslt is a small protocol with which devices on different kinds of local networks share one clock and any number of timelines: computers in an IP network, a device on a USB cable, battery-powered devices on a radio link that knows nothing of IP. A device that is attached to two networks connects them by itself. There is no leader and no server. Any device can change a timeline, changes can be agreed on before they take effect, and devices that were separated return to one clock and one state when they can communicate again. It is meant for things that have to happen together: sound and lighting in an installation, instruments that share a tempo, exhibits that repeat a programme.
+ta-lslt is a small protocol with which devices on different kinds of local networks share one time base and any number of timelines: computers in an IP network, a device on a USB cable, battery-powered devices on a radio link that knows nothing of IP. A device that is attached to two networks connects them by itself. There is no leader and no server. The time base is not the time of day; ta-lslt does not replace NTP. Any device can change a timeline, changes can be agreed on before they take effect, and devices that were separated return to one clock and one state when they can communicate again. It is meant for things that have to happen together: sound and lighting in an installation, instruments that share a tempo, exhibits that repeat a programme.
 
 It does not depend on a particular lower layer. The specification defines its use over UDP, over a line between two devices (UART, USB serial), and over simple radio systems such as ESP-NOW and [ta-link](https://github.com/tadfmac/ta-link-spec-draft).
 
@@ -16,7 +16,7 @@ This is the **editor's copy** of an individual Internet-Draft, written in the IE
 
 | | |
 |---|---|
-| Specification version | 0.0.9 |
+| Specification version | 0.0.10 |
 | Version field in messages | 1 (0x01) |
 | Intended status | Experimental |
 
@@ -64,7 +64,7 @@ The protocol was designed and implemented with the help of an AI coding assistan
 
 ## 日本語
 
-ta-lslt は、違う種類のローカルなネットワークの機器が、1 つの時計と、その上の任意の数の「進行」を共有するための、小さなプロトコルです。IP のネットワークの計算機、USB のケーブルの先の機器、IP を知らない無線の、電池で動く機器などをそろえます。2 つのネットワークにつながった機器は、自分で 2 つをつなぎます。リーダーもサーバーもありません。どの機器でも進行を変えられ、変更は効く前に合意できます。離れていた機器は、再び通信できるようになれば、1 つの時計と 1 つの状態に戻ります。設備の音と照明、テンポを共有する楽器、演目を繰り返す展示など、一緒に起きる必要があるもののために作っています。
+ta-lslt は、違う種類のローカルなネットワークの機器が、1 つの時間の基準と、その上の任意の数の「進行」を共有するための、小さなプロトコルです。IP のネットワークの計算機、USB のケーブルの先の機器、IP を知らない無線の、電池で動く機器などをそろえます。2 つのネットワークにつながった機器は、自分で 2 つをつなぎます。リーダーもサーバーもありません。時間の基準は時刻ではなく、NTP の代わりではありません。どの機器でも進行を変えられ、変更は効く前に合意できます。離れていた機器は、再び通信できるようになれば、1 つの時計と 1 つの状態に戻ります。設備の音と照明、テンポを共有する楽器、演目を繰り返す展示など、一緒に起きる必要があるもののために作っています。
 
 特定の下位層に依存しません。仕様は、UDP、2 台をつなぐ線（UART、USB シリアル）、ESP-NOW や [ta-link](https://github.com/tadfmac/ta-link-spec-draft) のような単純な無線の上での使い方を定めます。
 
@@ -72,7 +72,7 @@ ta-lslt は、違う種類のローカルなネットワークの機器が、1 �
 
 ### 状態
 
-個人の Internet-Draft の**編集中の版**で、IETF にはまだ提出していません。頻繁に変わります。版は 0.0.9 です。
+個人の Internet-Draft の**編集中の版**で、IETF にはまだ提出していません。頻繁に変わります。版は 0.0.10 です。
 
 組織の識別子（32:22:E5）と UDP のポート（57684）は、最終のものではありません。実験だけに使い、製品に使ってはいけません。公開している実装は、まだありません。
 

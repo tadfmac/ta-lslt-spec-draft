@@ -14,16 +14,16 @@ Expires: 2 July 2027
 Abstract
 
    This document specifies ta-lslt, a small protocol with which a group
-   of nearby devices shares one clock and any number of timelines on
-   that clock, without a leader, a server, or an infrastructure network.
-   A timeline states which position is reached at which shared time and
-   at which speed it advances, together with at most one change that
-   takes effect at a stated time.  Any device can change a timeline, and
-   devices that were separated return to one clock and one state when
-   they can communicate again.  The protocol does not depend on a
-   particular lower layer; this document defines its use over UDP, over
-   lines between two devices, and over simple radio systems.  It defines
-   no encryption or authentication.
+   of nearby devices shares one time base and any number of timelines on
+   that time base, without a leader, a server, or an infrastructure
+   network.  A timeline states which position is reached at which shared
+   time and at which speed it advances, together with at most one change
+   that takes effect at a stated time.  Any device can change a
+   timeline, and devices that were separated return to one time base and
+   one state when they can communicate again.  The protocol does not
+   depend on a particular lower layer; this document defines its use
+   over UDP, over lines between two devices, and over simple radio
+   systems.  It defines no encryption or authentication.
 
 Status of This Memo
 
@@ -72,26 +72,26 @@ Table of Contents
      1.3.  Relation to Existing Work . . . . . . . . . . . . . . . .   5
      1.4.  Requirements Language . . . . . . . . . . . . . . . . . .   6
      1.5.  Terminology . . . . . . . . . . . . . . . . . . . . . . .   6
-   2.  Requirements on the Lower Layer . . . . . . . . . . . . . . .   6
+   2.  Requirements on the Lower Layer . . . . . . . . . . . . . . .   7
    3.  Message Format  . . . . . . . . . . . . . . . . . . . . . . .   7
      3.1.  Conventions . . . . . . . . . . . . . . . . . . . . . . .   7
      3.2.  Common Header . . . . . . . . . . . . . . . . . . . . . .   7
      3.3.  ANNOUNCE  . . . . . . . . . . . . . . . . . . . . . . . .   8
-     3.4.  TIMELINE  . . . . . . . . . . . . . . . . . . . . . . . .   9
+     3.4.  TIMELINE  . . . . . . . . . . . . . . . . . . . . . . . .  10
    4.  Groups  . . . . . . . . . . . . . . . . . . . . . . . . . . .  11
-   5.  Clock Method 1  . . . . . . . . . . . . . . . . . . . . . . .  11
-     5.1.  Sending . . . . . . . . . . . . . . . . . . . . . . . . .  11
+   5.  Synchronization Method 1  . . . . . . . . . . . . . . . . . .  12
+     5.1.  Sending . . . . . . . . . . . . . . . . . . . . . . . . .  12
      5.2.  Joining . . . . . . . . . . . . . . . . . . . . . . . . .  12
-     5.3.  Measuring . . . . . . . . . . . . . . . . . . . . . . . .  12
-     5.4.  Small Corrections . . . . . . . . . . . . . . . . . . . .  13
+     5.3.  Measuring . . . . . . . . . . . . . . . . . . . . . . . .  13
+     5.4.  Small Corrections . . . . . . . . . . . . . . . . . . . .  14
      5.5.  Large Errors  . . . . . . . . . . . . . . . . . . . . . .  14
-     5.6.  Two Clocks Meet . . . . . . . . . . . . . . . . . . . . .  14
+     5.6.  Two Time Bases Meet . . . . . . . . . . . . . . . . . . .  15
      5.7.  Remembering Other Devices . . . . . . . . . . . . . . . .  15
-   6.  Timelines . . . . . . . . . . . . . . . . . . . . . . . . . .  15
-     6.1.  State and Position  . . . . . . . . . . . . . . . . . . .  15
+   6.  Timelines . . . . . . . . . . . . . . . . . . . . . . . . . .  16
+     6.1.  State and Position  . . . . . . . . . . . . . . . . . . .  16
      6.2.  Order of States . . . . . . . . . . . . . . . . . . . . .  16
      6.3.  Changing a Timeline . . . . . . . . . . . . . . . . . . .  16
-     6.4.  Receiving . . . . . . . . . . . . . . . . . . . . . . . .  16
+     6.4.  Receiving . . . . . . . . . . . . . . . . . . . . . . . .  17
      6.5.  Following and Keeping . . . . . . . . . . . . . . . . . .  17
      6.6.  Sending and Passing On  . . . . . . . . . . . . . . . . .  17
      6.7.  Forgetting  . . . . . . . . . . . . . . . . . . . . . . .  18
@@ -99,7 +99,7 @@ Table of Contents
    8.  Use over Specific Lower Layers  . . . . . . . . . . . . . . .  19
      8.1.  UDP . . . . . . . . . . . . . . . . . . . . . . . . . . .  19
      8.2.  Lines Between Two Devices . . . . . . . . . . . . . . . .  20
-     8.3.  Connectionless Radio  . . . . . . . . . . . . . . . . . .  20
+     8.3.  Connectionless Radio  . . . . . . . . . . . . . . . . . .  21
      8.4.  Other Lower Layers  . . . . . . . . . . . . . . . . . . .  21
    9.  Constants . . . . . . . . . . . . . . . . . . . . . . . . . .  21
    10. Implementation Status . . . . . . . . . . . . . . . . . . . .  23
@@ -120,7 +120,7 @@ Internet-Draft                   ta-lslt                   December 2026
    Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  28
    Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  28
    Appendix C.  Change Log . . . . . . . . . . . . . . . . . . . . .  29
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  29
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  30
    Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  30
 
 1.  Introduction
@@ -136,9 +136,9 @@ Internet-Draft                   ta-lslt                   December 2026
    not all of them as one.
 
    ta-lslt lets devices on different kinds of local networks share one
-   clock and timelines.  It makes few demands on a network: messages of
-   about a hundred octets that pass in both directions (Section 2).  A
-   cable between two devices is enough, as is Ethernet, Wi-Fi, or a
+   time base and timelines.  It makes few demands on a network: messages
+   of about a hundred octets that pass in both directions (Section 2).
+   A cable between two devices is enough, as is Ethernet, Wi-Fi, or a
    simple radio link.  A device that is attached to two networks
    connects them without being configured for it or having a special
    role.
@@ -158,9 +158,9 @@ Internet-Draft                   ta-lslt                   December 2026
    reached, is up to the application.  The protocol carries no audio,
    video, lighting levels, or device control.
 
-   Examples of use are installations in which sound and lighting in
-   several rooms follow separate timelines, musical devices that share a
-   tempo, and unattended exhibits that repeat a programme.
+
+
+
 
 
 
@@ -169,6 +169,16 @@ Kodama                     Expires 2 July 2027                  [Page 3]
 
 Internet-Draft                   ta-lslt                   December 2026
 
+
+   The shared time base counts microseconds from a start that has no
+   meaning.  It is not the time of day: devices do not know what time it
+   is, and do not need to.  ta-lslt does not replace protocols such as
+   NTP that set clocks to the time of day, and can be used together with
+   them.
+
+   Examples of use are installations in which sound and lighting in
+   several rooms follow separate timelines, musical devices that share a
+   tempo, and unattended exhibits that repeat a programme.
 
    Anyone may implement this specification without fee or membership.
    The author does not assert any patent rights against implementations
@@ -200,22 +210,12 @@ Internet-Draft                   ta-lslt                   December 2026
    design goal is this:
 
       Whatever state the devices are in, once they can communicate with
-      each other they return to one clock and one state for each
+      each other they return to one time base and one state for each
       timeline, without a restart or any action by a person.
 
-   This goal has the highest priority, but it is not the only one.  The
-   shared clock also has to be accurate enough for its purpose, so that
-   sound, light, and movement from different devices appear together.
-   Section 5 therefore contains rules that keep the difference between
-   devices small.  Where the two goals conflict, returning to agreement
-   comes first: a device does not refuse to come together in order to
-   protect its accuracy.
 
-   Some errors cannot be repaired.  If the contents of a timeline were
-   damaged and the damaged state is the newest one, all devices use the
-   damaged state until the next change.  The goal of returning to
-   agreement does not cover devices that can only be heard or only hear,
-   nor a device whose fault keeps producing new errors.
+
+
 
 
 
@@ -225,6 +225,20 @@ Kodama                     Expires 2 July 2027                  [Page 4]
 
 Internet-Draft                   ta-lslt                   December 2026
 
+
+   This goal has the highest priority, but it is not the only one.  The
+   shared time base also has to be accurate enough for its purpose, so
+   that sound, light, and movement from different devices appear
+   together.  Section 5 therefore contains rules that keep the
+   difference between devices small.  Where the two goals conflict,
+   returning to agreement comes first: a device does not refuse to come
+   together in order to protect its accuracy.
+
+   Some errors cannot be repaired.  If the contents of a timeline were
+   damaged and the damaged state is the newest one, all devices use the
+   damaged state until the next change.  The goal of returning to
+   agreement does not cover devices that can only be heard or only hear,
+   nor a device whose fault keeps producing new errors.
 
 1.3.  Relation to Existing Work
 
@@ -238,8 +252,8 @@ Internet-Draft                   ta-lslt                   December 2026
       without a leader, describes the common state as a linear relation
       between time and beats, and lets every participant change it.  ta-
       lslt differs in that it has any number of timelines, changes that
-      are agreed on before they take effect, a clock method without
-      requests and responses, and no dependence on IP.
+      are agreed on before they take effect, a method of synchronization
+      without requests and responses, and no dependence on IP.
 
    *  The generalized PTP of [IEEE802.1AS] passes a clock across
       different media, such as Ethernet and Wi-Fi.  It requires support
@@ -247,9 +261,9 @@ Internet-Draft                   ta-lslt                   December 2026
       grandmaster, provides the time.  It does not describe timelines.
 
    *  NTP [RFC5905] and PTP [IEEE1588] synchronize clocks.  They do not
-      describe timelines.  Clock Method 1 uses the calculation of NTP;
-      as in the symmetric mode of NTP, both sides send at their own pace
-      and each computes the difference by itself.
+      describe timelines.  Synchronization Method 1 uses the calculation
+      of NTP; as in the symmetric mode of NTP, both sides send at their
+      own pace and each computes the difference by itself.
 
    *  Clock synchronization in sensor networks without a leader, by
       small corrections towards the neighbours, is described in [GTSP]
@@ -260,6 +274,14 @@ Internet-Draft                   ta-lslt                   December 2026
       content position with a speed, and allows several timelines.  A
       television acts as the server.
 
+
+
+
+Kodama                     Expires 2 July 2027                  [Page 5]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
    *  [RFC7272] aligns media playout across receivers of RTP streams.  A
       coordinator collects reports and returns settings.
 
@@ -269,18 +291,6 @@ Internet-Draft                   ta-lslt                   December 2026
 
    *  DNCP [RFC7787] passes the age of a state along with it, as
       Section 6.7 does.
-
-
-
-
-
-
-
-
-Kodama                     Expires 2 July 2027                  [Page 5]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
 1.4.  Requirements Language
 
@@ -298,26 +308,35 @@ Internet-Draft                   ta-lslt                   December 2026
       microseconds, and is never adjusted.  Its starting value is
       arbitrary.
 
-   Shared clock:  The clock that joined devices agree on, in
-      microseconds.  Its zero is arbitrary.
+   Shared time base:  The count of elapsed time that joined devices
+      agree on, in microseconds.  Its zero is arbitrary, and it is not
+      related to the time of day.  A shared time is a point on it.
 
-   Precedence:  A random number that belongs to a shared clock.  It
-      decides which of two clocks is kept when their devices meet.
+   Precedence:  A random number that belongs to a shared time base.  It
+      decides which of two time bases is kept when their devices meet.
 
-   Joined:  Having a shared clock.
+   Joined:  Having a shared time base.
 
    Group:  The devices that are configured with the same Group Name.
 
    Link:  One attachment of a device to a lower layer.  A device can
       have more than one.
 
-   Timeline:  A position that depends on the shared clock, identified by
-      a Timeline Number.
+   Timeline:  A position that depends on the shared time base,
+      identified by a Timeline Number.
 
    Segment:  A start time, the position at that time, and a rate.
 
    Following:  A device follows a timeline when its application has
       asked for it.
+
+
+
+
+Kodama                     Expires 2 July 2027                  [Page 6]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    Keeping:  Holding the state of a timeline that the device does not
       follow, in order to pass it on.
@@ -327,16 +346,6 @@ Internet-Draft                   ta-lslt                   December 2026
    The lower layer delivers a message of up to 140 octets to the devices
    that can hear the sender, with its exact length.  Messages can be
    lost, repeated, or reordered.
-
-
-
-
-
-
-Kodama                     Expires 2 July 2027                  [Page 6]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    *  A device MUST be able to record the value of its local clock close
       to the time at which a message is sent and the time at which it
@@ -375,7 +384,16 @@ Internet-Draft                   ta-lslt                   December 2026
      +--------+------+----------------------------------------------+
      | 6      | 1    | Flags                                        |
      +--------+------+----------------------------------------------+
-     | 7      | 1    | Clock Method: 1 = the method of Section 5    |
+     | 7      | 1    | Synchronization Method: 1 = the method of    |
+     |        |      | Section 5                                    |
+
+
+
+Kodama                     Expires 2 July 2027                  [Page 7]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
      +--------+------+----------------------------------------------+
      | 8      | 16   | Group Name, padded with zero octets          |
      +--------+------+----------------------------------------------+
@@ -386,14 +404,6 @@ Internet-Draft                   ta-lslt                   December 2026
    Administratively Assigned Identifier quadrant of the local address
    space of [IEEE802c].  It is not registered.  It will be replaced if a
    Company ID is obtained; until then it is for experiments only and
-
-
-
-Kodama                     Expires 2 July 2027                  [Page 7]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    MUST NOT be used in products.  The first four octets are the same
    over every lower layer, so that ta-lslt messages can be told apart
    from others wherever they appear.
@@ -414,34 +424,24 @@ Internet-Draft                   ta-lslt                   December 2026
 
    A receiver MUST discard a message if the Organization, Protocol
    Number, or Version is not the one given here, if the Type is unknown,
-   if the Clock Method is not the one it uses, if the Group Name differs
-   from its own, or if the message is too short for its contents.
+   if the Synchronization Method is not the one it uses, if the Group
+   Name differs from its own, or if the message is too short for its
+   contents.
 
 3.3.  ANNOUNCE
 
-            +========+======+=================================+
-            | Offset | Size | Field                           |
-            +========+======+=================================+
-            | 24     | 8    | Precedence of the shared clock; |
-            |        |      | 0 if the sender has not joined  |
-            +--------+------+---------------------------------+
-            | 32     | 8    | Device Number                   |
-            +--------+------+---------------------------------+
-            | 40     | 4    | Boot Number                     |
-            +--------+------+---------------------------------+
-            | 44     | 4    | Sequence Number                 |
-            +--------+------+---------------------------------+
-            | 48     | 1    | Record Count n                  |
-            +--------+------+---------------------------------+
-            | 49     | 3    | Reserved                        |
-            +--------+------+---------------------------------+
-            | 52     | 8    | Send Time: local clock of the   |
-            |        |      | sender, see Section 5.1         |
-            +--------+------+---------------------------------+
-            | 60     | 8    | Offset (signed): shared clock   |
-            |        |      | minus local clock of the sender |
-            +--------+------+---------------------------------+
-            | 68     | 24 n | Records                         |
+          +========+======+=====================================+
+          | Offset | Size | Field                               |
+          +========+======+=====================================+
+          | 24     | 8    | Precedence of the shared time base; |
+          |        |      | 0 if the sender has not joined      |
+          +--------+------+-------------------------------------+
+          | 32     | 8    | Device Number                       |
+          +--------+------+-------------------------------------+
+          | 40     | 4    | Boot Number                         |
+          +--------+------+-------------------------------------+
+          | 44     | 4    | Sequence Number                     |
+          +--------+------+-------------------------------------+
 
 
 
@@ -450,10 +450,21 @@ Kodama                     Expires 2 July 2027                  [Page 8]
 Internet-Draft                   ta-lslt                   December 2026
 
 
-            +--------+------+---------------------------------+
-            | 68 +   |      | Options                         |
-            | 24 n   |      |                                 |
-            +--------+------+---------------------------------+
+          | 48     | 1    | Record Count n                      |
+          +--------+------+-------------------------------------+
+          | 49     | 3    | Reserved                            |
+          +--------+------+-------------------------------------+
+          | 52     | 8    | Send Time: local clock of the       |
+          |        |      | sender, see Section 5.1             |
+          +--------+------+-------------------------------------+
+          | 60     | 8    | Offset (signed): shared time base   |
+          |        |      | minus local clock of the sender     |
+          +--------+------+-------------------------------------+
+          | 68     | 24 n | Records                             |
+          +--------+------+-------------------------------------+
+          | 68 +   |      | Options                             |
+          | 24 n   |      |                                     |
+          +--------+------+-------------------------------------+
 
                              Table 3: ANNOUNCE
 
@@ -484,6 +495,17 @@ Internet-Draft                   ta-lslt                   December 2026
    receiver MUST skip options that it does not know, and MUST discard
    the message if an option extends beyond its end.
 
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                  [Page 9]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
    The Device Number is a random number that the device chooses, at each
    start or once; it is not an address.  It MUST NOT be 0.  The Boot
    Number MUST change at each restart of the device and MUST differ
@@ -495,23 +517,15 @@ Internet-Draft                   ta-lslt                   December 2026
        +========+======+===========================================+
        | Offset | Size | Field                                     |
        +========+======+===========================================+
-       | 24     | 8    | Precedence of the shared clock            |
+       | 24     | 8    | Precedence of the shared time base        |
        +--------+------+-------------------------------------------+
-       | 32     | 8    | Send Time: shared clock                   |
-
-
-
-Kodama                     Expires 2 July 2027                  [Page 9]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
+       | 32     | 8    | Send Time: shared time base               |
        +--------+------+-------------------------------------------+
        | 40     | 4    | Timeline Number, not 0                    |
        +--------+------+-------------------------------------------+
        | 44     | 4    | Run                                       |
        +--------+------+-------------------------------------------+
-       | 48     | 8    | Decision Time: shared clock, not 0        |
+       | 48     | 8    | Decision Time: shared time base, not 0    |
        +--------+------+-------------------------------------------+
        | 56     | 8    | Decider: Device Number                    |
        +--------+------+-------------------------------------------+
@@ -530,10 +544,28 @@ Internet-Draft                   ta-lslt                   December 2026
 
    A segment consists of:
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 10]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
           +========+======+=====================================+
           | Offset | Size | Field                               |
           +========+======+=====================================+
-          | 0      | 8    | Start Time: shared clock            |
+          | 0      | 8    | Start Time: shared time base        |
           +--------+------+-------------------------------------+
           | 8      | 8    | Position at the Start Time (signed) |
           +--------+------+-------------------------------------+
@@ -554,13 +586,6 @@ Internet-Draft                   ta-lslt                   December 2026
                   +------+------------------------------+
 
                                Table 7: Units
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 10]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    A receiver treats other values of Unit like 0 and passes them on
    unchanged.  Follower Age is explained in Section 6.7.
@@ -583,11 +608,21 @@ Internet-Draft                   ta-lslt                   December 2026
    The name separates groups.  It is not a secret and gives no
    protection (Section 11).
 
-5.  Clock Method 1
 
-   This section defines how devices agree on the shared clock.  Other
-   methods can be defined later.  All devices of a group MUST use the
-   same method.
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 11]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
+5.  Synchronization Method 1
+
+   This section defines how devices agree on the shared time base.
+   Other methods can be defined later.  All devices of a group MUST use
+   the same method.
 
    There is no reference device.  Every device sends ANNOUNCE messages
    at its own pace and adjusts itself using the messages it hears.  A
@@ -602,7 +637,7 @@ Internet-Draft                   ta-lslt                   December 2026
    The message SHOULD contain up to three records.  If more devices have
    been heard within the last 20 seconds, the device takes them in turn.
    Records and Sequence Numbers are kept separately for each link; the
-   shared clock and the timelines are common to all links.
+   shared time base and the timelines are common to all links.
 
    Send Time is the time at which the sender expects the message to
    leave.  There is usually a delay between writing a message and its
@@ -610,14 +645,6 @@ Internet-Draft                   ta-lslt                   December 2026
    the difference between two devices would remain as an error.  An
    implementation SHOULD therefore add a fixed value for its kind of
    device to the time at which it writes the message.  The value is
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 11]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    determined once, when the implementation is made for that kind of
    device, and is not adjusted in operation.  It should be close to the
    shortest delays that occur: a value that is too large makes the total
@@ -629,20 +656,28 @@ Internet-Draft                   ta-lslt                   December 2026
    sending ANNOUNCE messages with Precedence 0.
 
    *  If it obtains a measurement (Section 5.3) with a joined device, it
-      takes over the shared clock computed from that measurement, and
-      its Precedence.
+      takes over the shared time base computed from that measurement,
+      and its Precedence.
 
    *  If it has heard no joined device within the last 3 seconds, it
-      creates a shared clock that starts at 0, and chooses a random
+      creates a shared time base that starts at 0, and chooses a random
       Precedence between 1 and 2^63.
 
    A device that restarts does the same and does not need to remember
    anything.
 
-   A shared clock of 10^18 or more in magnitude, or a Precedence above
-   2^64 - 2^40, is impossible.  A device that finds itself with such a
-   value MUST act as if it had just started, and a device MUST ignore
-   ANNOUNCE messages with such values.
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 12]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
+   A shared time base of 10^18 or more in magnitude, or a Precedence
+   above 2^64 - 2^40, is impossible.  A device that finds itself with
+   such a value MUST act as if it had just started, and a device MUST
+   ignore ANNOUNCE messages with such values.
 
 5.3.  Measuring
 
@@ -661,18 +696,8 @@ Internet-Draft                   ta-lslt                   December 2026
    Then
 
    total  = (t2 - t1) + (t4 - t3)
-   diff   = ((t2 - t1) - (t4 - t3)) / 2       local clock of B minus A
-   error  = diff + Offset(B) - Offset(A)      shared clock of B minus A
-
-
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 12]
-
-Internet-Draft                   ta-lslt                   December 2026
-
+   diff   = ((t2 - t1) - (t4 - t3)) / 2    local clock of B minus A
+   error  = diff + Offset(B) - Offset(A)   shared time base of B minus A
 
    A MUST ignore the record unless its Boot Number and Sequence Number
    match a message that A sent on this link since its last start and
@@ -696,17 +721,26 @@ Internet-Draft                   ta-lslt                   December 2026
    The usual limit of a link is a moving average, over the accepted
    measurements of that link, of twice the total.
 
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 13]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
    The limit has to be able to grow, because a fixed limit would keep
    devices apart forever on a slow link.
 
 5.4.  Small Corrections
 
    When A and B have the same Precedence and the error is small
-   (Section 5.5), A moves its shared clock towards that of B by
+   (Section 5.5), A moves its shared time base towards that of B by
 
    correction = error / 4 * weight            0.25 <= weight <= 1
 
-   and changes its shared clock by no more than 1 ms per second in
+   and changes its shared time base by no more than 1 ms per second in
    total.  The same calculation is used for either sign of the error.  A
    does this for each device separately, when the measurement is made.
 
@@ -717,24 +751,11 @@ Internet-Draft                   ta-lslt                   December 2026
    a device MUST NOT be excluded because its error is large; otherwise
    two parts of a group can stay apart.
 
-
-
-
-
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 13]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    A device SHOULD also learn the rate of its own oscillator from its
    corrections: for each correction of 1 ms it changes a rate
    compensation by 20 parts per million, limited to +/- 60 parts per
    million, and reduces the compensation by 0.01 percent at each step.
-   The compensation keeps the clock close while the device is out of
+   The compensation keeps the time base close while the device is out of
    contact.
 
 5.5.  Large Errors
@@ -742,8 +763,8 @@ Internet-Draft                   ta-lslt                   December 2026
    An error is large if its magnitude exceeds both 3 ms and twice the
    total of the measurement.  Devices with the same Precedence were
    aligned at some time, so a large error between them means that the
-   clock of at least one has moved.  Which one is found by looking at
-   what has changed, not at the values of the clocks.
+   time base of at least one has moved.  Which one is found by looking
+   at what has changed, not at the values of the time bases.
 
    For this, a device remembers with which devices it was aligned, that
    is, had the same Precedence and a small error, and what their Offset
@@ -752,32 +773,11 @@ Internet-Draft                   ta-lslt                   December 2026
 
    *  If A remembers B, and the Offset of B has changed by less than
       half of the error since then, B has not moved, so A has.  A sets
-      its shared clock to that of B.  It keeps its timelines as they
-      are, because their times were given on the clock to which it
+      its shared time base to that of B.  It keeps its timelines as they
+      are, because their times were given on the time base to which it
       returns.
 
    *  Otherwise A does nothing and leaves the correction to B.
-
-   *  If A has seen large errors at the same Precedence for more than 5
-      seconds, without a pause of more than 3 seconds, the case is not
-      going to be resolved in this way.  A then adds a random number
-      between 1 and 2^32 to its Precedence.  Its clock is now a
-      different one, and Section 5.6 applies.
-
-   Whenever A sets its clock or raises its Precedence, it forgets the
-   rate compensation and what it learned for the weights, because they
-   may be the cause of the error.
-
-5.6.  Two Clocks Meet
-
-   If A obtains a measurement with a device B of a different Precedence,
-   the clock with the higher Precedence is kept:
-
-   *  If the Precedence of B is higher, A takes over the shared clock of
-      B and its Precedence.
-
-   *  If it is lower, A does nothing.
-
 
 
 
@@ -786,13 +786,33 @@ Kodama                     Expires 2 July 2027                 [Page 14]
 Internet-Draft                   ta-lslt                   December 2026
 
 
-   This does not depend on which clock is ahead.  The Precedence is a
-   property of a clock, not of a network or a group: devices of one
-   group exchange messages whatever their Precedence is.
+   *  If A has seen large errors at the same Precedence for more than 5
+      seconds, without a pause of more than 3 seconds, the case is not
+      going to be resolved in this way.  A then adds a random number
+      between 1 and 2^32 to its Precedence.  Its time base is now a
+      different one, and Section 5.6 applies.
 
-   When A takes over another clock that differs from its own by d, it
-   MUST add d to all times in the timelines it holds, Decision Time and
-   Start Times, so that the positions continue unchanged.  The only
+   Whenever A sets its time base or raises its Precedence, it forgets
+   the rate compensation and what it learned for the weights, because
+   they may be the cause of the error.
+
+5.6.  Two Time Bases Meet
+
+   If A obtains a measurement with a device B of a different Precedence,
+   the time base with the higher Precedence is kept:
+
+   *  If the Precedence of B is higher, A takes over the shared time
+      base of B and its Precedence.
+
+   *  If it is lower, A does nothing.
+
+   This does not depend on which time base is ahead.  The Precedence is
+   a property of a time base, not of a network or a group: devices of
+   one group exchange messages whatever their Precedence is.
+
+   When A takes over another time base that differs from its own by d,
+   it MUST add d to all times in the timelines it holds, Decision Time
+   and Start Times, so that the positions continue unchanged.  The only
    exception is that A remembers B and finds, as in Section 5.5, that A
    itself has moved; then it MUST NOT add d.
 
@@ -812,6 +832,15 @@ Internet-Draft                   ta-lslt                   December 2026
 
    *  An entry whose limit (Section 5.3) is being raised is kept for up
       to 60 seconds.
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 15]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    *  An entry can be replaced at once if nothing was heard for 5
       seconds.
@@ -833,14 +862,6 @@ Internet-Draft                   ta-lslt                   December 2026
    A Rate of 65536 with Unit 1 is normal speed; 0 stops the timeline,
    and a negative Rate runs it backwards.  A device that joins late or
    was out of contact obtains the present position from the state alone.
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 15]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
 6.2.  Order of States
 
@@ -870,6 +891,13 @@ Internet-Draft                   ta-lslt                   December 2026
 
    *  The Decider is the Device Number.
 
+
+
+Kodama                     Expires 2 July 2027                 [Page 16]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
    *  Run increases by one if the timeline starts anew, and stays the
       same if a running timeline is adjusted.
 
@@ -885,18 +913,10 @@ Internet-Draft                   ta-lslt                   December 2026
    1.  the Precedence is its own,
 
    2.  the Send Time is not more than 3 ms ahead of and not more than 1
-       second behind its shared clock, and
+       second behind its shared time base, and
 
    3.  the Decision Time is not more than 5 seconds ahead of its shared
-       clock.
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 16]
-
-Internet-Draft                   ta-lslt                   December 2026
-
+       time base.
 
    Whenever it sends an ANNOUNCE message, a device MUST apply the third
    check to the states it holds and discard those that fail.  Without
@@ -926,6 +946,14 @@ Internet-Draft                   ta-lslt                   December 2026
    TIMELINE messages are scheduled separately for each link.
 
    After creating a state:  The device sends it three times, 30 ms
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 17]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
       apart.
 
    After receiving a newer state:  The device sends it on twice: at a
@@ -946,13 +974,6 @@ Internet-Draft                   ta-lslt                   December 2026
    same state from others.  The random times keep devices from sending
    together, as in [RFC5148].  The regular traffic of a device is about
    two messages per second, however many timelines there are.
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 17]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
 6.7.  Forgetting
 
@@ -981,6 +1002,14 @@ Internet-Draft                   ta-lslt                   December 2026
    An implementation provides at least the following.  Names are
    examples.
 
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 18]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
    *  Configure the Group Name and start or stop.
 
    *  Follow or stop following a timeline.
@@ -991,7 +1020,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
    *  Read the state and the present position of a timeline.
 
-   *  Report that the state of a timeline changed or that the clock
+   *  Report that the state of a timeline changed or that the time base
       moved at once.
 
    *  Report the size of recent errors and the time since the last
@@ -1001,14 +1030,6 @@ Internet-Draft                   ta-lslt                   December 2026
    jumps to it, approaches it gradually, or stops, how long it continues
    without contact, and how its own output delay is taken into account
    are decisions of the application.
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 18]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    Conversion to and from other formats is outside the scope of this
    document.
@@ -1037,6 +1058,14 @@ Internet-Draft                   ta-lslt                   December 2026
       A device that uses both connects devices that use only one of
       them.
 
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 19]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
    *  The receiving socket accepts datagrams sent to the group.
       Messages are sent from a second socket.  A device discards its own
       messages by comparing the source address and port with those of
@@ -1055,16 +1084,6 @@ Internet-Draft                   ta-lslt                   December 2026
    measurements of Section 10, it arrived after 0.1 seconds in the
    median and 0.2 seconds or more at worst.  The copy that arrives first
    is used, the other is recognized as repeated.
-
-
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 19]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    A device MUST NOT send a datagram as a reply to a datagram.  The
    copies are the same message at the same time to all known devices;
@@ -1096,6 +1115,13 @@ Internet-Draft                   ta-lslt                   December 2026
 
    A device with several lines has one link for each.
 
+
+
+Kodama                     Expires 2 July 2027                 [Page 20]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
 8.3.  Connectionless Radio
 
    Many simple radio systems can send a small message to all devices in
@@ -1112,16 +1138,6 @@ Internet-Draft                   ta-lslt                   December 2026
    If other protocols use the same radio system, ta-lslt messages are
    told apart by the first four octets.
 
-
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 20]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
 8.4.  Other Lower Layers
 
    Any lower layer that meets Section 2 can be used.  Its specification
@@ -1133,22 +1149,6 @@ Internet-Draft                   ta-lslt                   December 2026
 
    The values were chosen by simulation and by tests with few devices.
    They may change.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1246,20 +1246,20 @@ Internet-Draft                   ta-lslt                   December 2026
    marked with an asterisk were obtained with it.
 
    *  Simulation with 3 to 40 devices, 10 percent loss, disconnection,
-      restart, and damaged memory: all of 1100 runs returned to one
-      clock and one state(*), after at most 27 seconds.  Without the
+      restart, and damaged memory: all of 1100 runs returned to one time
+      base and one state(*), after at most 27 seconds.  Without the
       option, the difference between devices was at most 0.4 ms with 5
       devices and 1.7 ms with 12 and with 40 devices, because the
       simulated lower layer sends a message 1 ms after the recorded time
       on average.
 
-   *  Simulation of a clock step of 3 seconds in one device, with 2 to
-      12 devices: in all of 3800 runs the positions were correct
+   *  Simulation of a time base step of 3 seconds in one device, with 2
+      to 12 devices: in all of 3800 runs the positions were correct
       afterwards(*).
 
    *  Simulation of two groups that meet, 1 to 20 devices each: in all
-      of 480 runs one clock remained, after at most 10 seconds, and the
-      timelines of both groups kept their positions within 1 ms(*).
+      of 480 runs one time base remained, after at most 10 seconds, and
+      the timelines of both groups kept their positions within 1 ms(*).
 
    *  Simulation of 40 devices that hear only 6 neighbours on each side,
       with 30 timelines and no disconnection: changes reached all
@@ -1267,9 +1267,9 @@ Internet-Draft                   ta-lslt                   December 2026
       180 TIMELINE messages per second in total.
 
    *  Three microcontrollers and a computer over ta-link, close
-      together: changes arrived in 1.7 ms in the median.  After a clock
-      step or damaged memory in one device, that device returned within
-      0.5 seconds and the clocks of the others did not move.
+      together: changes arrived in 1.7 ms in the median.  After a time
+      base step or damaged memory in one device, that device returned
+      within 0.5 seconds and the time bases of the others did not move.
       Differences were at most 0.25 ms(*).
 
    *  Three microcontrollers over ta-link, close together, without the
@@ -1295,9 +1295,9 @@ Internet-Draft                   ta-lslt                   December 2026
       them, and two more microcontrollers behind it over ESP-NOW, with
       the implementation without the option.  Differences between the
       wireless microcontrollers and a computer were 0.3 to 0.6 ms in the
-      median and at most 0.9 ms.  When the clock of one microcontroller
-      was moved and the memory of another was damaged, the clocks of the
-      computers did not move.
+      median and at most 0.9 ms.  When the time base of one
+      microcontroller was moved and the memory of another was damaged,
+      the time bases of the computers did not move.
 
    *  Two computers through a wireless access point, two instances on
       each: differences of 0.3 to 0.8 ms in the median and at most 1.4
@@ -1316,8 +1316,8 @@ Internet-Draft                   ta-lslt                   December 2026
    This document defines no authentication, integrity protection, or
    confidentiality.  Anyone who can send messages on the lower layer can
    read the Group Name and can then change timelines, change the shared
-   clock, or keep a group from settling.  A single forged ANNOUNCE
-   exchange with a high Precedence can replace the clock of a whole
+   time base, or keep a group from settling.  A single forged ANNOUNCE
+   exchange with a high Precedence can replace the time base of a whole
    group.
 
    Where this is not acceptable, access to the lower layer has to be
@@ -1528,7 +1528,7 @@ Appendix A.  Example Messages
    These messages use the provisional Organization identifier.
 
    ANNOUNCE with one record, sent one second after its sender created
-   the shared clock (92 octets):
+   the shared time base (92 octets):
 
    32 22 e5 02 01 01 00 01  62 65 6e 63 68 2d 30 31
    00 00 00 00 00 00 00 00  08 91 19 a2 2a b3 3b 81
@@ -1570,20 +1570,24 @@ Kodama                     Expires 2 July 2027                 [Page 28]
 Internet-Draft                   ta-lslt                   December 2026
 
 
-   *  When all devices start at the same time, several clocks are
+   *  When all devices start at the same time, several time bases are
       created first and then come together.  With an earlier version and
       20 devices this took 7 to 15 seconds.
 
    *  If one device has a much longer delay than all others, it can take
       more than a minute until it is aligned.
 
-   *  A device whose clock has just gone wrong can, until it returns,
-      create a state that is off by the same amount.  All devices agree
-      on it until the next change.
+   *  A device whose time base has just gone wrong can, until it
+      returns, create a state that is off by the same amount.  All
+      devices agree on it until the next change.
 
 Appendix C.  Change Log
 
    This section is to be removed before publishing as an RFC.
+
+   *  0.0.10 (2026-12-30): what was called "shared clock" is now called
+      "shared time base", and the text says that it is not the time of
+      day.  The messages are unchanged.
 
    *  0.0.9 (2026-12-30): clarified the scope for serial lines and
       synchronous buses.  Defined the use over lines between two devices
@@ -1614,10 +1618,6 @@ Appendix C.  Change Log
 
    *  0.0.1 (2026-12-29): first draft.  Not submitted.
 
-Acknowledgments
-
-   This protocol was designed and implemented with the help of an AI
-   coding assistant.
 
 
 
@@ -1626,16 +1626,16 @@ Kodama                     Expires 2 July 2027                 [Page 29]
 Internet-Draft                   ta-lslt                   December 2026
 
 
+Acknowledgments
+
+   This protocol was designed and implemented with the help of an AI
+   coding assistant.
+
 Author's Address
 
    Hideyuki Kodama
    TripArts Music
    Email: tadfmac@gmail.com
-
-
-
-
-
 
 
 
