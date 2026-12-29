@@ -6,7 +6,7 @@ docname: draft-kodama-talslt-00
 submissiontype: independent
 ipr: trust200902
 v: 3
-date: 2026-12-29
+date: 2026-12-30
 keyword:
   - timeline
   - clock synchronization
@@ -101,6 +101,12 @@ informative:
     seriesinfo:
       "Linux Audio Conference": "2018"
     target: https://lac.linuxaudio.org/2018/pdf/42-paper.pdf
+  MIDI:
+    title: "MIDI 1.0 Detailed Specification"
+    author:
+      org: MIDI Association
+    date: 1996
+    target: https://midi.org/midi-1-0-detailed-specification
   ESPNOW:
     title: "ESP-NOW"
     author:
@@ -136,7 +142,7 @@ effect at a stated time.  Any device can change a timeline, and
 devices that were separated return to one time base and one state when they
 can communicate again.  The protocol does not depend on a particular
 lower layer; this document defines its use over UDP, over
-lines between two devices, and over simple radio systems.  It defines no encryption or authentication.
+serial lines and MIDI connections between two devices, and over simple radio systems.  It defines no encryption or authentication.
 
 --- middle
 
@@ -839,6 +845,34 @@ because the transmission of a message can take several milliseconds on a slow li
 
 A device with several lines has one link for each.
 
+## MIDI Connections Between Two Devices {#over-midi}
+
+This applies to MIDI {{MIDI}} connections that work in both directions between two devices, such as USB-MIDI.  It is useful
+where a program can use MIDI but not a serial port, as is often the case in web browsers.  A
+connection in one direction only cannot be used, because the delay cannot be measured.
+
+Each message is sent as one System Exclusive message:
+
+* the octet 0xF0, the identifier 0x7D, and the octets 0x6C and 0x74;
+* the message followed by its CRC-16, computed and appended as in {{over-line}}, in a form that
+  uses only seven bits of each octet; and
+* the octet 0xF7.
+
+For the seven-bit form, the octets are divided into groups of seven; the last group can be shorter.  For
+each group, one octet with the most significant bits of its members is sent first, and then the members with
+their most significant bit set to 0.  In the first octet, bit 0 (the least significant one) belongs to the first member, bit 1 to the
+second, and so on.  Bits without a member, and bit 7, are 0.
+
+A receiver ignores System Exclusive messages that do not begin in this way, and those with a wrong
+CRC.  The connection can also carry any other MIDI messages.  System Real-Time messages can appear
+within a System Exclusive message and do not end it.
+The Receive Time is the arrival of the first octet.  If the
+operating system states the time of arrival, a device uses that time.
+
+This use has no relation to MIDI Clock or MIDI Time Code.  Those tell a
+receiver a tempo or a position, but not when they were sent, and they work in one direction.  An
+application can produce them from a timeline.
+
 ## Connectionless Radio {#over-radio}
 
 Many simple radio systems can send a small message to all devices in range,
@@ -923,6 +957,10 @@ were obtained with it.
   implementation without the option.  Differences between the wireless microcontrollers and a
   computer were 0.3 to 0.6 ms in the median and at most 0.9 ms.  When the time base of one microcontroller was moved and the memory
   of another was damaged, the time bases of the computers did not move.
+* A computer connected by USB-MIDI to a microcontroller, from there over ESP-NOW to a second microcontroller, and from
+  there by a serial line to another program on the same computer: the time bases of the two programs differed by 0.4 ms in the median and at
+  most 0.6 ms.  After a restart of the first microcontroller the connection was
+  used again without any action.
 * Two computers through a wireless access point, two instances on
   each: differences of 0.3 to 0.8 ms in the median and at most 1.4 ms(*).
   Changes arrived in 3 to 8 ms.  With an earlier version and multicast
@@ -932,7 +970,7 @@ Not implemented: taking a Group Name by INVITE, and random Device
 Numbers (the microcontrollers use a hardware address).
 
 Not tested: more than four devices on radio, larger distances,
-congested channels, and Unit 2.
+congested channels, MIDI connections other than USB, and Unit 2.
 
 # Security Considerations {#security}
 
@@ -1000,11 +1038,27 @@ TIMELINE with a next segment: timeline 1 starts in 0.5 seconds at position 0 wit
 00 00 00 00 00 00 00 00  00 01 00 00
 ~~~
 
+The same TIMELINE message as a System Exclusive message, as defined in {{over-midi}} (131 octets):
+
+~~~
+f0 7d 6c 74 04 32 22 65  02 01 02 02 00 01 62 65
+6e 63 68 2d 00 30 31 00  00 00 00 00 50 00 00 00
+08 11 19 22 0a 2a 33 3b  01 00 00 00 08 00 00 16
+63 60 00 00 00 00 01 00  00 00 01 00 20 00 00 00
+00 16 63 60 00 00 00 00  00 00 00 00 01 21 01 00
+00 00 00 00 10 00 00 00  16 63 60 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 18 00 00 1e
+04 00 00 00 00 00 00 00  00 00 00 00 18 01 00 00
+14 77 f7
+~~~
+
 # Open Issues {#open}
 {:removeInRFC="true"}
 
 * The UDP port number.  IPv6 has been tested only within one computer.
 * The final Organization identifier.
+* The identifier 0x7D in {{over-midi}}.  It is meant for non-commercial use and has to be replaced before the
+  protocol is used in products.
 * The values of {{constants}}, in particular with many devices.
 * The cost of additional copies over UDP with many devices.
 * When all devices start at the same time, several time bases are created
@@ -1019,6 +1073,7 @@ TIMELINE with a next segment: timeline 1 starts in 0.5 seconds at position 0 wit
 # Change Log
 {:removeInRFC="true"}
 
+* 0.0.11 (2026-12-30): defined the use over MIDI connections between two devices.  The messages are unchanged.
 * 0.0.10 (2026-12-30): what was called "shared clock" is now called "shared time base", and the text says that it is
   not the time of day.  The messages are unchanged.
 * 0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.

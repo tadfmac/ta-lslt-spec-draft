@@ -16,7 +16,7 @@ This is the **editor's copy** of an individual Internet-Draft, written in the IE
 
 | | |
 |---|---|
-| Specification version | 0.0.10 |
+| Specification version | 0.0.11 |
 | Version field in messages | 1 (0x01) |
 | Intended status | Experimental |
 
@@ -72,7 +72,7 @@ ta-lslt は、違う種類のローカルなネットワークの機器が、1 �
 
 ### 状態
 
-個人の Internet-Draft の**編集中の版**で、IETF にはまだ提出していません。頻繁に変わります。版は 0.0.10 です。
+個人の Internet-Draft の**編集中の版**で、IETF にはまだ提出していません。頻繁に変わります。版は 0.0.11 です。
 
 組織の識別子（32:22:E5）と UDP のポート（57684）は、最終のものではありません。実験だけに使い、製品に使ってはいけません。公開している実装は、まだありません。
 

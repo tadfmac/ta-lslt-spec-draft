@@ -16,7 +16,7 @@ effect at a stated time.  Any device can change a timeline, and
 devices that were separated return to one time base and one state when they
 can communicate again.  The protocol does not depend on a particular
 lower layer; this document defines its use over UDP, over
-lines between two devices, and over simple radio systems.  It defines no encryption or authentication. 
+serial lines and MIDI connections between two devices, and over simple radio systems.  It defines no encryption or authentication. 
     " name="description">
 <meta content="xml2rfc 3.31.0" name="generator">
 <meta content="timeline" name="keyword">
@@ -1232,7 +1232,7 @@ li > p:last-of-type:only-child {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Kodama</td>
-<td class="center">Expires 2 July 2027</td>
+<td class="center">Expires 3 July 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1245,12 +1245,12 @@ li > p:last-of-type:only-child {
 <dd class="internet-draft">draft-kodama-talslt-00</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-29" class="published">29 December 2026</time>
+<time datetime="2026-12-30" class="published">30 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Experimental</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-07-02">2 July 2027</time></dd>
+<dd class="expires"><time datetime="2027-07-03">3 July 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1272,7 +1272,7 @@ effect at a stated time.  Any device can change a timeline, and
 devices that were separated return to one time base and one state when they
 can communicate again.  The protocol does not depend on a particular
 lower layer; this document defines its use over UDP, over
-lines between two devices, and over simple radio systems.  It defines no encryption or authentication.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+serial lines and MIDI connections between two devices, and over simple radio systems.  It defines no encryption or authentication.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <div id="status-of-memo">
 <section id="section-boilerplate.1">
@@ -1293,7 +1293,7 @@ lines between two devices, and over simple radio systems.  It defines no encrypt
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 2 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 3 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1427,10 +1427,13 @@ lines between two devices, and over simple radio systems.  It defines no encrypt
                 <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-lines-between-two-devices" class="internal xref">Lines Between Two Devices</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.3">
-                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-connectionless-radio" class="internal xref">Connectionless Radio</a></p>
+                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-midi-connections-between-tw" class="internal xref">MIDI Connections Between Two Devices</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.4">
-                <p id="section-toc.1-1.8.2.4.1"><a href="#section-8.4" class="auto internal xref">8.4</a>.  <a href="#name-other-lower-layers" class="internal xref">Other Lower Layers</a></p>
+                <p id="section-toc.1-1.8.2.4.1"><a href="#section-8.4" class="auto internal xref">8.4</a>.  <a href="#name-connectionless-radio" class="internal xref">Connectionless Radio</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.5">
+                <p id="section-toc.1-1.8.2.5.1"><a href="#section-8.5" class="auto internal xref">8.5</a>.  <a href="#name-other-lower-layers" class="internal xref">Other Lower Layers</a></p>
 </li>
             </ul>
 </li>
@@ -2674,31 +2677,66 @@ because the transmission of a message can take several milliseconds on a slow li
 <p id="section-8.2-5">A device with several lines has one link for each.<a href="#section-8.2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="over-radio">
+<div id="over-midi">
 <section id="section-8.3">
-        <h3 id="name-connectionless-radio">
-<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-connectionless-radio" class="section-name selfRef">Connectionless Radio</a>
+        <h3 id="name-midi-connections-between-tw">
+<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-midi-connections-between-tw" class="section-name selfRef">MIDI Connections Between Two Devices</a>
         </h3>
-<p id="section-8.3-1">Many simple radio systems can send a small message to all devices in range,
+<p id="section-8.3-1">This applies to MIDI <span>[<a href="#MIDI" class="cite xref">MIDI</a>]</span> connections that work in both directions between two devices, such as USB-MIDI.  It is useful
+where a program can use MIDI but not a serial port, as is often the case in web browsers.  A
+connection in one direction only cannot be used, because the delay cannot be measured.<a href="#section-8.3-1" class="pilcrow">¶</a></p>
+<p id="section-8.3-2">Each message is sent as one System Exclusive message:<a href="#section-8.3-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-8.3-3.1">
+            <p id="section-8.3-3.1.1">the octet 0xF0, the identifier 0x7D, and the octets 0x6C and 0x74;<a href="#section-8.3-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-8.3-3.2">
+            <p id="section-8.3-3.2.1">the message followed by its CRC-16, computed and appended as in <a href="#over-line" class="auto internal xref">Section 8.2</a>, in a form that
+uses only seven bits of each octet; and<a href="#section-8.3-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-8.3-3.3">
+            <p id="section-8.3-3.3.1">the octet 0xF7.<a href="#section-8.3-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-8.3-4">For the seven-bit form, the octets are divided into groups of seven; the last group can be shorter.  For
+each group, one octet with the most significant bits of its members is sent first, and then the members with
+their most significant bit set to 0.  In the first octet, bit 0 (the least significant one) belongs to the first member, bit 1 to the
+second, and so on.  Bits without a member, and bit 7, are 0.<a href="#section-8.3-4" class="pilcrow">¶</a></p>
+<p id="section-8.3-5">A receiver ignores System Exclusive messages that do not begin in this way, and those with a wrong
+CRC.  The connection can also carry any other MIDI messages.  System Real-Time messages can appear
+within a System Exclusive message and do not end it.
+The Receive Time is the arrival of the first octet.  If the
+operating system states the time of arrival, a device uses that time.<a href="#section-8.3-5" class="pilcrow">¶</a></p>
+<p id="section-8.3-6">This use has no relation to MIDI Clock or MIDI Time Code.  Those tell a
+receiver a tempo or a position, but not when they were sent, and they work in one direction.  An
+application can produce them from a timeline.<a href="#section-8.3-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="over-radio">
+<section id="section-8.4">
+        <h3 id="name-connectionless-radio">
+<a href="#section-8.4" class="section-number selfRef">8.4. </a><a href="#name-connectionless-radio" class="section-name selfRef">Connectionless Radio</a>
+        </h3>
+<p id="section-8.4-1">Many simple radio systems can send a small message to all devices in range,
 without a connection and without an access point.  A
 message is sent as such a broadcast; its contents are exactly the ta-lslt message.
-Acknowledgement and retransmission by the radio system are not needed.<a href="#section-8.3-1" class="pilcrow">¶</a></p>
-<p id="section-8.3-2">Examples are ta-link <span>[<a href="#TALINK" class="cite xref">TALINK</a>]</span> and ESP-NOW <span>[<a href="#ESPNOW" class="cite xref">ESPNOW</a>]</span>.  If a system cannot carry 140 octets, a device sends fewer
+Acknowledgement and retransmission by the radio system are not needed.<a href="#section-8.4-1" class="pilcrow">¶</a></p>
+<p id="section-8.4-2">Examples are ta-link <span>[<a href="#TALINK" class="cite xref">TALINK</a>]</span> and ESP-NOW <span>[<a href="#ESPNOW" class="cite xref">ESPNOW</a>]</span>.  If a system cannot carry 140 octets, a device sends fewer
 records in ANNOUNCE messages.  A system has to carry at least 108
-octets for TIMELINE messages.  All devices of a link have to use the same channel.<a href="#section-8.3-2" class="pilcrow">¶</a></p>
-<p id="section-8.3-3">If other protocols use the same radio system, ta-lslt messages are told apart by the
-first four octets.<a href="#section-8.3-3" class="pilcrow">¶</a></p>
+octets for TIMELINE messages.  All devices of a link have to use the same channel.<a href="#section-8.4-2" class="pilcrow">¶</a></p>
+<p id="section-8.4-3">If other protocols use the same radio system, ta-lslt messages are told apart by the
+first four octets.<a href="#section-8.4-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="other-lower-layers">
-<section id="section-8.4">
+<section id="section-8.5">
         <h3 id="name-other-lower-layers">
-<a href="#section-8.4" class="section-number selfRef">8.4. </a><a href="#name-other-lower-layers" class="section-name selfRef">Other Lower Layers</a>
+<a href="#section-8.5" class="section-number selfRef">8.5. </a><a href="#name-other-lower-layers" class="section-name selfRef">Other Lower Layers</a>
         </h3>
-<p id="section-8.4-1">Any lower layer that meets <a href="#lower" class="auto internal xref">Section 2</a> can be used.  Its specification
+<p id="section-8.5-1">Any lower layer that meets <a href="#lower" class="auto internal xref">Section 2</a> can be used.  Its specification
 states how messages are delimited.  Where a lower layer
 already identifies the protocol and its rules do not allow
-the use of the first four octets, its specification can omit them.<a href="#section-8.4-1" class="pilcrow">¶</a></p>
+the use of the first four octets, its specification can omit them.<a href="#section-8.5-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2854,16 +2892,22 @@ computer were 0.3 to 0.6 ms in the median and at most 0.9 ms.  When the time bas
 of another was damaged, the time bases of the computers did not move.<a href="#section-10-3.7.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-10-3.8">
-          <p id="section-10-3.8.1">Two computers through a wireless access point, two instances on
+          <p id="section-10-3.8.1">A computer connected by USB-MIDI to a microcontroller, from there over ESP-NOW to a second microcontroller, and from
+there by a serial line to another program on the same computer: the time bases of the two programs differed by 0.4 ms in the median and at
+most 0.6 ms.  After a restart of the first microcontroller the connection was
+used again without any action.<a href="#section-10-3.8.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-10-3.9">
+          <p id="section-10-3.9.1">Two computers through a wireless access point, two instances on
 each: differences of 0.3 to 0.8 ms in the median and at most 1.4 ms(*).
 Changes arrived in 3 to 8 ms.  With an earlier version and multicast
-only, the instances did not come together within 74 seconds.<a href="#section-10-3.8.1" class="pilcrow">¶</a></p>
+only, the instances did not come together within 74 seconds.<a href="#section-10-3.9.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="section-10-4">Not implemented: taking a Group Name by INVITE, and random Device
 Numbers (the microcontrollers use a hardware address).<a href="#section-10-4" class="pilcrow">¶</a></p>
 <p id="section-10-5">Not tested: more than four devices on radio, larger distances,
-congested channels, and Unit 2.<a href="#section-10-5" class="pilcrow">¶</a></p>
+congested channels, MIDI connections other than USB, and Unit 2.<a href="#section-10-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="security">
@@ -2984,6 +3028,10 @@ the Organization identifier, not by IANA.<a href="#section-13-1" class="pilcrow"
         <dd>
 <span class="refAuthor">Goltz, F.</span>, <span class="refTitle">"Ableton Link - A technology to synchronize music software"</span>, <span class="seriesInfo">Linux Audio Conference 2018</span>, <time datetime="2018" class="refDate">2018</time>, <span>&lt;<a href="https://lac.linuxaudio.org/2018/pdf/42-paper.pdf">https://lac.linuxaudio.org/2018/pdf/42-paper.pdf</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="MIDI">[MIDI]</dt>
+        <dd>
+<span class="refAuthor">MIDI Association</span>, <span class="refTitle">"MIDI 1.0 Detailed Specification"</span>, <time datetime="1996" class="refDate">1996</time>, <span>&lt;<a href="https://midi.org/midi-1-0-detailed-specification">https://midi.org/midi-1-0-detailed-specification</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="PISYNC">[PISYNC]</dt>
         <dd>
 <span class="refAuthor">Yildirim, K. S.</span>, <span class="refAuthor">Carli, R.</span>, and <span class="refAuthor">L. Schenato</span>, <span class="refTitle">"Proportional-Integral Clock Synchronization in Wireless Sensor Networks"</span>, <span class="seriesInfo">arXiv 1410.8176</span>, <time datetime="2014" class="refDate">2014</time>. </dd>
@@ -3078,6 +3126,20 @@ ff c2 f7 00 00 00 00 00  00 00 00 b2 55 66 77 01
 00 00 00 00 00 00 00 00  00 01 00 00
 </pre><a href="#appendix-A-5" class="pilcrow">¶</a>
 </div>
+<p id="appendix-A-6">The same TIMELINE message as a System Exclusive message, as defined in <a href="#over-midi" class="auto internal xref">Section 8.3</a> (131 octets):<a href="#appendix-A-6" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A-7">
+<pre>
+f0 7d 6c 74 04 32 22 65  02 01 02 02 00 01 62 65
+6e 63 68 2d 00 30 31 00  00 00 00 00 50 00 00 00
+08 11 19 22 0a 2a 33 3b  01 00 00 00 08 00 00 16
+63 60 00 00 00 00 01 00  00 00 01 00 20 00 00 00
+00 16 63 60 00 00 00 00  00 00 00 00 01 21 01 00
+00 00 00 00 10 00 00 00  16 63 60 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 18 00 00 1e
+04 00 00 00 00 00 00 00  00 00 00 00 18 01 00 00
+14 77 f7
+</pre><a href="#appendix-A-7" class="pilcrow">¶</a>
+</div>
 </section>
 </div>
 <div id="open">
@@ -3094,24 +3156,28 @@ ff c2 f7 00 00 00 00 00  00 00 00 b2 55 66 77 01
           <p id="appendix-B-2.2.1">The final Organization identifier.<a href="#appendix-B-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.3">
-          <p id="appendix-B-2.3.1">The values of <a href="#constants" class="auto internal xref">Section 9</a>, in particular with many devices.<a href="#appendix-B-2.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-2.3.1">The identifier 0x7D in <a href="#over-midi" class="auto internal xref">Section 8.3</a>.  It is meant for non-commercial use and has to be replaced before the
+protocol is used in products.<a href="#appendix-B-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.4">
-          <p id="appendix-B-2.4.1">The cost of additional copies over UDP with many devices.<a href="#appendix-B-2.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-2.4.1">The values of <a href="#constants" class="auto internal xref">Section 9</a>, in particular with many devices.<a href="#appendix-B-2.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.5">
-          <p id="appendix-B-2.5.1">When all devices start at the same time, several time bases are created
-first and then come together.  With an earlier version and 20 devices this took 7
-to 15 seconds.<a href="#appendix-B-2.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-2.5.1">The cost of additional copies over UDP with many devices.<a href="#appendix-B-2.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.6">
-          <p id="appendix-B-2.6.1">If one device has a much longer delay than all others, it can take
-more than a minute until it is aligned.<a href="#appendix-B-2.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-2.6.1">When all devices start at the same time, several time bases are created
+first and then come together.  With an earlier version and 20 devices this took 7
+to 15 seconds.<a href="#appendix-B-2.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.7">
-          <p id="appendix-B-2.7.1">A device whose time base has just gone wrong can, until it returns, create a state that is
+          <p id="appendix-B-2.7.1">If one device has a much longer delay than all others, it can take
+more than a minute until it is aligned.<a href="#appendix-B-2.7.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-B-2.8">
+          <p id="appendix-B-2.8.1">A device whose time base has just gone wrong can, until it returns, create a state that is
 off by the same amount.  All devices agree on it until the next
-change.<a href="#appendix-B-2.7.1" class="pilcrow">¶</a></p>
+change.<a href="#appendix-B-2.8.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -3124,42 +3190,45 @@ change.<a href="#appendix-B-2.7.1" class="pilcrow">¶</a></p>
 <p id="appendix-C-1">This section is to be removed before publishing as an RFC.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-C-2.1">
-          <p id="appendix-C-2.1.1">0.0.10 (2026-12-30): what was called "shared clock" is now called "shared time base", and the text says that it is
-not the time of day.  The messages are unchanged.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.1.1">0.0.11 (2026-12-30): defined the use over MIDI connections between two devices.  The messages are unchanged.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.2">
-          <p id="appendix-C-2.2.1">0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.
-Defined the use over lines between two devices and over connectionless radio.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.2.1">0.0.10 (2026-12-30): what was called "shared clock" is now called "shared time base", and the text says that it is
+not the time of day.  The messages are unchanged.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.3">
-          <p id="appendix-C-2.3.1">0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.3.1">0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.
+Defined the use over lines between two devices and over connectionless radio.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.4">
-          <p id="appendix-C-2.4.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.4.1">0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.5">
-          <p id="appendix-C-2.5.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.5.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.6">
-          <p id="appendix-C-2.6.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.6.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.7">
-          <p id="appendix-C-2.7.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
-longer matters.  A device whose own clock has moved returns to the others, and the
-others do not follow it.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.7.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.8">
-          <p id="appendix-C-2.8.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.8.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.8.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
+longer matters.  A device whose own clock has moved returns to the others, and the
+others do not follow it.<a href="#appendix-C-2.8.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.9">
-          <p id="appendix-C-2.9.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
+          <p id="appendix-C-2.9.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.9.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-C-2.10">
+          <p id="appendix-C-2.10.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
 Stage, and the Hops.
 Passing on no longer depends on what others have sent.  Regular
 TIMELINE messages are sent at a fixed rate per device.  Corrected and
-extended the comparison with existing work.<a href="#appendix-C-2.9.1" class="pilcrow">¶</a></p>
+extended the comparison with existing work.<a href="#appendix-C-2.10.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-2.10">
-          <p id="appendix-C-2.10.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.10.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.11">
+          <p id="appendix-C-2.11.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.11.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>

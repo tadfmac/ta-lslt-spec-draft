@@ -4,8 +4,8 @@
 
 Network Working Group                                          H. Kodama
 Internet-Draft                                            TripArts Music
-Intended status: Experimental                           29 December 2026
-Expires: 2 July 2027
+Intended status: Experimental                           30 December 2026
+Expires: 3 July 2027
 
 
            ta-lslt: Loosely Synchronized Leaderless Timelines
@@ -22,8 +22,9 @@ Abstract
    timeline, and devices that were separated return to one time base and
    one state when they can communicate again.  The protocol does not
    depend on a particular lower layer; this document defines its use
-   over UDP, over lines between two devices, and over simple radio
-   systems.  It defines no encryption or authentication.
+   over UDP, over serial lines and MIDI connections between two devices,
+   and over simple radio systems.  It defines no encryption or
+   authentication.
 
 Status of This Memo
 
@@ -40,7 +41,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 2 July 2027.
+   This Internet-Draft will expire on 3 July 2027.
 
 Copyright Notice
 
@@ -52,8 +53,7 @@ Copyright Notice
 
 
 
-
-Kodama                     Expires 2 July 2027                  [Page 1]
+Kodama                     Expires 3 July 2027                  [Page 1]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -99,29 +99,30 @@ Table of Contents
    8.  Use over Specific Lower Layers  . . . . . . . . . . . . . . .  19
      8.1.  UDP . . . . . . . . . . . . . . . . . . . . . . . . . . .  19
      8.2.  Lines Between Two Devices . . . . . . . . . . . . . . . .  20
-     8.3.  Connectionless Radio  . . . . . . . . . . . . . . . . . .  21
-     8.4.  Other Lower Layers  . . . . . . . . . . . . . . . . . . .  21
-   9.  Constants . . . . . . . . . . . . . . . . . . . . . . . . . .  21
-   10. Implementation Status . . . . . . . . . . . . . . . . . . . .  23
-   11. Security Considerations . . . . . . . . . . . . . . . . . . .  24
-   12. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  25
-   13. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  25
+     8.3.  MIDI Connections Between Two Devices  . . . . . . . . . .  21
+     8.4.  Connectionless Radio  . . . . . . . . . . . . . . . . . .  21
+     8.5.  Other Lower Layers  . . . . . . . . . . . . . . . . . . .  22
+   9.  Constants . . . . . . . . . . . . . . . . . . . . . . . . . .  22
+   10. Implementation Status . . . . . . . . . . . . . . . . . . . .  24
+   11. Security Considerations . . . . . . . . . . . . . . . . . . .  25
+   12. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  26
 
 
 
-Kodama                     Expires 2 July 2027                  [Page 2]
+Kodama                     Expires 3 July 2027                  [Page 2]
 
 Internet-Draft                   ta-lslt                   December 2026
 
 
-   14. References  . . . . . . . . . . . . . . . . . . . . . . . . .  25
-     14.1.  Normative References . . . . . . . . . . . . . . . . . .  25
-     14.2.  Informative References . . . . . . . . . . . . . . . . .  25
-   Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  28
-   Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  28
-   Appendix C.  Change Log . . . . . . . . . . . . . . . . . . . . .  29
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  30
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  30
+   13. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  26
+   14. References  . . . . . . . . . . . . . . . . . . . . . . . . .  26
+     14.1.  Normative References . . . . . . . . . . . . . . . . . .  26
+     14.2.  Informative References . . . . . . . . . . . . . . . . .  26
+   Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  29
+   Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  30
+   Appendix C.  Change Log . . . . . . . . . . . . . . . . . . . . .  30
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  31
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  31
 
 1.  Introduction
 
@@ -164,8 +165,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-
-Kodama                     Expires 2 July 2027                  [Page 3]
+Kodama                     Expires 3 July 2027                  [Page 3]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -221,7 +221,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                  [Page 4]
+Kodama                     Expires 3 July 2027                  [Page 4]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -277,7 +277,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                  [Page 5]
+Kodama                     Expires 3 July 2027                  [Page 5]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -333,7 +333,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                  [Page 6]
+Kodama                     Expires 3 July 2027                  [Page 6]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -389,7 +389,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                  [Page 7]
+Kodama                     Expires 3 July 2027                  [Page 7]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -445,7 +445,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                  [Page 8]
+Kodama                     Expires 3 July 2027                  [Page 8]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -501,7 +501,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                  [Page 9]
+Kodama                     Expires 3 July 2027                  [Page 9]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -557,7 +557,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 10]
+Kodama                     Expires 3 July 2027                 [Page 10]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -613,7 +613,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 11]
+Kodama                     Expires 3 July 2027                 [Page 11]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -669,7 +669,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 12]
+Kodama                     Expires 3 July 2027                 [Page 12]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -725,7 +725,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 13]
+Kodama                     Expires 3 July 2027                 [Page 13]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -781,7 +781,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 14]
+Kodama                     Expires 3 July 2027                 [Page 14]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -837,7 +837,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 15]
+Kodama                     Expires 3 July 2027                 [Page 15]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -893,7 +893,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 16]
+Kodama                     Expires 3 July 2027                 [Page 16]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -949,7 +949,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 17]
+Kodama                     Expires 3 July 2027                 [Page 17]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1005,7 +1005,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 18]
+Kodama                     Expires 3 July 2027                 [Page 18]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1061,7 +1061,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 19]
+Kodama                     Expires 3 July 2027                 [Page 19]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1117,18 +1117,66 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 20]
+Kodama                     Expires 3 July 2027                 [Page 20]
 
 Internet-Draft                   ta-lslt                   December 2026
 
 
-8.3.  Connectionless Radio
+8.3.  MIDI Connections Between Two Devices
+
+   This applies to MIDI [MIDI] connections that work in both directions
+   between two devices, such as USB-MIDI.  It is useful where a program
+   can use MIDI but not a serial port, as is often the case in web
+   browsers.  A connection in one direction only cannot be used, because
+   the delay cannot be measured.
+
+   Each message is sent as one System Exclusive message:
+
+   *  the octet 0xF0, the identifier 0x7D, and the octets 0x6C and 0x74;
+
+   *  the message followed by its CRC-16, computed and appended as in
+      Section 8.2, in a form that uses only seven bits of each octet;
+      and
+
+   *  the octet 0xF7.
+
+   For the seven-bit form, the octets are divided into groups of seven;
+   the last group can be shorter.  For each group, one octet with the
+   most significant bits of its members is sent first, and then the
+   members with their most significant bit set to 0.  In the first
+   octet, bit 0 (the least significant one) belongs to the first member,
+   bit 1 to the second, and so on.  Bits without a member, and bit 7,
+   are 0.
+
+   A receiver ignores System Exclusive messages that do not begin in
+   this way, and those with a wrong CRC.  The connection can also carry
+   any other MIDI messages.  System Real-Time messages can appear within
+   a System Exclusive message and do not end it.  The Receive Time is
+   the arrival of the first octet.  If the operating system states the
+   time of arrival, a device uses that time.
+
+   This use has no relation to MIDI Clock or MIDI Time Code.  Those tell
+   a receiver a tempo or a position, but not when they were sent, and
+   they work in one direction.  An application can produce them from a
+   timeline.
+
+8.4.  Connectionless Radio
 
    Many simple radio systems can send a small message to all devices in
    range, without a connection and without an access point.  A message
    is sent as such a broadcast; its contents are exactly the ta-lslt
    message.  Acknowledgement and retransmission by the radio system are
    not needed.
+
+
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 21]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    Examples are ta-link [TALINK] and ESP-NOW [ESPNOW].  If a system
    cannot carry 140 octets, a device sends fewer records in ANNOUNCE
@@ -1138,7 +1186,7 @@ Internet-Draft                   ta-lslt                   December 2026
    If other protocols use the same radio system, ta-lslt messages are
    told apart by the first four octets.
 
-8.4.  Other Lower Layers
+8.5.  Other Lower Layers
 
    Any lower layer that meets Section 2 can be used.  Its specification
    states how messages are delimited.  Where a lower layer already
@@ -1173,7 +1221,15 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 21]
+
+
+
+
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 22]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1229,7 +1285,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 22]
+Kodama                     Expires 3 July 2027                 [Page 23]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1285,7 +1341,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 23]
+Kodama                     Expires 3 July 2027                 [Page 24]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1299,6 +1355,13 @@ Internet-Draft                   ta-lslt                   December 2026
       microcontroller was moved and the memory of another was damaged,
       the time bases of the computers did not move.
 
+   *  A computer connected by USB-MIDI to a microcontroller, from there
+      over ESP-NOW to a second microcontroller, and from there by a
+      serial line to another program on the same computer: the time
+      bases of the two programs differed by 0.4 ms in the median and at
+      most 0.6 ms.  After a restart of the first microcontroller the
+      connection was used again without any action.
+
    *  Two computers through a wireless access point, two instances on
       each: differences of 0.3 to 0.8 ms in the median and at most 1.4
       ms(*).  Changes arrived in 3 to 8 ms.  With an earlier version and
@@ -1309,7 +1372,7 @@ Internet-Draft                   ta-lslt                   December 2026
    Numbers (the microcontrollers use a hardware address).
 
    Not tested: more than four devices on radio, larger distances,
-   congested channels, and Unit 2.
+   congested channels, MIDI connections other than USB, and Unit 2.
 
 11.  Security Considerations
 
@@ -1330,21 +1393,19 @@ Internet-Draft                   ta-lslt                   December 2026
    Traffic is low, but the number of copies grows with the square of the
    number of devices; [RFC8085] applies.
 
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 25]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
    ta-lslt MUST NOT be used for functions on which the safety of people
    depends, such as emergency stops or the release of moving machinery.
    Messages can be lost, forged, or late, and the protocol gives no
    upper bound for the time until devices agree.
-
-
-
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 24]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
 12.  Privacy Considerations
 
@@ -1388,19 +1449,18 @@ Internet-Draft                   ta-lslt                   December 2026
               Stuffing", IEEE/ACM Transactions on Networking, vol. 7,
               no. 2, pp. 159-172, 1999.
 
-   [DVB-CSS]  ETSI, "Digital Video Broadcasting (DVB); Companion Screens
-              and Streams; Part 2: Content Identification and Media
-              Synchronization", ETSI TS 103 286-2 V1.3.1, January 2022.
 
 
 
 
-
-
-Kodama                     Expires 2 July 2027                 [Page 25]
+Kodama                     Expires 3 July 2027                 [Page 26]
 
 Internet-Draft                   ta-lslt                   December 2026
 
+
+   [DVB-CSS]  ETSI, "Digital Video Broadcasting (DVB); Companion Screens
+              and Streams; Part 2: Content Identification and Media
+              Synchronization", ETSI TS 103 286-2 V1.3.1, January 2022.
 
    [ESPNOW]   Espressif Systems, "ESP-NOW", n.d.,
               <https://docs.espressif.com/projects/esp-
@@ -1432,6 +1492,9 @@ Internet-Draft                   ta-lslt                   December 2026
               music software", Linux Audio Conference 2018, 2018,
               <https://lac.linuxaudio.org/2018/pdf/42-paper.pdf>.
 
+   [MIDI]     MIDI Association, "MIDI 1.0 Detailed Specification", 1996,
+              <https://midi.org/midi-1-0-detailed-specification>.
+
    [PISYNC]   Yildirim, K. S., Carli, R., and L. Schenato,
               "Proportional-Integral Clock Synchronization in Wireless
               Sensor Networks", arXiv 1410.8176, 2014.
@@ -1444,19 +1507,16 @@ Internet-Draft                   ta-lslt                   December 2026
               Addresses", RFC 3307, DOI 10.17487/RFC3307, September
               2002, <https://www.rfc-editor.org/rfc/rfc3307>.
 
-   [RFC4291]  Hinden, R. and S. Deering, "IP Version 6 Addressing
-              Architecture", RFC 4291, DOI 10.17487/RFC4291, February
-              2006, <https://www.rfc-editor.org/rfc/rfc4291>.
 
 
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 26]
+Kodama                     Expires 3 July 2027                 [Page 27]
 
 Internet-Draft                   ta-lslt                   December 2026
 
+
+   [RFC4291]  Hinden, R. and S. Deering, "IP Version 6 Addressing
+              Architecture", RFC 4291, DOI 10.17487/RFC4291, February
+              2006, <https://www.rfc-editor.org/rfc/rfc4291>.
 
    [RFC5148]  Clausen, T., Dearlove, C., and B. Adamson, "Jitter
               Considerations in Mobile Ad Hoc Networks (MANETs)",
@@ -1500,19 +1560,20 @@ Internet-Draft                   ta-lslt                   December 2026
               Guidelines", BCP 145, RFC 8085, DOI 10.17487/RFC8085,
               March 2017, <https://www.rfc-editor.org/rfc/rfc8085>.
 
+
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 28]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
    [RFC9119]  Perkins, C., McBride, M., Stanley, D., Kumari, W., and JC.
               Zúñiga, "Multicast Considerations over IEEE 802 Wireless
               Media", RFC 9119, DOI 10.17487/RFC9119, October 2021,
               <https://www.rfc-editor.org/rfc/rfc9119>.
-
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 27]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    [TALINK]   Kodama, H., "ta-link: A Low-Latency Connectionless
               Transport for Short-Range Radio Links", December 2026,
@@ -1548,6 +1609,33 @@ Appendix A.  Example Messages
    00 00 00 00 00 00 00 00  00 00 00 00 00 1e 84 80
    00 00 00 00 00 00 00 00  00 01 00 00
 
+   The same TIMELINE message as a System Exclusive message, as defined
+   in Section 8.3 (131 octets):
+
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 29]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
+   f0 7d 6c 74 04 32 22 65  02 01 02 02 00 01 62 65
+   6e 63 68 2d 00 30 31 00  00 00 00 00 50 00 00 00
+   08 11 19 22 0a 2a 33 3b  01 00 00 00 08 00 00 16
+   63 60 00 00 00 00 01 00  00 00 01 00 20 00 00 00
+   00 16 63 60 00 00 00 00  00 00 00 00 01 21 01 00
+   00 00 00 00 10 00 00 00  16 63 60 00 00 00 00 00
+   00 00 00 00 00 00 00 00  00 00 00 00 18 00 00 1e
+   04 00 00 00 00 00 00 00  00 00 00 00 18 01 00 00
+   14 77 f7
+
 Appendix B.  Open Issues
 
    This section is to be removed before publishing as an RFC.
@@ -1557,18 +1645,13 @@ Appendix B.  Open Issues
 
    *  The final Organization identifier.
 
+   *  The identifier 0x7D in Section 8.3.  It is meant for non-
+      commercial use and has to be replaced before the protocol is used
+      in products.
+
    *  The values of Section 9, in particular with many devices.
 
    *  The cost of additional copies over UDP with many devices.
-
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 28]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    *  When all devices start at the same time, several time bases are
       created first and then come together.  With an earlier version and
@@ -1585,9 +1668,19 @@ Appendix C.  Change Log
 
    This section is to be removed before publishing as an RFC.
 
+   *  0.0.11 (2026-12-30): defined the use over MIDI connections between
+      two devices.  The messages are unchanged.
+
    *  0.0.10 (2026-12-30): what was called "shared clock" is now called
       "shared time base", and the text says that it is not the time of
       day.  The messages are unchanged.
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 30]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    *  0.0.9 (2026-12-30): clarified the scope for serial lines and
       synchronous buses.  Defined the use over lines between two devices
@@ -1618,14 +1711,6 @@ Appendix C.  Change Log
 
    *  0.0.1 (2026-12-29): first draft.  Not submitted.
 
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 29]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
 Acknowledgments
 
    This protocol was designed and implemented with the help of an AI
@@ -1648,33 +1733,4 @@ Author's Address
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 30]
+Kodama                     Expires 3 July 2027                 [Page 31]
