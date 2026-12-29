@@ -49,6 +49,13 @@ informative:
     date: 2020
     seriesinfo:
       IEEE Std: 1588-2019
+  IEEE802.1AS:
+    title: "IEEE Standard for Local and Metropolitan Area Networks--Timing and Synchronization for Time-Sensitive Applications"
+    author:
+      org: IEEE
+    date: 2020
+    seriesinfo:
+      IEEE Std: 802.1AS-2020
   IEEE802c:
     title: "IEEE Standard for Local and Metropolitan Area Networks: Overview and Architecture--Amendment 2: Local Medium Access Control (MAC) Address Usage"
     author:
@@ -123,13 +130,24 @@ and over UDP.  It defines no encryption or authentication.
 # Introduction
 
 Devices that play sound, light, images, or movement together need to
-agree on where in the performance they are.  Common practice is to let one
-device lead and the others follow it, or to connect all of them to a
-server.  Both stop working when that device or the network fails, and
-both need someone to decide which device it is.
+agree on where in the performance they are.  Within one kind of network there are good
+solutions for this: many of them exist for IP networks, some for particular radio
+systems.  In practice, however, the devices of one performance
+are often connected in different ways: software on computers in an IP network, a device on
+a USB cable, small battery-powered devices on a radio link that knows
+nothing of IP.  Each of these networks can keep its own devices together, but not
+all of them as one.
 
-ta-lslt lets a group of devices share a clock and timelines
-without giving any device a special role.  It handles three things only:
+ta-lslt lets devices on different kinds of local networks share one
+clock and timelines.  It makes few demands on a network: messages of about a hundred
+octets that pass in both directions ({{lower}}).  A cable between two
+devices is enough, as is Ethernet, Wi-Fi, or a simple radio link.  A device that is
+attached to two networks connects them without being configured for it
+or having a special role.
+
+There is no leader and no server, because with several networks there is no device
+that all others can be expected to reach, and any connection between them can fail.
+The protocol handles three things only:
 
 * agreeing on the current time,
 * agreeing on the current position of each timeline, and
@@ -146,6 +164,19 @@ tempo, and unattended exhibits that repeat a programme.
 Anyone may implement this specification without fee or membership.
 The author does not assert any patent rights against implementations
 of this specification.
+
+## Scope {#scope}
+
+ta-lslt is meant for one place, such as a room, a stage, or a building.  It is not meant
+for wide-area networks.
+
+It connects devices, not the parts of a device.  What matters is not the kind of
+connection but what is at its ends: two devices that are started, stopped, and fail
+independently, and that each have their own clock.  Two such devices can use
+any connection that meets {{lower}}, including a serial line.  Processors inside one
+product, connected for example by I2C, SPI, or an internal serial line, form one device in the
+sense of this document.  One of them takes part in the protocol, and how the
+others obtain the time from it is not covered here.
 
 ## Recovery Before Prevention {#recovery}
 
@@ -173,7 +204,7 @@ device whose fault keeps producing new errors.
 
 The parts of this protocol are well known.  What the author has not
 found in an openly specified form is their combination in a protocol that
-needs no leader and does not depend on an IP network.
+connects different kinds of local networks, needs no leader, and does not depend on IP.
 
 * Ableton Link {{LINK}} is the closest relative.  It shares tempo, beat, and
   start and stop among applications on an IP network without a leader,
@@ -182,6 +213,9 @@ needs no leader and does not depend on an IP network.
   timelines, changes that are agreed on before they take effect, a
   clock method without requests and responses, and
   no dependence on IP.
+* The generalized PTP of {{IEEE802.1AS}} passes a clock across different media, such as
+  Ethernet and Wi-Fi.  It requires support for it in every bridge on the way, and
+  one device, the grandmaster, provides the time.  It does not describe timelines.
 * NTP {{RFC5905}} and PTP {{IEEE1588}} synchronize clocks.  They do not
   describe timelines.  Clock Method 1 uses the calculation of NTP; as in
   the symmetric mode of NTP, both sides send at their own
@@ -208,7 +242,7 @@ needs no leader and does not depend on an IP network.
 ## Terminology
 
 Device:
-: One participant.  It has a Device Number.
+: One participant ({{scope}}).  It has a Device Number.
 
 Local clock:
 : A clock of the device that runs continuously, counts microseconds,
@@ -934,6 +968,7 @@ TIMELINE with a next segment: timeline 1 starts in 0.5 seconds at position 0 wit
 # Change Log
 {:removeInRFC="true"}
 
+* 0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.
 * 0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.
 * 0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.
 * 0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.

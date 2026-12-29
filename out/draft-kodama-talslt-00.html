@@ -1323,16 +1323,19 @@ and over UDP.  It defines no encryption or authentication.<a href="#section-abst
             <p id="section-toc.1-1.1.1"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.1">
-                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-recovery-before-prevention" class="internal xref">Recovery Before Prevention</a></p>
+                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-scope" class="internal xref">Scope</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.2">
-                <p id="section-toc.1-1.1.2.2.1" class="keepWithNext"><a href="#section-1.2" class="auto internal xref">1.2</a>.  <a href="#name-relation-to-existing-work" class="internal xref">Relation to Existing Work</a></p>
+                <p id="section-toc.1-1.1.2.2.1" class="keepWithNext"><a href="#section-1.2" class="auto internal xref">1.2</a>.  <a href="#name-recovery-before-prevention" class="internal xref">Recovery Before Prevention</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.3">
-                <p id="section-toc.1-1.1.2.3.1" class="keepWithNext"><a href="#section-1.3" class="auto internal xref">1.3</a>.  <a href="#name-requirements-language" class="internal xref">Requirements Language</a></p>
+                <p id="section-toc.1-1.1.2.3.1" class="keepWithNext"><a href="#section-1.3" class="auto internal xref">1.3</a>.  <a href="#name-relation-to-existing-work" class="internal xref">Relation to Existing Work</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.4">
-                <p id="section-toc.1-1.1.2.4.1"><a href="#section-1.4" class="auto internal xref">1.4</a>.  <a href="#name-terminology" class="internal xref">Terminology</a></p>
+                <p id="section-toc.1-1.1.2.4.1"><a href="#section-1.4" class="auto internal xref">1.4</a>.  <a href="#name-requirements-language" class="internal xref">Requirements Language</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.5">
+                <p id="section-toc.1-1.1.2.5.1"><a href="#section-1.5" class="auto internal xref">1.5</a>.  <a href="#name-terminology" class="internal xref">Terminology</a></p>
 </li>
             </ul>
 </li>
@@ -1479,186 +1482,217 @@ and over UDP.  It defines no encryption or authentication.<a href="#section-abst
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
 <p id="section-1-1">Devices that play sound, light, images, or movement together need to
-agree on where in the performance they are.  Common practice is to let one
-device lead and the others follow it, or to connect all of them to a
-server.  Both stop working when that device or the network fails, and
-both need someone to decide which device it is.<a href="#section-1-1" class="pilcrow">¶</a></p>
-<p id="section-1-2">ta-lslt lets a group of devices share a clock and timelines
-without giving any device a special role.  It handles three things only:<a href="#section-1-2" class="pilcrow">¶</a></p>
+agree on where in the performance they are.  Within one kind of network there are good
+solutions for this: many of them exist for IP networks, some for particular radio
+systems.  In practice, however, the devices of one performance
+are often connected in different ways: software on computers in an IP network, a device on
+a USB cable, small battery-powered devices on a radio link that knows
+nothing of IP.  Each of these networks can keep its own devices together, but not
+all of them as one.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">ta-lslt lets devices on different kinds of local networks share one
+clock and timelines.  It makes few demands on a network: messages of about a hundred
+octets that pass in both directions (<a href="#lower" class="auto internal xref">Section 2</a>).  A cable between two
+devices is enough, as is Ethernet, Wi-Fi, or a simple radio link.  A device that is
+attached to two networks connects them without being configured for it
+or having a special role.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">There is no leader and no server, because with several networks there is no device
+that all others can be expected to reach, and any connection between them can fail.
+The protocol handles three things only:<a href="#section-1-3" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-1-3.1">
-          <p id="section-1-3.1.1">agreeing on the current time,<a href="#section-1-3.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-1-4.1">
+          <p id="section-1-4.1.1">agreeing on the current time,<a href="#section-1-4.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-1-3.2">
-          <p id="section-1-3.2.1">agreeing on the current position of each timeline, and<a href="#section-1-3.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="section-1-4.2">
+          <p id="section-1-4.2.1">agreeing on the current position of each timeline, and<a href="#section-1-4.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-1-3.3">
-          <p id="section-1-3.3.1">agreeing on a change that will happen at a stated time.<a href="#section-1-3.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="section-1-4.3">
+          <p id="section-1-4.3.1">agreeing on a change that will happen at a stated time.<a href="#section-1-4.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-1-4">What a position means, and what a device does when a position is
+<p id="section-1-5">What a position means, and what a device does when a position is
 reached, is up to the application.  The protocol carries no audio,
-video, lighting levels, or device control.<a href="#section-1-4" class="pilcrow">¶</a></p>
-<p id="section-1-5">Examples of use are installations in which sound and lighting in
+video, lighting levels, or device control.<a href="#section-1-5" class="pilcrow">¶</a></p>
+<p id="section-1-6">Examples of use are installations in which sound and lighting in
 several rooms follow separate timelines, musical devices that share a
-tempo, and unattended exhibits that repeat a programme.<a href="#section-1-5" class="pilcrow">¶</a></p>
-<p id="section-1-6">Anyone may implement this specification without fee or membership.
+tempo, and unattended exhibits that repeat a programme.<a href="#section-1-6" class="pilcrow">¶</a></p>
+<p id="section-1-7">Anyone may implement this specification without fee or membership.
 The author does not assert any patent rights against implementations
-of this specification.<a href="#section-1-6" class="pilcrow">¶</a></p>
-<div id="recovery">
+of this specification.<a href="#section-1-7" class="pilcrow">¶</a></p>
+<div id="scope">
 <section id="section-1.1">
-        <h3 id="name-recovery-before-prevention">
-<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-recovery-before-prevention" class="section-name selfRef">Recovery Before Prevention</a>
+        <h3 id="name-scope">
+<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-scope" class="section-name selfRef">Scope</a>
         </h3>
-<p id="section-1.1-1">Devices lose contact, restart, and occasionally hold wrong data.
+<p id="section-1.1-1">ta-lslt is meant for one place, such as a room, a stage, or a building.  It is not meant
+for wide-area networks.<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+<p id="section-1.1-2">It connects devices, not the parts of a device.  What matters is not the kind of
+connection but what is at its ends: two devices that are started, stopped, and fail
+independently, and that each have their own clock.  Two such devices can use
+any connection that meets <a href="#lower" class="auto internal xref">Section 2</a>, including a serial line.  Processors inside one
+product, connected for example by I2C, SPI, or an internal serial line, form one device in the
+sense of this document.  One of them takes part in the protocol, and how the
+others obtain the time from it is not covered here.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="recovery">
+<section id="section-1.2">
+        <h3 id="name-recovery-before-prevention">
+<a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-recovery-before-prevention" class="section-name selfRef">Recovery Before Prevention</a>
+        </h3>
+<p id="section-1.2-1">Devices lose contact, restart, and occasionally hold wrong data.
 ta-lslt does not try to prevent every temporary disagreement.  Its
-design goal is this:<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+design goal is this:<a href="#section-1.2-1" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
-<li class="normal ulEmpty" id="section-1.1-2.1">
-            <p id="section-1.1-2.1.1">Whatever state the devices are in, once they can communicate with
+<li class="normal ulEmpty" id="section-1.2-2.1">
+            <p id="section-1.2-2.1.1">Whatever state the devices are in, once they can communicate with
 each other they return to one clock and one state for each timeline,
-without a restart or any action by a person.<a href="#section-1.1-2.1.1" class="pilcrow">¶</a></p>
+without a restart or any action by a person.<a href="#section-1.2-2.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-1.1-3">This goal has the highest priority, but it is not the only one.  The
+<p id="section-1.2-3">This goal has the highest priority, but it is not the only one.  The
 shared clock also has to be accurate enough for its purpose, so that
 sound, light, and movement from different devices appear together.
 <a href="#clock" class="auto internal xref">Section 5</a> therefore contains rules that keep the difference between devices
 small.  Where the two goals conflict, returning to agreement comes
-first: a device does not refuse to come together in order to protect its accuracy.<a href="#section-1.1-3" class="pilcrow">¶</a></p>
-<p id="section-1.1-4">Some errors cannot be repaired.  If the contents of a timeline were damaged and the
+first: a device does not refuse to come together in order to protect its accuracy.<a href="#section-1.2-3" class="pilcrow">¶</a></p>
+<p id="section-1.2-4">Some errors cannot be repaired.  If the contents of a timeline were damaged and the
 damaged state is the newest one, all devices use the damaged state until
 the next change.  The goal of returning to agreement does not cover devices that can only be heard or only hear, nor a
-device whose fault keeps producing new errors.<a href="#section-1.1-4" class="pilcrow">¶</a></p>
+device whose fault keeps producing new errors.<a href="#section-1.2-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="related">
-<section id="section-1.2">
+<section id="section-1.3">
         <h3 id="name-relation-to-existing-work">
-<a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-relation-to-existing-work" class="section-name selfRef">Relation to Existing Work</a>
+<a href="#section-1.3" class="section-number selfRef">1.3. </a><a href="#name-relation-to-existing-work" class="section-name selfRef">Relation to Existing Work</a>
         </h3>
-<p id="section-1.2-1">The parts of this protocol are well known.  What the author has not
+<p id="section-1.3-1">The parts of this protocol are well known.  What the author has not
 found in an openly specified form is their combination in a protocol that
-needs no leader and does not depend on an IP network.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
+connects different kinds of local networks, needs no leader, and does not depend on IP.<a href="#section-1.3-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-1.2-2.1">
-            <p id="section-1.2-2.1.1">Ableton Link <span>[<a href="#LINK" class="cite xref">LINK</a>]</span> is the closest relative.  It shares tempo, beat, and
+<li class="normal" id="section-1.3-2.1">
+            <p id="section-1.3-2.1.1">Ableton Link <span>[<a href="#LINK" class="cite xref">LINK</a>]</span> is the closest relative.  It shares tempo, beat, and
 start and stop among applications on an IP network without a leader,
 describes the common state as a linear relation between time and
 beats, and lets every participant change it.  ta-lslt differs in that it has any number of
 timelines, changes that are agreed on before they take effect, a
 clock method without requests and responses, and
-no dependence on IP.<a href="#section-1.2-2.1.1" class="pilcrow">¶</a></p>
+no dependence on IP.<a href="#section-1.3-2.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.2-2.2">
-            <p id="section-1.2-2.2.1">NTP <span>[<a href="#RFC5905" class="cite xref">RFC5905</a>]</span> and PTP <span>[<a href="#IEEE1588" class="cite xref">IEEE1588</a>]</span> synchronize clocks.  They do not
+          <li class="normal" id="section-1.3-2.2">
+            <p id="section-1.3-2.2.1">The generalized PTP of <span>[<a href="#IEEE802.1AS" class="cite xref">IEEE802.1AS</a>]</span> passes a clock across different media, such as
+Ethernet and Wi-Fi.  It requires support for it in every bridge on the way, and
+one device, the grandmaster, provides the time.  It does not describe timelines.<a href="#section-1.3-2.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-1.3-2.3">
+            <p id="section-1.3-2.3.1">NTP <span>[<a href="#RFC5905" class="cite xref">RFC5905</a>]</span> and PTP <span>[<a href="#IEEE1588" class="cite xref">IEEE1588</a>]</span> synchronize clocks.  They do not
 describe timelines.  Clock Method 1 uses the calculation of NTP; as in
 the symmetric mode of NTP, both sides send at their own
-pace and each computes the difference by itself.<a href="#section-1.2-2.2.1" class="pilcrow">¶</a></p>
+pace and each computes the difference by itself.<a href="#section-1.3-2.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.2-2.3">
-            <p id="section-1.2-2.3.1">Clock synchronization in sensor networks without a leader, by small
+          <li class="normal" id="section-1.3-2.4">
+            <p id="section-1.3-2.4.1">Clock synchronization in sensor networks without a leader, by small
 corrections towards the neighbours, is described in <span>[<a href="#GTSP" class="cite xref">GTSP</a>]</span> and <span>[<a href="#PISYNC" class="cite xref">PISYNC</a>]</span>;
 the latter also learns the oscillator rate from the
-corrections.  FTSP <span>[<a href="#FTSP" class="cite xref">FTSP</a>]</span> uses an elected root instead.<a href="#section-1.2-2.3.1" class="pilcrow">¶</a></p>
+corrections.  FTSP <span>[<a href="#FTSP" class="cite xref">FTSP</a>]</span> uses an elected root instead.<a href="#section-1.3-2.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.2-2.4">
-            <p id="section-1.2-2.4.1"><span>[<a href="#DVB-CSS" class="cite xref">DVB-CSS</a>]</span> describes a timeline by a relation between a clock and a
+          <li class="normal" id="section-1.3-2.5">
+            <p id="section-1.3-2.5.1"><span>[<a href="#DVB-CSS" class="cite xref">DVB-CSS</a>]</span> describes a timeline by a relation between a clock and a
 content position with a speed, and allows several timelines.  A
-television acts as the server.<a href="#section-1.2-2.4.1" class="pilcrow">¶</a></p>
+television acts as the server.<a href="#section-1.3-2.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.2-2.5">
-            <p id="section-1.2-2.5.1"><span>[<a href="#RFC7272" class="cite xref">RFC7272</a>]</span> aligns media playout across receivers of RTP streams.  A
-coordinator collects reports and returns settings.<a href="#section-1.2-2.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.3-2.6">
+            <p id="section-1.3-2.6.1"><span>[<a href="#RFC7272" class="cite xref">RFC7272</a>]</span> aligns media playout across receivers of RTP streams.  A
+coordinator collects reports and returns settings.<a href="#section-1.3-2.6.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.2-2.6">
-            <p id="section-1.2-2.6.1">The Timing Object <span>[<a href="#TIMING" class="cite xref">TIMING</a>]</span> describes a timeline by a position, a
+          <li class="normal" id="section-1.3-2.7">
+            <p id="section-1.3-2.7.1">The Timing Object <span>[<a href="#TIMING" class="cite xref">TIMING</a>]</span> describes a timeline by a position, a
 velocity, an acceleration, and a time.  It does not define a protocol
-between devices.<a href="#section-1.2-2.6.1" class="pilcrow">¶</a></p>
+between devices.<a href="#section-1.3-2.7.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-1.2-2.7">
-            <p id="section-1.2-2.7.1">DNCP <span>[<a href="#RFC7787" class="cite xref">RFC7787</a>]</span> passes the age of a state along with it, as
-<a href="#forget" class="auto internal xref">Section 6.7</a> does.<a href="#section-1.2-2.7.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-1.3-2.8">
+            <p id="section-1.3-2.8.1">DNCP <span>[<a href="#RFC7787" class="cite xref">RFC7787</a>]</span> passes the age of a state along with it, as
+<a href="#forget" class="auto internal xref">Section 6.7</a> does.<a href="#section-1.3-2.8.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="requirements-language">
-<section id="section-1.3">
+<section id="section-1.4">
         <h3 id="name-requirements-language">
-<a href="#section-1.3" class="section-number selfRef">1.3. </a><a href="#name-requirements-language" class="section-name selfRef">Requirements Language</a>
+<a href="#section-1.4" class="section-number selfRef">1.4. </a><a href="#name-requirements-language" class="section-name selfRef">Requirements Language</a>
         </h3>
-<p id="section-1.3-1">The key words "<span class="bcp14">MUST</span>", "<span class="bcp14">MUST NOT</span>", "<span class="bcp14">REQUIRED</span>", "<span class="bcp14">SHALL</span>", "<span class="bcp14">SHALL NOT</span>", "<span class="bcp14">SHOULD</span>", "<span class="bcp14">SHOULD NOT</span>", "<span class="bcp14">RECOMMENDED</span>", "<span class="bcp14">NOT RECOMMENDED</span>",
+<p id="section-1.4-1">The key words "<span class="bcp14">MUST</span>", "<span class="bcp14">MUST NOT</span>", "<span class="bcp14">REQUIRED</span>", "<span class="bcp14">SHALL</span>", "<span class="bcp14">SHALL NOT</span>", "<span class="bcp14">SHOULD</span>", "<span class="bcp14">SHOULD NOT</span>", "<span class="bcp14">RECOMMENDED</span>", "<span class="bcp14">NOT RECOMMENDED</span>",
 "<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
 described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
-appear in all capitals, as shown here.<a href="#section-1.3-1" class="pilcrow">¶</a></p>
+appear in all capitals, as shown here.<a href="#section-1.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="terminology">
-<section id="section-1.4">
+<section id="section-1.5">
         <h3 id="name-terminology">
-<a href="#section-1.4" class="section-number selfRef">1.4. </a><a href="#name-terminology" class="section-name selfRef">Terminology</a>
+<a href="#section-1.5" class="section-number selfRef">1.5. </a><a href="#name-terminology" class="section-name selfRef">Terminology</a>
         </h3>
-<span class="break"></span><dl class="dlParallel" id="section-1.4-1">
-          <dt id="section-1.4-1.1">Device:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.4-1.2">
-            <p id="section-1.4-1.2.1">One participant.  It has a Device Number.<a href="#section-1.4-1.2.1" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-1.5-1">
+          <dt id="section-1.5-1.1">Device:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.5-1.2">
+            <p id="section-1.5-1.2.1">One participant (<a href="#scope" class="auto internal xref">Section 1.1</a>).  It has a Device Number.<a href="#section-1.5-1.2.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.4-1.3">Local clock:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.4-1.4">
-            <p id="section-1.4-1.4.1">A clock of the device that runs continuously, counts microseconds,
-and is never adjusted.  Its starting value is arbitrary.<a href="#section-1.4-1.4.1" class="pilcrow">¶</a></p>
+<dt id="section-1.5-1.3">Local clock:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.5-1.4">
+            <p id="section-1.5-1.4.1">A clock of the device that runs continuously, counts microseconds,
+and is never adjusted.  Its starting value is arbitrary.<a href="#section-1.5-1.4.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.4-1.5">Shared clock:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.4-1.6">
-            <p id="section-1.4-1.6.1">The clock that joined devices agree on, in microseconds.  Its zero is
-arbitrary.<a href="#section-1.4-1.6.1" class="pilcrow">¶</a></p>
+<dt id="section-1.5-1.5">Shared clock:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.5-1.6">
+            <p id="section-1.5-1.6.1">The clock that joined devices agree on, in microseconds.  Its zero is
+arbitrary.<a href="#section-1.5-1.6.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.4-1.7">Precedence:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.4-1.8">
-            <p id="section-1.4-1.8.1">A random number that belongs to a shared clock.  It decides which of
-two clocks is kept when their devices meet.<a href="#section-1.4-1.8.1" class="pilcrow">¶</a></p>
+<dt id="section-1.5-1.7">Precedence:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.5-1.8">
+            <p id="section-1.5-1.8.1">A random number that belongs to a shared clock.  It decides which of
+two clocks is kept when their devices meet.<a href="#section-1.5-1.8.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.4-1.9">Joined:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.4-1.10">
-            <p id="section-1.4-1.10.1">Having a shared clock.<a href="#section-1.4-1.10.1" class="pilcrow">¶</a></p>
+<dt id="section-1.5-1.9">Joined:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.5-1.10">
+            <p id="section-1.5-1.10.1">Having a shared clock.<a href="#section-1.5-1.10.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.4-1.11">Group:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.4-1.12">
-            <p id="section-1.4-1.12.1">The devices that are configured with the same Group Name.<a href="#section-1.4-1.12.1" class="pilcrow">¶</a></p>
+<dt id="section-1.5-1.11">Group:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.5-1.12">
+            <p id="section-1.5-1.12.1">The devices that are configured with the same Group Name.<a href="#section-1.5-1.12.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.4-1.13">Link:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.4-1.14">
-            <p id="section-1.4-1.14.1">One attachment of a device to a lower layer.  A device can have more
-than one.<a href="#section-1.4-1.14.1" class="pilcrow">¶</a></p>
+<dt id="section-1.5-1.13">Link:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.5-1.14">
+            <p id="section-1.5-1.14.1">One attachment of a device to a lower layer.  A device can have more
+than one.<a href="#section-1.5-1.14.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.4-1.15">Timeline:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.4-1.16">
-            <p id="section-1.4-1.16.1">A position that depends on the shared clock, identified by a Timeline
-Number.<a href="#section-1.4-1.16.1" class="pilcrow">¶</a></p>
+<dt id="section-1.5-1.15">Timeline:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.5-1.16">
+            <p id="section-1.5-1.16.1">A position that depends on the shared clock, identified by a Timeline
+Number.<a href="#section-1.5-1.16.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.4-1.17">Segment:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.4-1.18">
-            <p id="section-1.4-1.18.1">A start time, the position at that time, and a rate.<a href="#section-1.4-1.18.1" class="pilcrow">¶</a></p>
+<dt id="section-1.5-1.17">Segment:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.5-1.18">
+            <p id="section-1.5-1.18.1">A start time, the position at that time, and a rate.<a href="#section-1.5-1.18.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.4-1.19">Following:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.4-1.20">
-            <p id="section-1.4-1.20.1">A device follows a timeline when its application has asked for it.<a href="#section-1.4-1.20.1" class="pilcrow">¶</a></p>
+<dt id="section-1.5-1.19">Following:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.5-1.20">
+            <p id="section-1.5-1.20.1">A device follows a timeline when its application has asked for it.<a href="#section-1.5-1.20.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.4-1.21">Keeping:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.4-1.22">
-            <p id="section-1.4-1.22.1">Holding the state of a timeline that the device does not follow, in
-order to pass it on.<a href="#section-1.4-1.22.1" class="pilcrow">¶</a></p>
+<dt id="section-1.5-1.21">Keeping:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.5-1.22">
+            <p id="section-1.5-1.22.1">Holding the state of a timeline that the device does not follow, in
+order to pass it on.<a href="#section-1.5-1.22.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 </dl>
@@ -2883,6 +2917,10 @@ the Organization identifier, not by IANA.<a href="#section-13-1" class="pilcrow"
         <dd>
 <span class="refAuthor">IEEE</span>, <span class="refTitle">"IEEE Standard for a Precision Clock Synchronization Protocol for Networked Measurement and Control Systems"</span>, <span class="seriesInfo">IEEE Std 1588-2019</span>, <time datetime="2020" class="refDate">2020</time>. </dd>
 <dd class="break"></dd>
+<dt id="IEEE802.1AS">[IEEE802.1AS]</dt>
+        <dd>
+<span class="refAuthor">IEEE</span>, <span class="refTitle">"IEEE Standard for Local and Metropolitan Area Networks--Timing and Synchronization for Time-Sensitive Applications"</span>, <span class="seriesInfo">IEEE Std 802.1AS-2020</span>, <time datetime="2020" class="refDate">2020</time>. </dd>
+<dd class="break"></dd>
 <dt id="IEEE802c">[IEEE802c]</dt>
         <dd>
 <span class="refAuthor">IEEE</span>, <span class="refTitle">"IEEE Standard for Local and Metropolitan Area Networks: Overview and Architecture--Amendment 2: Local Medium Access Control (MAC) Address Usage"</span>, <span class="seriesInfo">IEEE Std 802c-2017</span>, <time datetime="2017" class="refDate">2017</time>. </dd>
@@ -3031,31 +3069,34 @@ change.<a href="#appendix-B-2.7.1" class="pilcrow">¶</a></p>
 <p id="appendix-C-1">This section is to be removed before publishing as an RFC.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-C-2.1">
-          <p id="appendix-C-2.1.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.1.1">0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.2">
-          <p id="appendix-C-2.2.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.2.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.3">
-          <p id="appendix-C-2.3.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.3.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.4">
-          <p id="appendix-C-2.4.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
-longer matters.  A device whose own clock has moved returns to the others, and the
-others do not follow it.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.4.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.5">
-          <p id="appendix-C-2.5.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.5.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
+longer matters.  A device whose own clock has moved returns to the others, and the
+others do not follow it.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.6">
-          <p id="appendix-C-2.6.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
+          <p id="appendix-C-2.6.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-C-2.7">
+          <p id="appendix-C-2.7.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
 Stage, and the Hops.
 Passing on no longer depends on what others have sent.  Regular
 TIMELINE messages are sent at a fixed rate per device.  Corrected and
-extended the comparison with existing work.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
+extended the comparison with existing work.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-2.7">
-          <p id="appendix-C-2.7.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.8">
+          <p id="appendix-C-2.8.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.8.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>

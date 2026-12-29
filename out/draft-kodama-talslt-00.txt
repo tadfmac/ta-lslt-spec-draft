@@ -67,45 +67,45 @@ Internet-Draft                   ta-lslt                   December 2026
 Table of Contents
 
    1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   3
-     1.1.  Recovery Before Prevention  . . . . . . . . . . . . . . .   3
-     1.2.  Relation to Existing Work . . . . . . . . . . . . . . . .   4
-     1.3.  Requirements Language . . . . . . . . . . . . . . . . . .   5
-     1.4.  Terminology . . . . . . . . . . . . . . . . . . . . . . .   5
-   2.  Requirements on the Lower Layer . . . . . . . . . . . . . . .   5
-   3.  Message Format  . . . . . . . . . . . . . . . . . . . . . . .   6
-     3.1.  Conventions . . . . . . . . . . . . . . . . . . . . . . .   6
-     3.2.  Common Header . . . . . . . . . . . . . . . . . . . . . .   6
-     3.3.  ANNOUNCE  . . . . . . . . . . . . . . . . . . . . . . . .   7
-     3.4.  TIMELINE  . . . . . . . . . . . . . . . . . . . . . . . .   8
-   4.  Groups  . . . . . . . . . . . . . . . . . . . . . . . . . . .  10
-   5.  Clock Method 1  . . . . . . . . . . . . . . . . . . . . . . .  10
-     5.1.  Sending . . . . . . . . . . . . . . . . . . . . . . . . .  10
-     5.2.  Joining . . . . . . . . . . . . . . . . . . . . . . . . .  11
-     5.3.  Measuring . . . . . . . . . . . . . . . . . . . . . . . .  11
-     5.4.  Small Corrections . . . . . . . . . . . . . . . . . . . .  12
-     5.5.  Large Errors  . . . . . . . . . . . . . . . . . . . . . .  13
-     5.6.  Two Clocks Meet . . . . . . . . . . . . . . . . . . . . .  13
-     5.7.  Remembering Other Devices . . . . . . . . . . . . . . . .  14
-   6.  Timelines . . . . . . . . . . . . . . . . . . . . . . . . . .  14
-     6.1.  State and Position  . . . . . . . . . . . . . . . . . . .  14
-     6.2.  Order of States . . . . . . . . . . . . . . . . . . . . .  15
-     6.3.  Changing a Timeline . . . . . . . . . . . . . . . . . . .  15
-     6.4.  Receiving . . . . . . . . . . . . . . . . . . . . . . . .  15
-     6.5.  Following and Keeping . . . . . . . . . . . . . . . . . .  16
-     6.6.  Sending and Passing On  . . . . . . . . . . . . . . . . .  16
-     6.7.  Forgetting  . . . . . . . . . . . . . . . . . . . . . . .  17
-   7.  Interface to the Application  . . . . . . . . . . . . . . . .  17
-   8.  Use over Specific Lower Layers  . . . . . . . . . . . . . . .  18
-     8.1.  ta-link . . . . . . . . . . . . . . . . . . . . . . . . .  18
-     8.2.  UDP . . . . . . . . . . . . . . . . . . . . . . . . . . .  18
-     8.3.  Other Lower Layers  . . . . . . . . . . . . . . . . . . .  19
-   9.  Constants . . . . . . . . . . . . . . . . . . . . . . . . . .  19
-   10. Implementation Status . . . . . . . . . . . . . . . . . . . .  21
-   11. Security Considerations . . . . . . . . . . . . . . . . . . .  22
-   12. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  22
-   13. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  22
-   14. References  . . . . . . . . . . . . . . . . . . . . . . . . .  22
-     14.1.  Normative References . . . . . . . . . . . . . . . . . .  22
+     1.1.  Scope . . . . . . . . . . . . . . . . . . . . . . . . . .   4
+     1.2.  Recovery Before Prevention  . . . . . . . . . . . . . . .   4
+     1.3.  Relation to Existing Work . . . . . . . . . . . . . . . .   5
+     1.4.  Requirements Language . . . . . . . . . . . . . . . . . .   6
+     1.5.  Terminology . . . . . . . . . . . . . . . . . . . . . . .   6
+   2.  Requirements on the Lower Layer . . . . . . . . . . . . . . .   6
+   3.  Message Format  . . . . . . . . . . . . . . . . . . . . . . .   7
+     3.1.  Conventions . . . . . . . . . . . . . . . . . . . . . . .   7
+     3.2.  Common Header . . . . . . . . . . . . . . . . . . . . . .   7
+     3.3.  ANNOUNCE  . . . . . . . . . . . . . . . . . . . . . . . .   8
+     3.4.  TIMELINE  . . . . . . . . . . . . . . . . . . . . . . . .   9
+   4.  Groups  . . . . . . . . . . . . . . . . . . . . . . . . . . .  11
+   5.  Clock Method 1  . . . . . . . . . . . . . . . . . . . . . . .  11
+     5.1.  Sending . . . . . . . . . . . . . . . . . . . . . . . . .  11
+     5.2.  Joining . . . . . . . . . . . . . . . . . . . . . . . . .  12
+     5.3.  Measuring . . . . . . . . . . . . . . . . . . . . . . . .  12
+     5.4.  Small Corrections . . . . . . . . . . . . . . . . . . . .  13
+     5.5.  Large Errors  . . . . . . . . . . . . . . . . . . . . . .  14
+     5.6.  Two Clocks Meet . . . . . . . . . . . . . . . . . . . . .  14
+     5.7.  Remembering Other Devices . . . . . . . . . . . . . . . .  15
+   6.  Timelines . . . . . . . . . . . . . . . . . . . . . . . . . .  15
+     6.1.  State and Position  . . . . . . . . . . . . . . . . . . .  15
+     6.2.  Order of States . . . . . . . . . . . . . . . . . . . . .  16
+     6.3.  Changing a Timeline . . . . . . . . . . . . . . . . . . .  16
+     6.4.  Receiving . . . . . . . . . . . . . . . . . . . . . . . .  16
+     6.5.  Following and Keeping . . . . . . . . . . . . . . . . . .  17
+     6.6.  Sending and Passing On  . . . . . . . . . . . . . . . . .  17
+     6.7.  Forgetting  . . . . . . . . . . . . . . . . . . . . . . .  18
+   7.  Interface to the Application  . . . . . . . . . . . . . . . .  18
+   8.  Use over Specific Lower Layers  . . . . . . . . . . . . . . .  19
+     8.1.  ta-link . . . . . . . . . . . . . . . . . . . . . . . . .  19
+     8.2.  UDP . . . . . . . . . . . . . . . . . . . . . . . . . . .  19
+     8.3.  Other Lower Layers  . . . . . . . . . . . . . . . . . . .  20
+   9.  Constants . . . . . . . . . . . . . . . . . . . . . . . . . .  20
+   10. Implementation Status . . . . . . . . . . . . . . . . . . . .  22
+   11. Security Considerations . . . . . . . . . . . . . . . . . . .  23
+   12. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  23
+   13. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  23
+   14. References  . . . . . . . . . . . . . . . . . . . . . . . . .  23
 
 
 
@@ -114,23 +114,38 @@ Kodama                     Expires 2 July 2027                  [Page 2]
 Internet-Draft                   ta-lslt                   December 2026
 
 
-     14.2.  Informative References . . . . . . . . . . . . . . . . .  23
-   Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  25
-   Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  26
-   Appendix C.  Change Log . . . . . . . . . . . . . . . . . . . . .  26
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  27
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  27
+     14.1.  Normative References . . . . . . . . . . . . . . . . . .  23
+     14.2.  Informative References . . . . . . . . . . . . . . . . .  24
+   Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  26
+   Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  27
+   Appendix C.  Change Log . . . . . . . . . . . . . . . . . . . . .  27
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  28
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  28
 
 1.  Introduction
 
    Devices that play sound, light, images, or movement together need to
-   agree on where in the performance they are.  Common practice is to
-   let one device lead and the others follow it, or to connect all of
-   them to a server.  Both stop working when that device or the network
-   fails, and both need someone to decide which device it is.
+   agree on where in the performance they are.  Within one kind of
+   network there are good solutions for this: many of them exist for IP
+   networks, some for particular radio systems.  In practice, however,
+   the devices of one performance are often connected in different ways:
+   software on computers in an IP network, a device on a USB cable,
+   small battery-powered devices on a radio link that knows nothing of
+   IP.  Each of these networks can keep its own devices together, but
+   not all of them as one.
 
-   ta-lslt lets a group of devices share a clock and timelines without
-   giving any device a special role.  It handles three things only:
+   ta-lslt lets devices on different kinds of local networks share one
+   clock and timelines.  It makes few demands on a network: messages of
+   about a hundred octets that pass in both directions (Section 2).  A
+   cable between two devices is enough, as is Ethernet, Wi-Fi, or a
+   simple radio link.  A device that is attached to two networks
+   connects them without being configured for it or having a special
+   role.
+
+   There is no leader and no server, because with several networks there
+   is no device that all others can be expected to reach, and any
+   connection between them can fail.  The protocol handles three things
+   only:
 
    *  agreeing on the current time,
 
@@ -146,21 +161,6 @@ Internet-Draft                   ta-lslt                   December 2026
    several rooms follow separate timelines, musical devices that share a
    tempo, and unattended exhibits that repeat a programme.
 
-   Anyone may implement this specification without fee or membership.
-   The author does not assert any patent rights against implementations
-   of this specification.
-
-1.1.  Recovery Before Prevention
-
-   Devices lose contact, restart, and occasionally hold wrong data. ta-
-   lslt does not try to prevent every temporary disagreement.  Its
-   design goal is this:
-
-      Whatever state the devices are in, once they can communicate with
-      each other they return to one clock and one state for each
-      timeline, without a restart or any action by a person.
-
-
 
 
 
@@ -169,6 +169,35 @@ Kodama                     Expires 2 July 2027                  [Page 3]
 
 Internet-Draft                   ta-lslt                   December 2026
 
+
+   Anyone may implement this specification without fee or membership.
+   The author does not assert any patent rights against implementations
+   of this specification.
+
+1.1.  Scope
+
+   ta-lslt is meant for one place, such as a room, a stage, or a
+   building.  It is not meant for wide-area networks.
+
+   It connects devices, not the parts of a device.  What matters is not
+   the kind of connection but what is at its ends: two devices that are
+   started, stopped, and fail independently, and that each have their
+   own clock.  Two such devices can use any connection that meets
+   Section 2, including a serial line.  Processors inside one product,
+   connected for example by I2C, SPI, or an internal serial line, form
+   one device in the sense of this document.  One of them takes part in
+   the protocol, and how the others obtain the time from it is not
+   covered here.
+
+1.2.  Recovery Before Prevention
+
+   Devices lose contact, restart, and occasionally hold wrong data. ta-
+   lslt does not try to prevent every temporary disagreement.  Its
+   design goal is this:
+
+      Whatever state the devices are in, once they can communicate with
+      each other they return to one clock and one state for each
+      timeline, without a restart or any action by a person.
 
    This goal has the highest priority, but it is not the only one.  The
    shared clock also has to be accurate enough for its purpose, so that
@@ -184,11 +213,25 @@ Internet-Draft                   ta-lslt                   December 2026
    agreement does not cover devices that can only be heard or only hear,
    nor a device whose fault keeps producing new errors.
 
-1.2.  Relation to Existing Work
+
+
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                  [Page 4]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
+1.3.  Relation to Existing Work
 
    The parts of this protocol are well known.  What the author has not
    found in an openly specified form is their combination in a protocol
-   that needs no leader and does not depend on an IP network.
+   that connects different kinds of local networks, needs no leader, and
+   does not depend on IP.
 
    *  Ableton Link [LINK] is the closest relative.  It shares tempo,
       beat, and start and stop among applications on an IP network
@@ -197,6 +240,11 @@ Internet-Draft                   ta-lslt                   December 2026
       lslt differs in that it has any number of timelines, changes that
       are agreed on before they take effect, a clock method without
       requests and responses, and no dependence on IP.
+
+   *  The generalized PTP of [IEEE802.1AS] passes a clock across
+      different media, such as Ethernet and Wi-Fi.  It requires support
+      for it in every bridge on the way, and one device, the
+      grandmaster, provides the time.  It does not describe timelines.
 
    *  NTP [RFC5905] and PTP [IEEE1588] synchronize clocks.  They do not
       describe timelines.  Clock Method 1 uses the calculation of NTP;
@@ -219,17 +267,22 @@ Internet-Draft                   ta-lslt                   December 2026
       velocity, an acceleration, and a time.  It does not define a
       protocol between devices.
 
+   *  DNCP [RFC7787] passes the age of a state along with it, as
+      Section 6.7 does.
 
 
-Kodama                     Expires 2 July 2027                  [Page 4]
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                  [Page 5]
 
 Internet-Draft                   ta-lslt                   December 2026
 
 
-   *  DNCP [RFC7787] passes the age of a state along with it, as
-      Section 6.7 does.
-
-1.3.  Requirements Language
+1.4.  Requirements Language
 
    The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
    "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
@@ -237,9 +290,9 @@ Internet-Draft                   ta-lslt                   December 2026
    BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
 
-1.4.  Terminology
+1.5.  Terminology
 
-   Device:  One participant.  It has a Device Number.
+   Device:  One participant (Section 1.1).  It has a Device Number.
 
    Local clock:  A clock of the device that runs continuously, counts
       microseconds, and is never adjusted.  Its starting value is
@@ -277,7 +330,10 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                  [Page 5]
+
+
+
+Kodama                     Expires 2 July 2027                  [Page 6]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -333,7 +389,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                  [Page 6]
+Kodama                     Expires 2 July 2027                  [Page 7]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -389,7 +445,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                  [Page 7]
+Kodama                     Expires 2 July 2027                  [Page 8]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -445,7 +501,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                  [Page 8]
+Kodama                     Expires 2 July 2027                  [Page 9]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -501,7 +557,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                  [Page 9]
+Kodama                     Expires 2 July 2027                 [Page 10]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -557,7 +613,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 10]
+Kodama                     Expires 2 July 2027                 [Page 11]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -613,7 +669,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 11]
+Kodama                     Expires 2 July 2027                 [Page 12]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -669,7 +725,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 12]
+Kodama                     Expires 2 July 2027                 [Page 13]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -725,7 +781,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 13]
+Kodama                     Expires 2 July 2027                 [Page 14]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -781,7 +837,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 14]
+Kodama                     Expires 2 July 2027                 [Page 15]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -837,7 +893,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 15]
+Kodama                     Expires 2 July 2027                 [Page 16]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -893,7 +949,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 16]
+Kodama                     Expires 2 July 2027                 [Page 17]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -949,7 +1005,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 17]
+Kodama                     Expires 2 July 2027                 [Page 18]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1005,7 +1061,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 18]
+Kodama                     Expires 2 July 2027                 [Page 19]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1061,7 +1117,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 19]
+Kodama                     Expires 2 July 2027                 [Page 20]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1117,7 +1173,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 20]
+Kodama                     Expires 2 July 2027                 [Page 21]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1173,7 +1229,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 21]
+Kodama                     Expires 2 July 2027                 [Page 22]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1229,7 +1285,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 22]
+Kodama                     Expires 2 July 2027                 [Page 23]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1269,6 +1325,11 @@ Internet-Draft                   ta-lslt                   December 2026
               Protocol for Networked Measurement and Control Systems",
               IEEE Std 1588-2019, 2020.
 
+   [IEEE802.1AS]
+              IEEE, "IEEE Standard for Local and Metropolitan Area
+              Networks--Timing and Synchronization for Time-Sensitive
+              Applications", IEEE Std 802.1AS-2020, 2020.
+
    [IEEE802c] IEEE, "IEEE Standard for Local and Metropolitan Area
               Networks: Overview and Architecture--Amendment 2: Local
               Medium Access Control (MAC) Address Usage", IEEE Std 802c-
@@ -1278,17 +1339,16 @@ Internet-Draft                   ta-lslt                   December 2026
               music software", Linux Audio Conference 2018, 2018,
               <https://lac.linuxaudio.org/2018/pdf/42-paper.pdf>.
 
-   [PISYNC]   Yildirim, K. S., Carli, R., and L. Schenato,
-              "Proportional-Integral Clock Synchronization in Wireless
-              Sensor Networks", arXiv 1410.8176, 2014.
 
 
-
-
-Kodama                     Expires 2 July 2027                 [Page 23]
+Kodama                     Expires 2 July 2027                 [Page 24]
 
 Internet-Draft                   ta-lslt                   December 2026
 
+
+   [PISYNC]   Yildirim, K. S., Carli, R., and L. Schenato,
+              "Proportional-Integral Clock Synchronization in Wireless
+              Sensor Networks", arXiv 1410.8176, 2014.
 
    [RFC2365]  Meyer, D., "Administratively Scoped IP Multicast", BCP 23,
               RFC 2365, DOI 10.17487/RFC2365, July 1998,
@@ -1337,11 +1397,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 24]
+Kodama                     Expires 2 July 2027                 [Page 25]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1397,7 +1453,7 @@ Appendix A.  Example Messages
 
 
 
-Kodama                     Expires 2 July 2027                 [Page 25]
+Kodama                     Expires 2 July 2027                 [Page 26]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1430,6 +1486,9 @@ Appendix C.  Change Log
 
    This section is to be removed before publishing as an RFC.
 
+   *  0.0.8 (2026-12-30): rewrote the introduction around different
+      kinds of networks; added the scope.
+
    *  0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the
       UDP port.
 
@@ -1444,19 +1503,22 @@ Appendix C.  Change Log
 
    *  0.0.3 (2026-12-29): stated that accuracy is also a goal.
 
+
+
+
+
+
+
+Kodama                     Expires 2 July 2027                 [Page 27]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
    *  0.0.2 (2026-12-29): new message format.  Removed the Clock Number,
       the Stage, and the Hops.  Passing on no longer depends on what
       others have sent.  Regular TIMELINE messages are sent at a fixed
       rate per device.  Corrected and extended the comparison with
       existing work.
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 26]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    *  0.0.1 (2026-12-29): first draft.  Not submitted.
 
@@ -1503,10 +1565,4 @@ Author's Address
 
 
 
-
-
-
-
-
-
-Kodama                     Expires 2 July 2027                 [Page 27]
+Kodama                     Expires 2 July 2027                 [Page 28]
