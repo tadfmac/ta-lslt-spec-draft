@@ -308,6 +308,9 @@ Segment:
 Following:
 : A device follows a timeline when its application has asked for it.
 
+Source, sink:
+: A system that does not use ta-lslt and that a timeline follows (source), or that follows a timeline (sink).
+
 Bridge:
 : A device that connects its group with another link or with another system ({{bridges}}).
 
@@ -461,7 +464,7 @@ unchanged.  Follower Age is explained in {{forget}}.
 
 Devices act together only if their Group Names are equal in all 16
 octets.  There is no default name: a device whose name is not
-configured sends nothing and accepts nothing.  Two groups can therefore
+configured sends nothing and accepts nothing, unless a person has asked it to take a name as described below.  Two groups can therefore
 operate in the same place without affecting each other, except that
 they share the capacity of the lower layer.
 
@@ -562,7 +565,7 @@ limit for that device.  The limit:
   of the limit, but does not become smaller than 2 ms.
 
 The usual limit of a link is a moving average, over the accepted measurements of
-that link, of twice the total.
+that link, of twice the total; how it is averaged is a local choice.
 
 The limit has to be able to grow, because a fixed limit would keep
 devices apart forever on a slow link.
@@ -586,11 +589,18 @@ vary less.  The weight MUST NOT become smaller than 0.25, and
 a device MUST NOT be excluded because its error is large; otherwise two
 parts of a group can stay apart.
 
-A device SHOULD also learn the rate of its own oscillator from its
-corrections: for each correction of 1 ms it changes a rate compensation
-by 20 parts per million, limited to +/- 60 parts per million, and
-reduces the compensation by 0.01 percent at each step.  The
-compensation keeps the time base close while the device is out of contact.
+A device SHOULD also learn the rate error of its own oscillator from its
+corrections.  Let c be a correction as it was applied, in milliseconds and with its sign.  With each correction, the device updates a rate
+compensation R, in parts per million, which starts at 0:
+
+~~~
+R = R * 0.9999 + 20 * c
+~~~
+
+R is limited to the range from -60 to 60.
+
+The shared time base then advances by 1 + R / 10^6 microseconds for each microsecond of the local clock.  This
+keeps the time base close while the device is out of contact.
 
 ## Large Errors {#step}
 
@@ -628,8 +638,8 @@ the time base with the higher Precedence is kept:
 * If it is lower, A does nothing.
 
 This does not depend on which time base is ahead.  The Precedence is a property of a time base, not of a
-network or a group: devices of one group exchange messages whatever
-their Precedence is.
+network or a group.  Devices of one group therefore use each other's ANNOUNCE messages whatever
+their Precedence is.  TIMELINE messages are used only at the same Precedence ({{tl-rx}}).
 
 When A takes over another time base that differs from its own by d, it MUST add d to
 all times in the timelines it holds, Decision Time and Start Times, so that
@@ -641,16 +651,19 @@ MUST NOT add d.
 
 A device can limit the number of devices it remembers; at least 8 are
 RECOMMENDED.  Two devices can only measure each other while each
-remembers the other, so an entry must not be replaced too early:
+remembers the other, so entries need to stay long enough.
 
-* An entry is kept for at least 10 seconds, after which entries are replaced in
-  turn, and those without a recent measurement first.
-* A device can, if either of the two has not joined, if their Precedence
-  differs, or if it has sent a record of this device, replace an entry that has been
-  kept for 3 seconds and has no recent measurement.
-* An entry whose limit ({{measure}}) is being raised is kept for up to
-  60 seconds.
-* An entry can be replaced at once if nothing was heard for 5 seconds.
+If a device that is not remembered is heard and there is no room, the first of these rules that applies to an entry
+decides whether it can be replaced:
+
+1. If nothing was heard from its device for 5 seconds, it can be replaced.
+2. If its limit ({{measure}}) is being raised and it has been kept for less than 60 seconds, it cannot be replaced.
+3. If it has no recent measurement, and at least one of the following is true, it can be replaced after it has been kept for 3 seconds:
+   the new device or this device has not joined, their Precedence differs, or the new device has sent a record of this device.
+4. Otherwise it can be replaced after it has been kept for 10 seconds.
+
+An entry to which rule 1 applies is replaced first, then those without a recent measurement, then the others; within each of these, the one that was kept
+longest goes first.  If no entry can be replaced, the new device is not remembered for now.  A recent measurement is one made within about the last 8 seconds.
 
 # Timelines {#timelines}
 
@@ -783,8 +796,7 @@ restarts.  If all devices restart, all states are lost.
 
 # Interface to the Application {#interface}
 
-An implementation provides at least the following.  Names are
-examples.
+An implementation provides at least the following.
 
 * Configure the Group Name and start or stop.
 * Follow or stop following a timeline.
@@ -814,7 +826,7 @@ Each UDP {{RFC768}} datagram carries one message.
   {{RFC4291}}.  They are taken from ranges that need no
   assignment: the IPv4 Local Scope {{RFC2365}}, and link-local transient addresses
   with a group ID in the range for dynamic allocation {{RFC3307}}.
-* The port is to be assigned ({{iana}}).  Until then, 57684 is used for
+* No port number has been assigned ({{iana}}).  Port 57684 is used for
   experiments only.  This number is in the range of dynamic ports, which must not be used to
   identify a service {{RFC6335}}, so products MUST NOT rely on it.  An implementation SHOULD allow
   the port to be configured; all devices of a group use the same one.
@@ -832,7 +844,7 @@ Each UDP {{RFC768}} datagram carries one message.
   These copies are accepted on the second socket.
 
 The additional copies are needed because wireless access points commonly
-hold multicast traffic until a beacon {{RFC9119}}; in the measurements of {{status}}, it
+hold multicast traffic until a beacon {{RFC9119}}; in measurements by the author, it
 arrived after 0.1 seconds in the median and 0.2 seconds or more at worst.  The
 copy that arrives first is used, the other is recognized as repeated.
 
@@ -975,10 +987,10 @@ If the computer can join the group, it SHOULD be the bridge instead of a relay.
 
 ### Changing the Timeline
 
-The converter puts a straight line through the observations of the last seconds.  It gives the
+The converter puts a straight line through the observations of the last seconds, for example by the method of least squares; the method is a local choice.  The line gives the
 speed v of the source, in units of the position per microsecond, and the expected position at any time.  Until the observations cover the shortest time in
 {{tab-source-constants}}, the line has the usual speed of the source, which is given for each kind of source below, and goes through the
-middle of the observations.
+mean point of the observations.
 
 Observations SHOULD be thinned out to one per 100 ms: the one that arrived with the least delay, that is, with the greatest value of p - v * t.
 
@@ -992,25 +1004,25 @@ To change the timeline, the converter chooses a Start Time Ts which is the lead 
 
 It creates a new state as in {{change}}, whose next segment has the Start Time Ts and:
 
-| Case | Position | Rate | Run |
-|---|---|---|---|
-| The source starts, or the timeline has no state or another Unit | P | 65536 * v | + 1 |
-| The source runs, but the timeline is stopped | P | 65536 * v | + 1 |
-| The difference (P - X) / v is more than J | P | 65536 * v | same |
-| Otherwise | X | 65536 * (v + (P - X) / T) | same |
-| The source stops at, or is moved while stopped to, position p | p | 0 | same |
+| | Case | Position | Rate | Run |
+|---|---|---|---|---|
+| 1 | The source starts, or the timeline has no state or another Unit | P | 65536 * v | + 1 |
+| 2 | The source runs, but the timeline is stopped | P | 65536 * v | + 1 |
+| 3 | The magnitude of (P - X) / v is more than J | P | 65536 * v | same |
+| 4 | Otherwise | X | 65536 * (v + (P - X) / Tc) | same |
+| 5 | The source stops at, or is moved while stopped to, position p | p | 0 | same |
 {: #tab-source title="Next segment for a source"}
 
-The rows are checked from the last to the first for a stop, and from the first on otherwise.  If there is no state, Run becomes 1 in every case.
-After a stop, the timeline goes on until Ts and then returns to p; this is not visible to devices that know the change in time.
+Case 5 is used when the source stops or is moved while stopped.  Otherwise the first of the cases 1 to 4 that applies is used.  If there is no state, Run becomes 1 in every case.
+When the source stops, the timeline goes on until Ts and then returns to p.  An application that knows the next segment can stop its output earlier, at p.
 
-In the last but one case the position does not jump; the difference disappears over the time T, which here is the time until the next planned
-change, but at least 1 second.  This case is not used while a next segment is waiting to take effect, because the change would replace it
+In case 4 the position does not jump; the difference disappears over the time Tc, which is the time until the next planned
+change, but at least 1 second.  Case 4 is not used while a next segment is waiting to take effect, because the change would replace it
 ({{change}}) and the timeline would not be at X.  The Rate SHOULD NOT differ from that of the source by more than 5 percent.
 If the local clock and the shared time base run at different speeds, v is converted to the shared time base.
 
-When the source starts, all earlier observations are discarded.  The first three cases and a stop are handled at once, but after a change, one of the first three cases is used again only 0.25 seconds later.  A start of the source does not wait for this.  X takes a next
-segment into account that is waiting to take effect.  The converter otherwise makes one change per interval T, even if there is no difference, so that other
+When the source starts, all earlier observations are discarded.  Cases 1, 2, 3, and 5 are handled at once, but after a change, case 1, 2, or 3 is used again only 0.25 seconds later.  A start of the source does not wait for this.  X takes a next
+segment into account that is waiting to take effect.  For case 4, the converter makes one change per interval T, even if there is no difference, so that other
 bridges can see that it is working.  After a start or a jump, the first intervals are shorter: 0.25, 0.5, 1, 2, and 4 seconds, and
 then T.  While the source is stopped, no changes are made.
 
@@ -1032,7 +1044,7 @@ If nothing arrives from the source any more, the converter makes no changes.  Th
 A source whose messages simply end when it stops needs a time after which the converter stops
 the timeline ({{source-mtc}}).
 
-Several bridges can receive the same source.  They do not need to know each other.  A converter makes no change of the last but one kind in {{tab-source}} while the
+Several bridges can receive the same source.  They do not need to know each other.  A converter makes no change of case 4 in {{tab-source}} while the
 present state was decided by another device less than 10 seconds ago.  If that device fails, this one continues.
 
 ## MIDI Time Code as a Source {#source-mtc}
@@ -1065,7 +1077,7 @@ Quarter Frame (F1 and one octet):
   arrives after pieces 0 to 6 in order, the position is that of the frame number N + 7/4.  From then on, every message that continues the order
   is an observation, one quarter of a frame after the one before.  After a gap in the order, the converter waits for the next complete time code.
 
-Full Message (F0 7F, any device, 01 01, h, m, s, f, F7):
+Full Message (F0 7F, any device ID, 01 01, h, m, s, f, F7):
 : The source has stopped at, or was moved to, this position.  The hours octet contains the type, as in Quarter Frame
   messages.
 
@@ -1076,14 +1088,14 @@ code that runs backwards gives no observations, because its pieces are not in th
 
 The timeline has Unit 2.  The converter counts the Timing Clock messages (F8) with a number n.  The
 position is n * 1000000 / 24.  The usual speed is computed from the last 24 intervals between Timing Clock messages, or as many as there are, but at least 6.  If the average of the last 6 differs from it
-by more than 2 percent, that average is used instead.  Messages that arrive while the source is stopped count for this, too.  Intervals of more than 250 ms do not count, and earlier ones are
+by more than 2 percent, that average is used instead.  Messages that arrive while the source is stopped are used for this speed, too.  Intervals of more than 250 ms do not count, and earlier ones are
 forgotten after them.  Before 6 intervals are known, there are no observations, but n is counted.  At 120 quarter notes per
 minute, the Rate is 131072.
 
 | Message | Effect |
 |---|---|
 | Start (FA) | n = 0 for the next Timing Clock; the source starts |
-| Timing Clock (F8) | an observation with the number n, if the source runs; then n increases by 1 |
+| Timing Clock (F8) | if the source runs, an observation with the number n, after which n increases by 1; if it is stopped, n does not change |
 | Stop (FC) | the source stops at the position for n |
 | Continue (FB) | the source starts; the next Timing Clock has the number n |
 | Song Position Pointer (F2) with the value b | n = 6 * b; if the source is stopped, the timeline moves there, if it runs, the line begins anew |
@@ -1092,10 +1104,12 @@ minute, the Rate is 131072.
 A converter that has not yet received Start or Song Position Pointer does not know the position.  It does not change the timeline until it
 does.
 
-If the source runs and more than 250 ms have passed since the last Timing Clock, the connection was interrupted.  This is not checked for the first Timing Clock after Start or
-Continue, because some devices send none while they are stopped.  The
-converter then sets n to the number that is closest to the position expected from the line through the observations before the interruption, but not to a lower one.  If there is no line yet, n cannot be corrected.  Tempos below 10 quarter notes per minute
-are therefore not supported.  A shorter loss cannot be told from a change of the tempo and is not corrected: the timeline is
+If the source runs and more than 250 ms have passed since the last Timing Clock, the connection is taken as interrupted.  Because of this limit,
+tempos below 10 quarter notes per minute are not supported.  The first Timing Clock after Start or
+Continue is not checked, because some devices send none while they are stopped.
+
+After an interruption, the converter sets n to the number that is closest to the position expected from the line through the observations before it, but
+not to a lower one.  If there was no line yet, n cannot be corrected.  A shorter loss cannot be told from a change of the tempo and is not corrected: the timeline is
 behind by the lost messages, and further behind with each loss, until the next Start or Song Position Pointer.
 
 If no messages arrive at all, the timeline goes on, because this source tells when it stops.
@@ -1134,7 +1148,7 @@ source that is connected by MIDI can send the following System Exclusive message
 
 For example, F0 7D 6C 63 01 7E 08 00 F7 tells a delay of 1150 microseconds.
 
-"What I send now was true D ago when it reaches you."  The value covers everything between the position in the source and the arrival
+"When a message of mine reaches you, it states the position that I had D ago."  The value covers everything between the position in the source and the arrival
 at the next receiver; relays on the way add their part ({{source-relay}}).  It applies to the MIDI Time Code and MIDI Clock that arrive by the same connection, and
 replaces the configured value until the bridge restarts.  The source, or the relay in its place, SHOULD send it when it is connected and before
 each start.  It is a fixed value and SHOULD NOT be changed while the source runs.
@@ -1159,6 +1173,8 @@ MIDI Time Code:
 Open Sound Control {{OSC}}:
 : The addresses in {{tab-osc}}, where n is the Timeline Number.  Times and positions are in seconds, and all
   numbers are floating-point numbers (f) except where i is given.
+
+For Open Sound Control, only timelines with Unit 1 are converted.  A rate of 1 is normal speed, that is, the Rate field divided by 65536.
 
 | Address | Arguments | Meaning |
 |---|---|---|
@@ -1232,8 +1248,8 @@ were obtained with it.
 * Three microcontrollers over ta-link, close together, without the
   option: 0.03 ms in the median and 0.3 ms at most.  Without the fixed value
   of {{sending}}, 0.05 to 0.1 ms in the median.
-* Three networks as one: two computers and a single-board computer over UDP and Wi-Fi, a microcontroller on
-  the USB port of one of them, and two more microcontrollers behind it over ESP-NOW, with the
+* Three networks as one: two programs on one computer and a single-board computer over UDP and Wi-Fi, a microcontroller on
+  a USB port of the computer, and two more microcontrollers behind it over ESP-NOW, with the
   implementation without the option.  Differences between the wireless microcontrollers and a
   computer were 0.3 to 0.6 ms in the median and at most 0.9 ms.  When the time base of one microcontroller was moved and the memory
   of another was damaged, the time bases of the computers did not move.
@@ -1293,8 +1309,8 @@ contain personal information.
 
 # IANA Considerations {#iana}
 
-A UDP port number from the range of User Ports, with a service name, will be requested
-before publication as an RFC.  No multicast address is requested.  Protocol Number 0x02 is assigned by the holder of
+This document requests no action from IANA at present.  An application for a UDP port number from the range of User Ports, with a
+service name, is being considered.  No multicast address is requested.  Protocol Number 0x02 is assigned by the holder of
 the Organization identifier, not by IANA.
 
 --- back
@@ -1361,6 +1377,10 @@ f0 7d 6c 74 04 32 22 65  02 01 02 02 00 01 62 65
 # Change Log
 {:removeInRFC="true"}
 
+* 0.0.13 (2026-12-30): clarified the text after a review.  The learning of the oscillator's rate is given as a formula, the
+  replacement of remembered devices as ordered rules, and the changes by a converter as numbered cases.  Clarified how a converter
+  counts MIDI Clock while the source is stopped and after an interruption, and which timelines are converted to Open Sound Control.  Corrected the description of a test setup.  An
+  application for a UDP port is described as being considered.  The messages are unchanged.
 * 0.0.12 (2026-12-30): added bridges to systems that do not use ta-lslt: how timelines follow MIDI Time Code, MIDI Clock, and NTP servers, relays, a MIDI message for the delay of a source,
   and the use of MIDI Time Code and Open Sound Control for sinks.  The ta-lslt messages are unchanged.
 * 0.0.11 (2026-12-30): defined the use over MIDI connections between two devices.  The messages are unchanged.

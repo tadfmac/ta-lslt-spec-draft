@@ -1737,25 +1737,30 @@ Number.<a href="#section-1.5-1.16.1" class="pilcrow">¶</a></p>
             <p id="section-1.5-1.20.1">A device follows a timeline when its application has asked for it.<a href="#section-1.5-1.20.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.5-1.21">Bridge:</dt>
+<dt id="section-1.5-1.21">Source, sink:</dt>
           <dd style="margin-left: 1.5em" id="section-1.5-1.22">
-            <p id="section-1.5-1.22.1">A device that connects its group with another link or with another system (<a href="#bridges" class="auto internal xref">Section 9</a>).<a href="#section-1.5-1.22.1" class="pilcrow">¶</a></p>
+            <p id="section-1.5-1.22.1">A system that does not use ta-lslt and that a timeline follows (source), or that follows a timeline (sink).<a href="#section-1.5-1.22.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.5-1.23">Converter:</dt>
+<dt id="section-1.5-1.23">Bridge:</dt>
           <dd style="margin-left: 1.5em" id="section-1.5-1.24">
-            <p id="section-1.5-1.24.1">The function of a bridge that exchanges the position of a timeline with a system that does not use ta-lslt.<a href="#section-1.5-1.24.1" class="pilcrow">¶</a></p>
+            <p id="section-1.5-1.24.1">A device that connects its group with another link or with another system (<a href="#bridges" class="auto internal xref">Section 9</a>).<a href="#section-1.5-1.24.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.5-1.25">Relay:</dt>
+<dt id="section-1.5-1.25">Converter:</dt>
           <dd style="margin-left: 1.5em" id="section-1.5-1.26">
-            <p id="section-1.5-1.26.1">A device or program between a source and a bridge that passes the messages of the source on, but is not a device of the group (<a href="#source-relay" class="auto internal xref">Section 9.1.2</a>).<a href="#section-1.5-1.26.1" class="pilcrow">¶</a></p>
+            <p id="section-1.5-1.26.1">The function of a bridge that exchanges the position of a timeline with a system that does not use ta-lslt.<a href="#section-1.5-1.26.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.5-1.27">Keeping:</dt>
+<dt id="section-1.5-1.27">Relay:</dt>
           <dd style="margin-left: 1.5em" id="section-1.5-1.28">
-            <p id="section-1.5-1.28.1">Holding the state of a timeline that the device does not follow, in
-order to pass it on.<a href="#section-1.5-1.28.1" class="pilcrow">¶</a></p>
+            <p id="section-1.5-1.28.1">A device or program between a source and a bridge that passes the messages of the source on, but is not a device of the group (<a href="#source-relay" class="auto internal xref">Section 9.1.2</a>).<a href="#section-1.5-1.28.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-1.5-1.29">Keeping:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.5-1.30">
+            <p id="section-1.5-1.30.1">Holding the state of a timeline that the device does not follow, in
+order to pass it on.<a href="#section-1.5-1.30.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 </dl>
@@ -2180,7 +2185,7 @@ unchanged.  Follower Age is explained in <a href="#forget" class="auto internal 
       </h2>
 <p id="section-4-1">Devices act together only if their Group Names are equal in all 16
 octets.  There is no default name: a device whose name is not
-configured sends nothing and accepts nothing.  Two groups can therefore
+configured sends nothing and accepts nothing, unless a person has asked it to take a name as described below.  Two groups can therefore
 operate in the same place without affecting each other, except that
 they share the capacity of the lower layer.<a href="#section-4-1" class="pilcrow">¶</a></p>
 <p id="section-4-2">To add a device without typing the name, a person can make a member
@@ -2306,7 +2311,7 @@ of the limit, but does not become smaller than 2 ms.<a href="#section-5.3-7.3.1"
 </li>
         </ul>
 <p id="section-5.3-8">The usual limit of a link is a moving average, over the accepted measurements of
-that link, of twice the total.<a href="#section-5.3-8" class="pilcrow">¶</a></p>
+that link, of twice the total; how it is averaged is a local choice.<a href="#section-5.3-8" class="pilcrow">¶</a></p>
 <p id="section-5.3-9">The limit has to be able to grow, because a fixed limit would keep
 devices apart forever on a slow link.<a href="#section-5.3-9" class="pilcrow">¶</a></p>
 </section>
@@ -2331,11 +2336,17 @@ smallest recent total of the same device, and for a device whose errors
 vary less.  The weight <span class="bcp14">MUST NOT</span> become smaller than 0.25, and
 a device <span class="bcp14">MUST NOT</span> be excluded because its error is large; otherwise two
 parts of a group can stay apart.<a href="#section-5.4-4" class="pilcrow">¶</a></p>
-<p id="section-5.4-5">A device <span class="bcp14">SHOULD</span> also learn the rate of its own oscillator from its
-corrections: for each correction of 1 ms it changes a rate compensation
-by 20 parts per million, limited to +/- 60 parts per million, and
-reduces the compensation by 0.01 percent at each step.  The
-compensation keeps the time base close while the device is out of contact.<a href="#section-5.4-5" class="pilcrow">¶</a></p>
+<p id="section-5.4-5">A device <span class="bcp14">SHOULD</span> also learn the rate error of its own oscillator from its
+corrections.  Let c be a correction as it was applied, in milliseconds and with its sign.  With each correction, the device updates a rate
+compensation R, in parts per million, which starts at 0:<a href="#section-5.4-5" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-5.4-6">
+<pre>
+R = R * 0.9999 + 20 * c
+</pre><a href="#section-5.4-6" class="pilcrow">¶</a>
+</div>
+<p id="section-5.4-7">R is limited to the range from -60 to 60.<a href="#section-5.4-7" class="pilcrow">¶</a></p>
+<p id="section-5.4-8">The shared time base then advances by 1 + R / 10^6 microseconds for each microsecond of the local clock.  This
+keeps the time base close while the device is out of contact.<a href="#section-5.4-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="step">
@@ -2390,8 +2401,8 @@ Precedence.<a href="#section-5.6-2.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-5.6-3">This does not depend on which time base is ahead.  The Precedence is a property of a time base, not of a
-network or a group: devices of one group exchange messages whatever
-their Precedence is.<a href="#section-5.6-3" class="pilcrow">¶</a></p>
+network or a group.  Devices of one group therefore use each other's ANNOUNCE messages whatever
+their Precedence is.  TIMELINE messages are used only at the same Precedence (<a href="#tl-rx" class="auto internal xref">Section 6.4</a>).<a href="#section-5.6-3" class="pilcrow">¶</a></p>
 <p id="section-5.6-4">When A takes over another time base that differs from its own by d, it <span class="bcp14">MUST</span> add d to
 all times in the timelines it holds, Decision Time and Start Times, so that
 the positions continue unchanged.  The only exception is that A
@@ -2406,25 +2417,26 @@ remembers B and finds, as in <a href="#step" class="auto internal xref">Section 
         </h3>
 <p id="section-5.7-1">A device can limit the number of devices it remembers; at least 8 are
 <span class="bcp14">RECOMMENDED</span>.  Two devices can only measure each other while each
-remembers the other, so an entry must not be replaced too early:<a href="#section-5.7-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-5.7-2.1">
-            <p id="section-5.7-2.1.1">An entry is kept for at least 10 seconds, after which entries are replaced in
-turn, and those without a recent measurement first.<a href="#section-5.7-2.1.1" class="pilcrow">¶</a></p>
+remembers the other, so entries need to stay long enough.<a href="#section-5.7-1" class="pilcrow">¶</a></p>
+<p id="section-5.7-2">If a device that is not remembered is heard and there is no room, the first of these rules that applies to an entry
+decides whether it can be replaced:<a href="#section-5.7-2" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-5.7-3">
+<li id="section-5.7-3.1">
+            <p id="section-5.7-3.1.1">If nothing was heard from its device for 5 seconds, it can be replaced.<a href="#section-5.7-3.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.7-2.2">
-            <p id="section-5.7-2.2.1">A device can, if either of the two has not joined, if their Precedence
-differs, or if it has sent a record of this device, replace an entry that has been
-kept for 3 seconds and has no recent measurement.<a href="#section-5.7-2.2.1" class="pilcrow">¶</a></p>
+          <li id="section-5.7-3.2">
+            <p id="section-5.7-3.2.1">If its limit (<a href="#measure" class="auto internal xref">Section 5.3</a>) is being raised and it has been kept for less than 60 seconds, it cannot be replaced.<a href="#section-5.7-3.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.7-2.3">
-            <p id="section-5.7-2.3.1">An entry whose limit (<a href="#measure" class="auto internal xref">Section 5.3</a>) is being raised is kept for up to
-60 seconds.<a href="#section-5.7-2.3.1" class="pilcrow">¶</a></p>
+          <li id="section-5.7-3.3">
+            <p id="section-5.7-3.3.1">If it has no recent measurement, and at least one of the following is true, it can be replaced after it has been kept for 3 seconds:
+the new device or this device has not joined, their Precedence differs, or the new device has sent a record of this device.<a href="#section-5.7-3.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.7-2.4">
-            <p id="section-5.7-2.4.1">An entry can be replaced at once if nothing was heard for 5 seconds.<a href="#section-5.7-2.4.1" class="pilcrow">¶</a></p>
+          <li id="section-5.7-3.4">
+            <p id="section-5.7-3.4.1">Otherwise it can be replaced after it has been kept for 10 seconds.<a href="#section-5.7-3.4.1" class="pilcrow">¶</a></p>
 </li>
-        </ul>
+        </ol>
+<p id="section-5.7-4">An entry to which rule 1 applies is replaced first, then those without a recent measurement, then the others; within each of these, the one that was kept
+longest goes first.  If no entry can be replaced, the new device is not remembered for now.  A recent measurement is one made within about the last 8 seconds.<a href="#section-5.7-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2614,8 +2626,7 @@ restarts.  If all devices restart, all states are lost.<a href="#section-6.7-4" 
       <h2 id="name-interface-to-the-applicatio">
 <a href="#section-7" class="section-number selfRef">7. </a><a href="#name-interface-to-the-applicatio" class="section-name selfRef">Interface to the Application</a>
       </h2>
-<p id="section-7-1">An implementation provides at least the following.  Names are
-examples.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-1">An implementation provides at least the following.<a href="#section-7-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-7-2.1">
           <p id="section-7-2.1.1">Configure the Group Name and start or stop.<a href="#section-7-2.1.1" class="pilcrow">¶</a></p>
@@ -2668,7 +2679,7 @@ assignment: the IPv4 Local Scope <span>[<a href="#RFC2365" class="cite xref">RFC
 with a group ID in the range for dynamic allocation <span>[<a href="#RFC3307" class="cite xref">RFC3307</a>]</span>.<a href="#section-8.1-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-8.1-2.2">
-            <p id="section-8.1-2.2.1">The port is to be assigned (<a href="#iana" class="auto internal xref">Section 14</a>).  Until then, 57684 is used for
+            <p id="section-8.1-2.2.1">No port number has been assigned (<a href="#iana" class="auto internal xref">Section 14</a>).  Port 57684 is used for
 experiments only.  This number is in the range of dynamic ports, which must not be used to
 identify a service <span>[<a href="#RFC6335" class="cite xref">RFC6335</a>]</span>, so products <span class="bcp14">MUST NOT</span> rely on it.  An implementation <span class="bcp14">SHOULD</span> allow
 the port to be configured; all devices of a group use the same one.<a href="#section-8.1-2.2.1" class="pilcrow">¶</a></p>
@@ -2693,7 +2704,7 @@ These copies are accepted on the second socket.<a href="#section-8.1-2.5.1" clas
 </li>
         </ul>
 <p id="section-8.1-3">The additional copies are needed because wireless access points commonly
-hold multicast traffic until a beacon <span>[<a href="#RFC9119" class="cite xref">RFC9119</a>]</span>; in the measurements of <a href="#status" class="auto internal xref">Section 11</a>, it
+hold multicast traffic until a beacon <span>[<a href="#RFC9119" class="cite xref">RFC9119</a>]</span>; in measurements by the author, it
 arrived after 0.1 seconds in the median and 0.2 seconds or more at worst.  The
 copy that arrives first is used, the other is recognized as repeated.<a href="#section-8.1-3" class="pilcrow">¶</a></p>
 <p id="section-8.1-4">A device <span class="bcp14">MUST NOT</span> send a datagram as a reply to a datagram.  The copies are
@@ -2887,10 +2898,10 @@ in place of the source, with the delay from the source to the bridge.  If the so
           <h4 id="name-changing-the-timeline">
 <a href="#section-9.1.3" class="section-number selfRef">9.1.3. </a><a href="#name-changing-the-timeline" class="section-name selfRef">Changing the Timeline</a>
           </h4>
-<p id="section-9.1.3-1">The converter puts a straight line through the observations of the last seconds.  It gives the
+<p id="section-9.1.3-1">The converter puts a straight line through the observations of the last seconds, for example by the method of least squares; the method is a local choice.  The line gives the
 speed v of the source, in units of the position per microsecond, and the expected position at any time.  Until the observations cover the shortest time in
 <a href="#tab-source-constants" class="auto internal xref">Table 9</a>, the line has the usual speed of the source, which is given for each kind of source below, and goes through the
-middle of the observations.<a href="#section-9.1.3-1" class="pilcrow">¶</a></p>
+mean point of the observations.<a href="#section-9.1.3-1" class="pilcrow">¶</a></p>
 <p id="section-9.1.3-2">Observations <span class="bcp14">SHOULD</span> be thinned out to one per 100 ms: the one that arrived with the least delay, that is, with the greatest value of p - v * t.<a href="#section-9.1.3-2" class="pilcrow">¶</a></p>
 <p id="section-9.1.3-3">An observation that differs from the line through the earlier ones by more than the limit J is not used.  If this happens three times in a
 row, the source has jumped or changed its speed: all earlier observations are discarded, and the line begins anew with the third one.<a href="#section-9.1.3-3" class="pilcrow">¶</a></p>
@@ -2912,6 +2923,7 @@ row, the source has jumped or changed its speed: all earlier observations are di
             </caption>
 <thead>
               <tr>
+                <th class="text-left" rowspan="1" colspan="1"> </th>
                 <th class="text-left" rowspan="1" colspan="1">Case</th>
                 <th class="text-left" rowspan="1" colspan="1">Position</th>
                 <th class="text-left" rowspan="1" colspan="1">Rate</th>
@@ -2920,30 +2932,35 @@ row, the source has jumped or changed its speed: all earlier observations are di
             </thead>
             <tbody>
               <tr>
+                <td class="text-left" rowspan="1" colspan="1">1</td>
                 <td class="text-left" rowspan="1" colspan="1">The source starts, or the timeline has no state or another Unit</td>
                 <td class="text-left" rowspan="1" colspan="1">P</td>
                 <td class="text-left" rowspan="1" colspan="1">65536 * v</td>
                 <td class="text-left" rowspan="1" colspan="1">+ 1</td>
               </tr>
               <tr>
+                <td class="text-left" rowspan="1" colspan="1">2</td>
                 <td class="text-left" rowspan="1" colspan="1">The source runs, but the timeline is stopped</td>
                 <td class="text-left" rowspan="1" colspan="1">P</td>
                 <td class="text-left" rowspan="1" colspan="1">65536 * v</td>
                 <td class="text-left" rowspan="1" colspan="1">+ 1</td>
               </tr>
               <tr>
-                <td class="text-left" rowspan="1" colspan="1">The difference (P - X) / v is more than J</td>
+                <td class="text-left" rowspan="1" colspan="1">3</td>
+                <td class="text-left" rowspan="1" colspan="1">The magnitude of (P - X) / v is more than J</td>
                 <td class="text-left" rowspan="1" colspan="1">P</td>
                 <td class="text-left" rowspan="1" colspan="1">65536 * v</td>
                 <td class="text-left" rowspan="1" colspan="1">same</td>
               </tr>
               <tr>
+                <td class="text-left" rowspan="1" colspan="1">4</td>
                 <td class="text-left" rowspan="1" colspan="1">Otherwise</td>
                 <td class="text-left" rowspan="1" colspan="1">X</td>
-                <td class="text-left" rowspan="1" colspan="1">65536 * (v + (P - X) / T)</td>
+                <td class="text-left" rowspan="1" colspan="1">65536 * (v + (P - X) / Tc)</td>
                 <td class="text-left" rowspan="1" colspan="1">same</td>
               </tr>
               <tr>
+                <td class="text-left" rowspan="1" colspan="1">5</td>
                 <td class="text-left" rowspan="1" colspan="1">The source stops at, or is moved while stopped to, position p</td>
                 <td class="text-left" rowspan="1" colspan="1">p</td>
                 <td class="text-left" rowspan="1" colspan="1">0</td>
@@ -2952,14 +2969,14 @@ row, the source has jumped or changed its speed: all earlier observations are di
             </tbody>
           </table>
 </div>
-<p id="section-9.1.3-8">The rows are checked from the last to the first for a stop, and from the first on otherwise.  If there is no state, Run becomes 1 in every case.
-After a stop, the timeline goes on until Ts and then returns to p; this is not visible to devices that know the change in time.<a href="#section-9.1.3-8" class="pilcrow">¶</a></p>
-<p id="section-9.1.3-9">In the last but one case the position does not jump; the difference disappears over the time T, which here is the time until the next planned
-change, but at least 1 second.  This case is not used while a next segment is waiting to take effect, because the change would replace it
+<p id="section-9.1.3-8">Case 5 is used when the source stops or is moved while stopped.  Otherwise the first of the cases 1 to 4 that applies is used.  If there is no state, Run becomes 1 in every case.
+When the source stops, the timeline goes on until Ts and then returns to p.  An application that knows the next segment can stop its output earlier, at p.<a href="#section-9.1.3-8" class="pilcrow">¶</a></p>
+<p id="section-9.1.3-9">In case 4 the position does not jump; the difference disappears over the time Tc, which is the time until the next planned
+change, but at least 1 second.  Case 4 is not used while a next segment is waiting to take effect, because the change would replace it
 (<a href="#change" class="auto internal xref">Section 6.3</a>) and the timeline would not be at X.  The Rate <span class="bcp14">SHOULD NOT</span> differ from that of the source by more than 5 percent.
 If the local clock and the shared time base run at different speeds, v is converted to the shared time base.<a href="#section-9.1.3-9" class="pilcrow">¶</a></p>
-<p id="section-9.1.3-10">When the source starts, all earlier observations are discarded.  The first three cases and a stop are handled at once, but after a change, one of the first three cases is used again only 0.25 seconds later.  A start of the source does not wait for this.  X takes a next
-segment into account that is waiting to take effect.  The converter otherwise makes one change per interval T, even if there is no difference, so that other
+<p id="section-9.1.3-10">When the source starts, all earlier observations are discarded.  Cases 1, 2, 3, and 5 are handled at once, but after a change, case 1, 2, or 3 is used again only 0.25 seconds later.  A start of the source does not wait for this.  X takes a next
+segment into account that is waiting to take effect.  For case 4, the converter makes one change per interval T, even if there is no difference, so that other
 bridges can see that it is working.  After a start or a jump, the first intervals are shorter: 0.25, 0.5, 1, 2, and 4 seconds, and
 then T.  While the source is stopped, no changes are made.<a href="#section-9.1.3-10" class="pilcrow">¶</a></p>
 <span id="name-values-for-converters"></span><div id="tab-source-constants">
@@ -3010,7 +3027,7 @@ change.<a href="#section-9.1.3-12" class="pilcrow">¶</a></p>
 <p id="section-9.1.4-1">If nothing arrives from the source any more, the converter makes no changes.  The timeline then goes on at its last Rate.
 A source whose messages simply end when it stops needs a time after which the converter stops
 the timeline (<a href="#source-mtc" class="auto internal xref">Section 9.2</a>).<a href="#section-9.1.4-1" class="pilcrow">¶</a></p>
-<p id="section-9.1.4-2">Several bridges can receive the same source.  They do not need to know each other.  A converter makes no change of the last but one kind in <a href="#tab-source" class="auto internal xref">Table 8</a> while the
+<p id="section-9.1.4-2">Several bridges can receive the same source.  They do not need to know each other.  A converter makes no change of case 4 in <a href="#tab-source" class="auto internal xref">Table 8</a> while the
 present state was decided by another device less than 10 seconds ago.  If that device fails, this one continues.<a href="#section-9.1.4-2" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -3078,7 +3095,7 @@ arrives after pieces 0 to 6 in order, the position is that of the frame number N
 is an observation, one quarter of a frame after the one before.  After a gap in the order, the converter waits for the next complete time code.<a href="#section-9.2-7.2.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-9.2-7.3">Full Message (F0 7F, any device, 01 01, h, m, s, f, F7):</dt>
+<dt id="section-9.2-7.3">Full Message (F0 7F, any device ID, 01 01, h, m, s, f, F7):</dt>
           <dd style="margin-left: 1.5em" id="section-9.2-7.4">
             <p id="section-9.2-7.4.1">The source has stopped at, or was moved to, this position.  The hours octet contains the type, as in Quarter Frame
 messages.<a href="#section-9.2-7.4.1" class="pilcrow">¶</a></p>
@@ -3096,7 +3113,7 @@ code that runs backwards gives no observations, because its pieces are not in th
         </h3>
 <p id="section-9.3-1">The timeline has Unit 2.  The converter counts the Timing Clock messages (F8) with a number n.  The
 position is n * 1000000 / 24.  The usual speed is computed from the last 24 intervals between Timing Clock messages, or as many as there are, but at least 6.  If the average of the last 6 differs from it
-by more than 2 percent, that average is used instead.  Messages that arrive while the source is stopped count for this, too.  Intervals of more than 250 ms do not count, and earlier ones are
+by more than 2 percent, that average is used instead.  Messages that arrive while the source is stopped are used for this speed, too.  Intervals of more than 250 ms do not count, and earlier ones are
 forgotten after them.  Before 6 intervals are known, there are no observations, but n is counted.  At 120 quarter notes per
 minute, the Rate is 131072.<a href="#section-9.3-1" class="pilcrow">¶</a></p>
 <span id="name-midi-clock"></span><div id="tab-clock">
@@ -3118,7 +3135,7 @@ minute, the Rate is 131072.<a href="#section-9.3-1" class="pilcrow">¶</a></p>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">Timing Clock (F8)</td>
-              <td class="text-left" rowspan="1" colspan="1">an observation with the number n, if the source runs; then n increases by 1</td>
+              <td class="text-left" rowspan="1" colspan="1">if the source runs, an observation with the number n, after which n increases by 1; if it is stopped, n does not change</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">Stop (FC)</td>
@@ -3137,12 +3154,13 @@ minute, the Rate is 131072.<a href="#section-9.3-1" class="pilcrow">¶</a></p>
 </div>
 <p id="section-9.3-3">A converter that has not yet received Start or Song Position Pointer does not know the position.  It does not change the timeline until it
 does.<a href="#section-9.3-3" class="pilcrow">¶</a></p>
-<p id="section-9.3-4">If the source runs and more than 250 ms have passed since the last Timing Clock, the connection was interrupted.  This is not checked for the first Timing Clock after Start or
-Continue, because some devices send none while they are stopped.  The
-converter then sets n to the number that is closest to the position expected from the line through the observations before the interruption, but not to a lower one.  If there is no line yet, n cannot be corrected.  Tempos below 10 quarter notes per minute
-are therefore not supported.  A shorter loss cannot be told from a change of the tempo and is not corrected: the timeline is
-behind by the lost messages, and further behind with each loss, until the next Start or Song Position Pointer.<a href="#section-9.3-4" class="pilcrow">¶</a></p>
-<p id="section-9.3-5">If no messages arrive at all, the timeline goes on, because this source tells when it stops.<a href="#section-9.3-5" class="pilcrow">¶</a></p>
+<p id="section-9.3-4">If the source runs and more than 250 ms have passed since the last Timing Clock, the connection is taken as interrupted.  Because of this limit,
+tempos below 10 quarter notes per minute are not supported.  The first Timing Clock after Start or
+Continue is not checked, because some devices send none while they are stopped.<a href="#section-9.3-4" class="pilcrow">¶</a></p>
+<p id="section-9.3-5">After an interruption, the converter sets n to the number that is closest to the position expected from the line through the observations before it, but
+not to a lower one.  If there was no line yet, n cannot be corrected.  A shorter loss cannot be told from a change of the tempo and is not corrected: the timeline is
+behind by the lost messages, and further behind with each loss, until the next Start or Song Position Pointer.<a href="#section-9.3-5" class="pilcrow">¶</a></p>
+<p id="section-9.3-6">If no messages arrive at all, the timeline goes on, because this source tells when it stops.<a href="#section-9.3-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="source-ntp">
@@ -3206,7 +3224,7 @@ source that is connected by MIDI can send the following System Exclusive message
         </table>
 </div>
 <p id="section-9.5-3">For example, F0 7D 6C 63 01 7E 08 00 F7 tells a delay of 1150 microseconds.<a href="#section-9.5-3" class="pilcrow">¶</a></p>
-<p id="section-9.5-4">"What I send now was true D ago when it reaches you."  The value covers everything between the position in the source and the arrival
+<p id="section-9.5-4">"When a message of mine reaches you, it states the position that I had D ago."  The value covers everything between the position in the source and the arrival
 at the next receiver; relays on the way add their part (<a href="#source-relay" class="auto internal xref">Section 9.1.2</a>).  It applies to the MIDI Time Code and MIDI Clock that arrive by the same connection, and
 replaces the configured value until the bridge restarts.  The source, or the relay in its place, <span class="bcp14">SHOULD</span> send it when it is connected and before
 each start.  It is a fixed value and <span class="bcp14">SHOULD NOT</span> be changed while the source runs.<a href="#section-9.5-4" class="pilcrow">¶</a></p>
@@ -3239,6 +3257,7 @@ numbers are floating-point numbers (f) except where i is given.<a href="#section
 </dd>
         <dd class="break"></dd>
 </dl>
+<p id="section-9.6-4">For Open Sound Control, only timelines with Unit 1 are converted.  A rate of 1 is normal speed, that is, the Rate field divided by 65536.<a href="#section-9.6-4" class="pilcrow">¶</a></p>
 <span id="name-open-sound-control"></span><div id="tab-osc">
 <table class="center" id="table-13">
           <caption>
@@ -3286,8 +3305,8 @@ numbers are floating-point numbers (f) except where i is given.<a href="#section
           </tbody>
         </table>
 </div>
-<p id="section-9.6-5">An argument of 0 with start, stop, or continue, as sent when a button is released, is ignored.<a href="#section-9.6-5" class="pilcrow">¶</a></p>
-<p id="section-9.6-6">Other systems can be connected in the same way.  This document does not describe how MIDI Clock is produced from a timeline.<a href="#section-9.6-6" class="pilcrow">¶</a></p>
+<p id="section-9.6-6">An argument of 0 with start, stop, or continue, as sent when a button is released, is ignored.<a href="#section-9.6-6" class="pilcrow">¶</a></p>
+<p id="section-9.6-7">Other systems can be connected in the same way.  This document does not describe how MIDI Clock is produced from a timeline.<a href="#section-9.6-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -3436,8 +3455,8 @@ option: 0.03 ms in the median and 0.3 ms at most.  Without the fixed value
 of <a href="#sending" class="auto internal xref">Section 5.1</a>, 0.05 to 0.1 ms in the median.<a href="#section-11-3.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-11-3.7">
-          <p id="section-11-3.7.1">Three networks as one: two computers and a single-board computer over UDP and Wi-Fi, a microcontroller on
-the USB port of one of them, and two more microcontrollers behind it over ESP-NOW, with the
+          <p id="section-11-3.7.1">Three networks as one: two programs on one computer and a single-board computer over UDP and Wi-Fi, a microcontroller on
+a USB port of the computer, and two more microcontrollers behind it over ESP-NOW, with the
 implementation without the option.  Differences between the wireless microcontrollers and a
 computer were 0.3 to 0.6 ms in the median and at most 0.9 ms.  When the time base of one microcontroller was moved and the memory
 of another was damaged, the time bases of the computers did not move.<a href="#section-11-3.7.1" class="pilcrow">¶</a></p>
@@ -3511,8 +3530,8 @@ contain personal information.<a href="#section-13-1" class="pilcrow">¶</a></p>
       <h2 id="name-iana-considerations">
 <a href="#section-14" class="section-number selfRef">14. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
-<p id="section-14-1">A UDP port number from the range of User Ports, with a service name, will be requested
-before publication as an RFC.  No multicast address is requested.  Protocol Number 0x02 is assigned by the holder of
+<p id="section-14-1">This document requests no action from IANA at present.  An application for a UDP port number from the range of User Ports, with a
+service name, is being considered.  No multicast address is requested.  Protocol Number 0x02 is assigned by the holder of
 the Organization identifier, not by IANA.<a href="#section-14-1" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -3754,49 +3773,55 @@ change.<a href="#appendix-B-2.8.1" class="pilcrow">¶</a></p>
 <p id="appendix-C-1">This section is to be removed before publishing as an RFC.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-C-2.1">
-          <p id="appendix-C-2.1.1">0.0.12 (2026-12-30): added bridges to systems that do not use ta-lslt: how timelines follow MIDI Time Code, MIDI Clock, and NTP servers, relays, a MIDI message for the delay of a source,
-and the use of MIDI Time Code and Open Sound Control for sinks.  The ta-lslt messages are unchanged.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.1.1">0.0.13 (2026-12-30): clarified the text after a review.  The learning of the oscillator's rate is given as a formula, the
+replacement of remembered devices as ordered rules, and the changes by a converter as numbered cases.  Clarified how a converter
+counts MIDI Clock while the source is stopped and after an interruption, and which timelines are converted to Open Sound Control.  Corrected the description of a test setup.  An
+application for a UDP port is described as being considered.  The messages are unchanged.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.2">
-          <p id="appendix-C-2.2.1">0.0.11 (2026-12-30): defined the use over MIDI connections between two devices.  The messages are unchanged.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.2.1">0.0.12 (2026-12-30): added bridges to systems that do not use ta-lslt: how timelines follow MIDI Time Code, MIDI Clock, and NTP servers, relays, a MIDI message for the delay of a source,
+and the use of MIDI Time Code and Open Sound Control for sinks.  The ta-lslt messages are unchanged.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.3">
-          <p id="appendix-C-2.3.1">0.0.10 (2026-12-30): what was called "shared clock" is now called "shared time base", and the text says that it is
-not the time of day.  The messages are unchanged.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.3.1">0.0.11 (2026-12-30): defined the use over MIDI connections between two devices.  The messages are unchanged.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.4">
-          <p id="appendix-C-2.4.1">0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.
-Defined the use over lines between two devices and over connectionless radio.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.4.1">0.0.10 (2026-12-30): what was called "shared clock" is now called "shared time base", and the text says that it is
+not the time of day.  The messages are unchanged.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.5">
-          <p id="appendix-C-2.5.1">0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.5.1">0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.
+Defined the use over lines between two devices and over connectionless radio.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.6">
-          <p id="appendix-C-2.6.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.6.1">0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.7">
-          <p id="appendix-C-2.7.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.7.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.8">
-          <p id="appendix-C-2.8.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.8.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.8.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.8.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.9">
-          <p id="appendix-C-2.9.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
-longer matters.  A device whose own clock has moved returns to the others, and the
-others do not follow it.<a href="#appendix-C-2.9.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.9.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.9.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.10">
-          <p id="appendix-C-2.10.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.10.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.10.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
+longer matters.  A device whose own clock has moved returns to the others, and the
+others do not follow it.<a href="#appendix-C-2.10.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.11">
-          <p id="appendix-C-2.11.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
+          <p id="appendix-C-2.11.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.11.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-C-2.12">
+          <p id="appendix-C-2.12.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
 Stage, and the Hops.
 Passing on no longer depends on what others have sent.  Regular
 TIMELINE messages are sent at a fixed rate per device.  Corrected and
-extended the comparison with existing work.<a href="#appendix-C-2.11.1" class="pilcrow">¶</a></p>
+extended the comparison with existing work.<a href="#appendix-C-2.12.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-2.12">
-          <p id="appendix-C-2.12.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.12.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.13">
+          <p id="appendix-C-2.13.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.13.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>

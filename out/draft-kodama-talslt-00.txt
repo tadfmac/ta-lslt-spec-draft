@@ -85,26 +85,26 @@ Table of Contents
      5.3.  Measuring . . . . . . . . . . . . . . . . . . . . . . . .  13
      5.4.  Small Corrections . . . . . . . . . . . . . . . . . . . .  14
      5.5.  Large Errors  . . . . . . . . . . . . . . . . . . . . . .  15
-     5.6.  Two Time Bases Meet . . . . . . . . . . . . . . . . . . .  15
+     5.6.  Two Time Bases Meet . . . . . . . . . . . . . . . . . . .  16
      5.7.  Remembering Other Devices . . . . . . . . . . . . . . . .  16
-   6.  Timelines . . . . . . . . . . . . . . . . . . . . . . . . . .  16
-     6.1.  State and Position  . . . . . . . . . . . . . . . . . . .  16
+   6.  Timelines . . . . . . . . . . . . . . . . . . . . . . . . . .  17
+     6.1.  State and Position  . . . . . . . . . . . . . . . . . . .  17
      6.2.  Order of States . . . . . . . . . . . . . . . . . . . . .  17
      6.3.  Changing a Timeline . . . . . . . . . . . . . . . . . . .  17
-     6.4.  Receiving . . . . . . . . . . . . . . . . . . . . . . . .  17
+     6.4.  Receiving . . . . . . . . . . . . . . . . . . . . . . . .  18
      6.5.  Following and Keeping . . . . . . . . . . . . . . . . . .  18
-     6.6.  Sending and Passing On  . . . . . . . . . . . . . . . . .  18
+     6.6.  Sending and Passing On  . . . . . . . . . . . . . . . . .  19
      6.7.  Forgetting  . . . . . . . . . . . . . . . . . . . . . . .  19
-   7.  Interface to the Application  . . . . . . . . . . . . . . . .  19
+   7.  Interface to the Application  . . . . . . . . . . . . . . . .  20
    8.  Use over Specific Lower Layers  . . . . . . . . . . . . . . .  20
      8.1.  UDP . . . . . . . . . . . . . . . . . . . . . . . . . . .  20
      8.2.  Lines Between Two Devices . . . . . . . . . . . . . . . .  21
-     8.3.  MIDI Connections Between Two Devices  . . . . . . . . . .  21
-     8.4.  Connectionless Radio  . . . . . . . . . . . . . . . . . .  22
-     8.5.  Other Lower Layers  . . . . . . . . . . . . . . . . . . .  22
-   9.  Bridges . . . . . . . . . . . . . . . . . . . . . . . . . . .  22
-     9.1.  Following a Source  . . . . . . . . . . . . . . . . . . .  23
-       9.1.1.  Delay of the Source . . . . . . . . . . . . . . . . .  23
+     8.3.  MIDI Connections Between Two Devices  . . . . . . . . . .  22
+     8.4.  Connectionless Radio  . . . . . . . . . . . . . . . . . .  23
+     8.5.  Other Lower Layers  . . . . . . . . . . . . . . . . . . .  23
+   9.  Bridges . . . . . . . . . . . . . . . . . . . . . . . . . . .  23
+     9.1.  Following a Source  . . . . . . . . . . . . . . . . . . .  24
+       9.1.1.  Delay of the Source . . . . . . . . . . . . . . . . .  24
        9.1.2.  Relays Between the Source and the Bridge  . . . . . .  24
 
 
@@ -114,26 +114,26 @@ Kodama                     Expires 3 July 2027                  [Page 2]
 Internet-Draft                   ta-lslt                   December 2026
 
 
-       9.1.3.  Changing the Timeline . . . . . . . . . . . . . . . .  24
-       9.1.4.  Loss of the Source, and Several Bridges . . . . . . .  26
+       9.1.3.  Changing the Timeline . . . . . . . . . . . . . . . .  25
+       9.1.4.  Loss of the Source, and Several Bridges . . . . . . .  27
      9.2.  MIDI Time Code as a Source  . . . . . . . . . . . . . . .  27
-     9.3.  MIDI Clock as a Source  . . . . . . . . . . . . . . . . .  28
-     9.4.  An NTP Server as a Source . . . . . . . . . . . . . . . .  29
-     9.5.  Telling the Delay of a Source . . . . . . . . . . . . . .  29
-     9.6.  Following a Timeline: Sinks . . . . . . . . . . . . . . .  30
-   10. Constants . . . . . . . . . . . . . . . . . . . . . . . . . .  31
-   11. Implementation Status . . . . . . . . . . . . . . . . . . . .  33
-   12. Security Considerations . . . . . . . . . . . . . . . . . . .  34
-   13. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  35
-   14. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  35
-   15. References  . . . . . . . . . . . . . . . . . . . . . . . . .  35
-     15.1.  Normative References . . . . . . . . . . . . . . . . . .  35
-     15.2.  Informative References . . . . . . . . . . . . . . . . .  36
-   Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  38
-   Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  39
-   Appendix C.  Change Log . . . . . . . . . . . . . . . . . . . . .  40
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  41
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  41
+     9.3.  MIDI Clock as a Source  . . . . . . . . . . . . . . . . .  29
+     9.4.  An NTP Server as a Source . . . . . . . . . . . . . . . .  30
+     9.5.  Telling the Delay of a Source . . . . . . . . . . . . . .  30
+     9.6.  Following a Timeline: Sinks . . . . . . . . . . . . . . .  31
+   10. Constants . . . . . . . . . . . . . . . . . . . . . . . . . .  32
+   11. Implementation Status . . . . . . . . . . . . . . . . . . . .  34
+   12. Security Considerations . . . . . . . . . . . . . . . . . . .  35
+   13. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  36
+   14. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  36
+   15. References  . . . . . . . . . . . . . . . . . . . . . . . . .  36
+     15.1.  Normative References . . . . . . . . . . . . . . . . . .  36
+     15.2.  Informative References . . . . . . . . . . . . . . . . .  37
+   Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  39
+   Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  40
+   Appendix C.  Change Log . . . . . . . . . . . . . . . . . . . . .  41
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  42
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  42
 
 1.  Introduction
 
@@ -341,6 +341,9 @@ Internet-Draft                   ta-lslt                   December 2026
    Following:  A device follows a timeline when its application has
       asked for it.
 
+   Source, sink:  A system that does not use ta-lslt and that a timeline
+      follows (source), or that follows a timeline (sink).
+
    Bridge:  A device that connects its group with another link or with
       another system (Section 9).
 
@@ -380,9 +383,6 @@ Internet-Draft                   ta-lslt                   December 2026
    use two's complement.  Times are in microseconds.  One lower-layer
    message carries exactly one ta-lslt message.  Reserved bits and
    octets are sent as zero and ignored on receipt.
-
-
-
 
 
 
@@ -622,9 +622,10 @@ Internet-Draft                   ta-lslt                   December 2026
 
    Devices act together only if their Group Names are equal in all 16
    octets.  There is no default name: a device whose name is not
-   configured sends nothing and accepts nothing.  Two groups can
-   therefore operate in the same place without affecting each other,
-   except that they share the capacity of the lower layer.
+   configured sends nothing and accepts nothing, unless a person has
+   asked it to take a name as described below.  Two groups can therefore
+   operate in the same place without affecting each other, except that
+   they share the capacity of the lower layer.
 
    To add a device without typing the name, a person can make a member
    send messages with INVITE set and make the new device listen.  The
@@ -656,7 +657,6 @@ Internet-Draft                   ta-lslt                   December 2026
    been heard within the last 20 seconds, the device takes them in turn.
    Records and Sequence Numbers are kept separately for each link; the
    shared time base and the timelines are common to all links.
-
 
 
 
@@ -754,7 +754,8 @@ Internet-Draft                   ta-lslt                   December 2026
       is below half of the limit, but does not become smaller than 2 ms.
 
    The usual limit of a link is a moving average, over the accepted
-   measurements of that link, of twice the total.
+   measurements of that link, of twice the total; how it is averaged is
+   a local choice.
 
    The limit has to be able to grow, because a fixed limit would keep
    devices apart forever on a slow link.
@@ -780,18 +781,24 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-
 Kodama                     Expires 3 July 2027                 [Page 14]
 
 Internet-Draft                   ta-lslt                   December 2026
 
 
-   A device SHOULD also learn the rate of its own oscillator from its
-   corrections: for each correction of 1 ms it changes a rate
-   compensation by 20 parts per million, limited to +/- 60 parts per
-   million, and reduces the compensation by 0.01 percent at each step.
-   The compensation keeps the time base close while the device is out of
-   contact.
+   A device SHOULD also learn the rate error of its own oscillator from
+   its corrections.  Let c be a correction as it was applied, in
+   milliseconds and with its sign.  With each correction, the device
+   updates a rate compensation R, in parts per million, which starts at
+   0:
+
+   R = R * 0.9999 + 20 * c
+
+   R is limited to the range from -60 to 60.
+
+   The shared time base then advances by 1 + R / 10^6 microseconds for
+   each microsecond of the local clock.  This keeps the time base close
+   while the device is out of contact.
 
 5.5.  Large Errors
 
@@ -824,6 +831,17 @@ Internet-Draft                   ta-lslt                   December 2026
    the rate compensation and what it learned for the weights, because
    they may be the cause of the error.
 
+
+
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 15]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
 5.6.  Two Time Bases Meet
 
    If A obtains a measurement with a device B of a different Precedence,
@@ -834,17 +852,11 @@ Internet-Draft                   ta-lslt                   December 2026
 
    *  If it is lower, A does nothing.
 
-
-
-
-Kodama                     Expires 3 July 2027                 [Page 15]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    This does not depend on which time base is ahead.  The Precedence is
-   a property of a time base, not of a network or a group: devices of
-   one group exchange messages whatever their Precedence is.
+   a property of a time base, not of a network or a group.  Devices of
+   one group therefore use each other's ANNOUNCE messages whatever their
+   Precedence is.  TIMELINE messages are used only at the same
+   Precedence (Section 6.4).
 
    When A takes over another time base that differs from its own by d,
    it MUST add d to all times in the timelines it holds, Decision Time
@@ -856,21 +868,41 @@ Internet-Draft                   ta-lslt                   December 2026
 
    A device can limit the number of devices it remembers; at least 8 are
    RECOMMENDED.  Two devices can only measure each other while each
-   remembers the other, so an entry must not be replaced too early:
+   remembers the other, so entries need to stay long enough.
 
-   *  An entry is kept for at least 10 seconds, after which entries are
-      replaced in turn, and those without a recent measurement first.
+   If a device that is not remembered is heard and there is no room, the
+   first of these rules that applies to an entry decides whether it can
+   be replaced:
 
-   *  A device can, if either of the two has not joined, if their
-      Precedence differs, or if it has sent a record of this device,
-      replace an entry that has been kept for 3 seconds and has no
-      recent measurement.
+   1.  If nothing was heard from its device for 5 seconds, it can be
+       replaced.
 
-   *  An entry whose limit (Section 5.3) is being raised is kept for up
-      to 60 seconds.
+   2.  If its limit (Section 5.3) is being raised and it has been kept
+       for less than 60 seconds, it cannot be replaced.
 
-   *  An entry can be replaced at once if nothing was heard for 5
-      seconds.
+   3.  If it has no recent measurement, and at least one of the
+       following is true, it can be replaced after it has been kept for
+       3 seconds: the new device or this device has not joined, their
+       Precedence differs, or the new device has sent a record of this
+       device.
+
+   4.  Otherwise it can be replaced after it has been kept for 10
+       seconds.
+
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 16]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
+   An entry to which rule 1 applies is replaced first, then those
+   without a recent measurement, then the others; within each of these,
+   the one that was kept longest goes first.  If no entry can be
+   replaced, the new device is not remembered for now.  A recent
+   measurement is one made within about the last 8 seconds.
 
 6.  Timelines
 
@@ -889,14 +921,6 @@ Internet-Draft                   ta-lslt                   December 2026
    A Rate of 65536 with Unit 1 is normal speed; 0 stops the timeline,
    and a negative Rate runs it backwards.  A device that joins late or
    was out of contact obtains the present position from the state alone.
-
-
-
-
-Kodama                     Expires 3 July 2027                 [Page 16]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
 6.2.  Order of States
 
@@ -919,6 +943,16 @@ Internet-Draft                   ta-lslt                   December 2026
    *  The next segment describes the change.  Its Start Time SHOULD be
       far enough in the future for the message to reach all devices; the
       application chooses it.
+
+
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 17]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    *  The Decision Time is the present shared time, or, if the state
       being replaced has a Decision Time that is not earlier, that value
@@ -946,14 +980,6 @@ Internet-Draft                   ta-lslt                   December 2026
    3.  the Decision Time is not more than 5 seconds ahead of its shared
        time base.
 
-
-
-
-Kodama                     Expires 3 July 2027                 [Page 17]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    Whenever it sends an ANNOUNCE message, a device MUST apply the third
    check to the states it holds and discard those that fail.  Without
    this, a damaged state could remain in one device forever.
@@ -976,6 +1002,13 @@ Internet-Draft                   ta-lslt                   December 2026
    A device SHOULD have room for all timelines of the group.  If the
    devices between two followers have no room, and the followers cannot
    hear each other, changes do not pass between them.
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 18]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
 6.6.  Sending and Passing On
 
@@ -1003,13 +1036,6 @@ Internet-Draft                   ta-lslt                   December 2026
    together, as in [RFC5148].  The regular traffic of a device is about
    two messages per second, however many timelines there are.
 
-
-
-Kodama                     Expires 3 July 2027                 [Page 18]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
 6.7.  Forgetting
 
    Follower Age tells how long ago a device that follows the timeline
@@ -1032,10 +1058,17 @@ Internet-Draft                   ta-lslt                   December 2026
    A state that only one device holds is lost when that device restarts.
    If all devices restart, all states are lost.
 
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 19]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
 7.  Interface to the Application
 
-   An implementation provides at least the following.  Names are
-   examples.
+   An implementation provides at least the following.
 
    *  Configure the Group Name and start or stop.
 
@@ -1058,14 +1091,6 @@ Internet-Draft                   ta-lslt                   December 2026
    without contact, and how its own output delay is taken into account
    are decisions of the application.
 
-
-
-
-Kodama                     Expires 3 July 2027                 [Page 19]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    How a timeline is connected to systems that do not use ta-lslt is
    described in Section 9.
 
@@ -1082,11 +1107,20 @@ Internet-Draft                   ta-lslt                   December 2026
       local transient addresses with a group ID in the range for dynamic
       allocation [RFC3307].
 
-   *  The port is to be assigned (Section 14).  Until then, 57684 is
-      used for experiments only.  This number is in the range of dynamic
+   *  No port number has been assigned (Section 14).  Port 57684 is used
+      for experiments only.  This number is in the range of dynamic
       ports, which must not be used to identify a service [RFC6335], so
       products MUST NOT rely on it.  An implementation SHOULD allow the
       port to be configured; all devices of a group use the same one.
+
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 20]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    *  An implementation MUST support IPv4 and MAY support IPv6.  IPv4
       and IPv6 are separate links, as are different network interfaces.
@@ -1107,20 +1141,10 @@ Internet-Draft                   ta-lslt                   December 2026
       interface.  These copies are accepted on the second socket.
 
    The additional copies are needed because wireless access points
-   commonly hold multicast traffic until a beacon [RFC9119]; in the
-   measurements of Section 11, it arrived after 0.1 seconds in the
+   commonly hold multicast traffic until a beacon [RFC9119]; in
+   measurements by the author, it arrived after 0.1 seconds in the
    median and 0.2 seconds or more at worst.  The copy that arrives first
    is used, the other is recognized as repeated.
-
-
-
-
-
-
-Kodama                     Expires 3 July 2027                 [Page 20]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    A device MUST NOT send a datagram as a reply to a datagram.  The
    copies are the same message at the same time to all known devices;
@@ -1146,6 +1170,14 @@ Internet-Draft                   ta-lslt                   December 2026
    A receiver discards everything between two zero octets that is not a
    valid frame.  The line can therefore also carry other data, such as
    text, as long as it contains no zero octet.  The Receive Time is the
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 21]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
    arrival of the first octet of the frame, not of the last one, because
    the transmission of a message can take several milliseconds on a slow
    line.
@@ -1170,14 +1202,6 @@ Internet-Draft                   ta-lslt                   December 2026
 
    *  the octet 0xF7.
 
-
-
-
-Kodama                     Expires 3 July 2027                 [Page 21]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    For the seven-bit form, the octets are divided into groups of seven;
    the last group can be shorter.  For each group, one octet with the
    most significant bits of its members is sent first, and then the
@@ -1196,6 +1220,19 @@ Internet-Draft                   ta-lslt                   December 2026
    This use has no relation to MIDI Clock or MIDI Time Code.  Those tell
    a receiver a tempo or a position, but not when they were sent, and
    they work in one direction.  A bridge can convert them (Section 9).
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 22]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
 8.4.  Connectionless Radio
 
@@ -1226,14 +1263,6 @@ Internet-Draft                   ta-lslt                   December 2026
    other devices cannot reach directly.  There are two kinds, and one
    device can be both:
 
-
-
-
-Kodama                     Expires 3 July 2027                 [Page 22]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    Between links:  A device with two or more links.  Everything it has
       to do is described in the sections above: it measures and corrects
       on every link (Section 5.3), and it passes timelines from one link
@@ -1249,6 +1278,17 @@ Internet-Draft                   ta-lslt                   December 2026
    device that sends MIDI Clock, a timeline follows the other system
    (Section 9.1).  With a sink, for example a program that shows the
    position, the other system follows a timeline (Section 9.6).
+
+
+
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 23]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    A converter uses only the interface of Section 7.  It changes
    timelines with TIMELINE messages as any other device does, and needs
@@ -1279,17 +1319,6 @@ Internet-Draft                   ta-lslt                   December 2026
       (Section 9.1.2) adds a delay that nobody can measure; if it
       becomes the bridge itself, this delay is inside the group.
 
-
-
-
-
-
-
-Kodama                     Expires 3 July 2027                 [Page 23]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    *  A converter SHOULD have a setting for the delay D of the source, 0
       by default.  An observation made at the local time t is used as if
       it had been made at t - D.  D is a fixed value for the kind of
@@ -1309,6 +1338,13 @@ Internet-Draft                   ta-lslt                   December 2026
 
    source --> relay --> bridge <==> other devices of the group
         one direction           both directions, delay measured
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 24]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    A relay is part of the way from the source to the bridge.  What tells
    it from a bridge is that it has no shared time base.
@@ -1332,19 +1368,13 @@ Internet-Draft                   ta-lslt                   December 2026
 9.1.3.  Changing the Timeline
 
    The converter puts a straight line through the observations of the
-   last seconds.  It gives the speed v of the source, in units of the
-   position per microsecond, and the expected position at any time.
-   Until the observations cover the shortest time in Table 9, the line
-   has the usual speed of the source, which is given for each kind of
-   source below, and goes through the middle of the observations.
-
-
-
-
-Kodama                     Expires 3 July 2027                 [Page 24]
-
-Internet-Draft                   ta-lslt                   December 2026
-
+   last seconds, for example by the method of least squares; the method
+   is a local choice.  The line gives the speed v of the source, in
+   units of the position per microsecond, and the expected position at
+   any time.  Until the observations cover the shortest time in Table 9,
+   the line has the usual speed of the source, which is given for each
+   kind of source below, and goes through the mean point of the
+   observations.
 
    Observations SHOULD be thinned out to one per 100 ms: the one that
    arrived with the least delay, that is, with the greatest value of p -
@@ -1364,36 +1394,6 @@ Internet-Draft                   ta-lslt                   December 2026
    *  X be the position of the timeline at Ts according to its present
       state.
 
-   It creates a new state as in Section 6.3, whose next segment has the
-   Start Time Ts and:
-
-   +====================================+==========+===========+======+
-   | Case                               | Position | Rate      | Run  |
-   +====================================+==========+===========+======+
-   | The source starts, or the timeline | P        | 65536 * v | + 1  |
-   | has no state or another Unit       |          |           |      |
-   +------------------------------------+----------+-----------+------+
-   | The source runs, but the timeline  | P        | 65536 * v | + 1  |
-   | is stopped                         |          |           |      |
-   +------------------------------------+----------+-----------+------+
-   | The difference (P - X) / v is more | P        | 65536 * v | same |
-   | than J                             |          |           |      |
-   +------------------------------------+----------+-----------+------+
-   | Otherwise                          | X        | 65536 *   | same |
-   |                                    |          | (v + (P - |      |
-   |                                    |          | X) / T)   |      |
-   +------------------------------------+----------+-----------+------+
-   | The source stops at, or is moved   | p        | 0         | same |
-   | while stopped to, position p       |          |           |      |
-   +------------------------------------+----------+-----------+------+
-
-                    Table 8: Next segment for a source
-
-   The rows are checked from the last to the first for a stop, and from
-   the first on otherwise.  If there is no state, Run becomes 1 in every
-   case.  After a stop, the timeline goes on until Ts and then returns
-   to p; this is not visible to devices that know the change in time.
-
 
 
 
@@ -1402,25 +1402,67 @@ Kodama                     Expires 3 July 2027                 [Page 25]
 Internet-Draft                   ta-lslt                   December 2026
 
 
-   In the last but one case the position does not jump; the difference
-   disappears over the time T, which here is the time until the next
-   planned change, but at least 1 second.  This case is not used while a
-   next segment is waiting to take effect, because the change would
-   replace it (Section 6.3) and the timeline would not be at X.  The
-   Rate SHOULD NOT differ from that of the source by more than 5
-   percent.  If the local clock and the shared time base run at
-   different speeds, v is converted to the shared time base.
+   It creates a new state as in Section 6.3, whose next segment has the
+   Start Time Ts and:
 
-   When the source starts, all earlier observations are discarded.  The
-   first three cases and a stop are handled at once, but after a change,
-   one of the first three cases is used again only 0.25 seconds later.
-   A start of the source does not wait for this.  X takes a next segment
-   into account that is waiting to take effect.  The converter otherwise
-   makes one change per interval T, even if there is no difference, so
-   that other bridges can see that it is working.  After a start or a
-   jump, the first intervals are shorter: 0.25, 0.5, 1, 2, and 4
-   seconds, and then T.  While the source is stopped, no changes are
-   made.
+       +===+========================+==========+===========+======+
+       |   | Case                   | Position | Rate      | Run  |
+       +===+========================+==========+===========+======+
+       | 1 | The source starts, or  | P        | 65536 * v | + 1  |
+       |   | the timeline has no    |          |           |      |
+       |   | state or another Unit  |          |           |      |
+       +---+------------------------+----------+-----------+------+
+       | 2 | The source runs, but   | P        | 65536 * v | + 1  |
+       |   | the timeline is        |          |           |      |
+       |   | stopped                |          |           |      |
+       +---+------------------------+----------+-----------+------+
+       | 3 | The magnitude of (P -  | P        | 65536 * v | same |
+       |   | X) / v is more than J  |          |           |      |
+       +---+------------------------+----------+-----------+------+
+       | 4 | Otherwise              | X        | 65536 *   | same |
+       |   |                        |          | (v + (P - |      |
+       |   |                        |          | X) / Tc)  |      |
+       +---+------------------------+----------+-----------+------+
+       | 5 | The source stops at,   | p        | 0         | same |
+       |   | or is moved while      |          |           |      |
+       |   | stopped to, position p |          |           |      |
+       +---+------------------------+----------+-----------+------+
+
+                    Table 8: Next segment for a source
+
+   Case 5 is used when the source stops or is moved while stopped.
+   Otherwise the first of the cases 1 to 4 that applies is used.  If
+   there is no state, Run becomes 1 in every case.  When the source
+   stops, the timeline goes on until Ts and then returns to p.  An
+   application that knows the next segment can stop its output earlier,
+   at p.
+
+   In case 4 the position does not jump; the difference disappears over
+   the time Tc, which is the time until the next planned change, but at
+   least 1 second.  Case 4 is not used while a next segment is waiting
+   to take effect, because the change would replace it (Section 6.3) and
+   the timeline would not be at X.  The Rate SHOULD NOT differ from that
+   of the source by more than 5 percent.  If the local clock and the
+   shared time base run at different speeds, v is converted to the
+   shared time base.
+
+   When the source starts, all earlier observations are discarded.
+   Cases 1, 2, 3, and 5 are handled at once, but after a change, case 1,
+   2, or 3 is used again only 0.25 seconds later.  A start of the source
+   does not wait for this.  X takes a next segment into account that is
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 26]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
+   waiting to take effect.  For case 4, the converter makes one change
+   per interval T, even if there is no difference, so that other bridges
+   can see that it is working.  After a start or a jump, the first
+   intervals are shorter: 0.25, 0.5, 1, 2, and 4 seconds, and then T.
+   While the source is stopped, no changes are made.
 
       +===============+============================================+
       | Name          | Value                                      |
@@ -1450,18 +1492,10 @@ Internet-Draft                   ta-lslt                   December 2026
    messages simply end when it stops needs a time after which the
    converter stops the timeline (Section 9.2).
 
-
-
-
-Kodama                     Expires 3 July 2027                 [Page 26]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    Several bridges can receive the same source.  They do not need to
-   know each other.  A converter makes no change of the last but one
-   kind in Table 8 while the present state was decided by another device
-   less than 10 seconds ago.  If that device fails, this one continues.
+   know each other.  A converter makes no change of case 4 in Table 8
+   while the present state was decided by another device less than 10
+   seconds ago.  If that device fails, this one continues.
 
 9.2.  MIDI Time Code as a Source
 
@@ -1471,6 +1505,14 @@ Internet-Draft                   ta-lslt                   December 2026
    Let N be the number of frames since 00:00:00:00 for the hours h,
    minutes m, seconds s, and frames f, with 24, 25, or 30 frames counted
    per second (R):
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 27]
+
+Internet-Draft                   ta-lslt                   December 2026
+
 
    N = ((h * 60 + m) * 60 + s) * R + f
 
@@ -1507,59 +1549,17 @@ Internet-Draft                   ta-lslt                   December 2026
       a frame after the one before.  After a gap in the order, the
       converter waits for the next complete time code.
 
-
-
-Kodama                     Expires 3 July 2027                 [Page 27]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
-   Full Message (F0 7F, any device, 01 01, h, m, s, f, F7):  The source
-      has stopped at, or was moved to, this position.  The hours octet
-      contains the type, as in Quarter Frame messages.
+   Full Message (F0 7F, any device ID, 01 01, h, m, s, f, F7):  The
+      source has stopped at, or was moved to, this position.  The hours
+      octet contains the type, as in Quarter Frame messages.
 
    If there is no observation for 2 seconds, the converter stops the
    timeline at the position of the last one.  Time code that runs
    backwards gives no observations, because its pieces are not in this
    order; the timeline therefore stops.
 
-9.3.  MIDI Clock as a Source
 
-   The timeline has Unit 2.  The converter counts the Timing Clock
-   messages (F8) with a number n.  The position is n * 1000000 / 24.
-   The usual speed is computed from the last 24 intervals between Timing
-   Clock messages, or as many as there are, but at least 6.  If the
-   average of the last 6 differs from it by more than 2 percent, that
-   average is used instead.  Messages that arrive while the source is
-   stopped count for this, too.  Intervals of more than 250 ms do not
-   count, and earlier ones are forgotten after them.  Before 6 intervals
-   are known, there are no observations, but n is counted.  At 120
-   quarter notes per minute, the Rate is 131072.
 
-    +=======================+========================================+
-    | Message               | Effect                                 |
-    +=======================+========================================+
-    | Start (FA)            | n = 0 for the next Timing Clock; the   |
-    |                       | source starts                          |
-    +-----------------------+----------------------------------------+
-    | Timing Clock (F8)     | an observation with the number n, if   |
-    |                       | the source runs; then n increases by 1 |
-    +-----------------------+----------------------------------------+
-    | Stop (FC)             | the source stops at the position for n |
-    +-----------------------+----------------------------------------+
-    | Continue (FB)         | the source starts; the next Timing     |
-    |                       | Clock has the number n                 |
-    +-----------------------+----------------------------------------+
-    | Song Position Pointer | n = 6 * b; if the source is stopped,   |
-    | (F2) with the value b | the timeline moves there, if it runs,  |
-    |                       | the line begins anew                   |
-    +-----------------------+----------------------------------------+
-
-                           Table 11: MIDI Clock
-
-   A converter that has not yet received Start or Song Position Pointer
-   does not know the position.  It does not change the timeline until it
-   does.
 
 
 
@@ -1570,17 +1570,66 @@ Kodama                     Expires 3 July 2027                 [Page 28]
 Internet-Draft                   ta-lslt                   December 2026
 
 
+9.3.  MIDI Clock as a Source
+
+   The timeline has Unit 2.  The converter counts the Timing Clock
+   messages (F8) with a number n.  The position is n * 1000000 / 24.
+   The usual speed is computed from the last 24 intervals between Timing
+   Clock messages, or as many as there are, but at least 6.  If the
+   average of the last 6 differs from it by more than 2 percent, that
+   average is used instead.  Messages that arrive while the source is
+   stopped are used for this speed, too.  Intervals of more than 250 ms
+   do not count, and earlier ones are forgotten after them.  Before 6
+   intervals are known, there are no observations, but n is counted.  At
+   120 quarter notes per minute, the Rate is 131072.
+
+      +==================+==========================================+
+      | Message          | Effect                                   |
+      +==================+==========================================+
+      | Start (FA)       | n = 0 for the next Timing Clock; the     |
+      |                  | source starts                            |
+      +------------------+------------------------------------------+
+      | Timing Clock     | if the source runs, an observation with  |
+      | (F8)             | the number n, after which n increases by |
+      |                  | 1; if it is stopped, n does not change   |
+      +------------------+------------------------------------------+
+      | Stop (FC)        | the source stops at the position for n   |
+      +------------------+------------------------------------------+
+      | Continue (FB)    | the source starts; the next Timing Clock |
+      |                  | has the number n                         |
+      +------------------+------------------------------------------+
+      | Song Position    | n = 6 * b; if the source is stopped, the |
+      | Pointer (F2)     | timeline moves there, if it runs, the    |
+      | with the value b | line begins anew                         |
+      +------------------+------------------------------------------+
+
+                            Table 11: MIDI Clock
+
+   A converter that has not yet received Start or Song Position Pointer
+   does not know the position.  It does not change the timeline until it
+   does.
+
    If the source runs and more than 250 ms have passed since the last
-   Timing Clock, the connection was interrupted.  This is not checked
-   for the first Timing Clock after Start or Continue, because some
-   devices send none while they are stopped.  The converter then sets n
-   to the number that is closest to the position expected from the line
-   through the observations before the interruption, but not to a lower
-   one.  If there is no line yet, n cannot be corrected.  Tempos below
-   10 quarter notes per minute are therefore not supported.  A shorter
-   loss cannot be told from a change of the tempo and is not corrected:
-   the timeline is behind by the lost messages, and further behind with
-   each loss, until the next Start or Song Position Pointer.
+   Timing Clock, the connection is taken as interrupted.  Because of
+   this limit, tempos below 10 quarter notes per minute are not
+   supported.  The first Timing Clock after Start or Continue is not
+   checked, because some devices send none while they are stopped.
+
+   After an interruption, the converter sets n to the number that is
+   closest to the position expected from the line through the
+   observations before it, but not to a lower one.  If there was no line
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 29]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
+   yet, n cannot be corrected.  A shorter loss cannot be told from a
+   change of the tempo and is not corrected: the timeline is behind by
+   the lost messages, and further behind with each loss, until the next
+   Start or Song Position Pointer.
 
    If no messages arrive at all, the timeline goes on, because this
    source tells when it stops.
@@ -1621,7 +1670,14 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 3 July 2027                 [Page 29]
+
+
+
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 30]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1645,14 +1701,15 @@ Internet-Draft                   ta-lslt                   December 2026
    For example, F0 7D 6C 63 01 7E 08 00 F7 tells a delay of 1150
    microseconds.
 
-   "What I send now was true D ago when it reaches you."  The value
-   covers everything between the position in the source and the arrival
-   at the next receiver; relays on the way add their part
-   (Section 9.1.2).  It applies to the MIDI Time Code and MIDI Clock
-   that arrive by the same connection, and replaces the configured value
-   until the bridge restarts.  The source, or the relay in its place,
-   SHOULD send it when it is connected and before each start.  It is a
-   fixed value and SHOULD NOT be changed while the source runs.
+   "When a message of mine reaches you, it states the position that I
+   had D ago."  The value covers everything between the position in the
+   source and the arrival at the next receiver; relays on the way add
+   their part (Section 9.1.2).  It applies to the MIDI Time Code and
+   MIDI Clock that arrive by the same connection, and replaces the
+   configured value until the bridge restarts.  The source, or the relay
+   in its place, SHOULD send it when it is connected and before each
+   start.  It is a fixed value and SHOULD NOT be changed while the
+   source runs.
 
    This message is between the source, relays, and the bridge only.  It
    is not a ta-lslt message, and a bridge MUST NOT pass it on to the
@@ -1676,8 +1733,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-
-Kodama                     Expires 3 July 2027                 [Page 30]
+Kodama                     Expires 3 July 2027                 [Page 31]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1691,6 +1747,9 @@ Internet-Draft                   ta-lslt                   December 2026
    Open Sound Control [OSC]:  The addresses in Table 13, where n is the
       Timeline Number.  Times and positions are in seconds, and all
       numbers are floating-point numbers (f) except where i is given.
+
+   For Open Sound Control, only timelines with Unit 1 are converted.  A
+   rate of 1 is normal speed, that is, the Rate field divided by 65536.
 
    +==================+===========+====================================+
    | Address          | Arguments | Meaning                            |
@@ -1730,10 +1789,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-
-
-
-Kodama                     Expires 3 July 2027                 [Page 31]
+Kodama                     Expires 3 July 2027                 [Page 32]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1789,7 +1845,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 3 July 2027                 [Page 32]
+Kodama                     Expires 3 July 2027                 [Page 33]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1845,19 +1901,19 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 3 July 2027                 [Page 33]
+Kodama                     Expires 3 July 2027                 [Page 34]
 
 Internet-Draft                   ta-lslt                   December 2026
 
 
-   *  Three networks as one: two computers and a single-board computer
-      over UDP and Wi-Fi, a microcontroller on the USB port of one of
-      them, and two more microcontrollers behind it over ESP-NOW, with
-      the implementation without the option.  Differences between the
-      wireless microcontrollers and a computer were 0.3 to 0.6 ms in the
-      median and at most 0.9 ms.  When the time base of one
-      microcontroller was moved and the memory of another was damaged,
-      the time bases of the computers did not move.
+   *  Three networks as one: two programs on one computer and a single-
+      board computer over UDP and Wi-Fi, a microcontroller on a USB port
+      of the computer, and two more microcontrollers behind it over ESP-
+      NOW, with the implementation without the option.  Differences
+      between the wireless microcontrollers and a computer were 0.3 to
+      0.6 ms in the median and at most 0.9 ms.  When the time base of
+      one microcontroller was moved and the memory of another was
+      damaged, the time bases of the computers did not move.
 
    *  A computer connected by USB-MIDI to a microcontroller, from there
       over ESP-NOW to a second microcontroller, and from there by a
@@ -1901,7 +1957,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 3 July 2027                 [Page 34]
+Kodama                     Expires 3 July 2027                 [Page 35]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -1936,9 +1992,10 @@ Internet-Draft                   ta-lslt                   December 2026
 
 14.  IANA Considerations
 
-   A UDP port number from the range of User Ports, with a service name,
-   will be requested before publication as an RFC.  No multicast address
-   is requested.  Protocol Number 0x02 is assigned by the holder of the
+   This document requests no action from IANA at present.  An
+   application for a UDP port number from the range of User Ports, with
+   a service name, is being considered.  No multicast address is
+   requested.  Protocol Number 0x02 is assigned by the holder of the
    Organization identifier, not by IANA.
 
 15.  References
@@ -1956,8 +2013,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-
-Kodama                     Expires 3 July 2027                 [Page 35]
+Kodama                     Expires 3 July 2027                 [Page 36]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -2013,7 +2069,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 3 July 2027                 [Page 36]
+Kodama                     Expires 3 July 2027                 [Page 37]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -2069,7 +2125,7 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 3 July 2027                 [Page 37]
+Kodama                     Expires 3 July 2027                 [Page 38]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -2125,7 +2181,7 @@ Appendix A.  Example Messages
 
 
 
-Kodama                     Expires 3 July 2027                 [Page 38]
+Kodama                     Expires 3 July 2027                 [Page 39]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -2181,7 +2237,7 @@ Appendix B.  Open Issues
 
 
 
-Kodama                     Expires 3 July 2027                 [Page 39]
+Kodama                     Expires 3 July 2027                 [Page 40]
 
 Internet-Draft                   ta-lslt                   December 2026
 
@@ -2193,6 +2249,16 @@ Internet-Draft                   ta-lslt                   December 2026
 Appendix C.  Change Log
 
    This section is to be removed before publishing as an RFC.
+
+   *  0.0.13 (2026-12-30): clarified the text after a review.  The
+      learning of the oscillator's rate is given as a formula, the
+      replacement of remembered devices as ordered rules, and the
+      changes by a converter as numbered cases.  Clarified how a
+      converter counts MIDI Clock while the source is stopped and after
+      an interruption, and which timelines are converted to Open Sound
+      Control.  Corrected the description of a test setup.  An
+      application for a UDP port is described as being considered.  The
+      messages are unchanged.
 
    *  0.0.12 (2026-12-30): added bridges to systems that do not use ta-
       lslt: how timelines follow MIDI Time Code, MIDI Clock, and NTP
@@ -2222,6 +2288,16 @@ Appendix C.  Change Log
    *  0.0.5 (2026-12-29): Send Time includes the usual delay of the
       sender.
 
+
+
+
+
+
+Kodama                     Expires 3 July 2027                 [Page 41]
+
+Internet-Draft                   ta-lslt                   December 2026
+
+
    *  0.0.4 (2026-12-29): new message format.  Added the Precedence.
       Which clock is ahead no longer matters.  A device whose own clock
       has moved returns to the others, and the others do not follow it.
@@ -2233,14 +2309,6 @@ Appendix C.  Change Log
       others have sent.  Regular TIMELINE messages are sent at a fixed
       rate per device.  Corrected and extended the comparison with
       existing work.
-
-
-
-
-Kodama                     Expires 3 July 2027                 [Page 40]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    *  0.0.1 (2026-12-29): first draft.  Not submitted.
 
@@ -2281,16 +2349,4 @@ Author's Address
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-Kodama                     Expires 3 July 2027                 [Page 41]
+Kodama                     Expires 3 July 2027                 [Page 42]
