@@ -1868,10 +1868,8 @@ are sent as zero and ignored on receipt.<a href="#section-3.1-1" class="pilcrow"
           </tbody>
         </table>
 </div>
-<p id="section-3.2-2">Organization is 32:22:E5 (provisional), a value from the
-Administratively Assigned Identifier quadrant of the local address space
-of <span>[<a href="#IEEE802c" class="cite xref">IEEE802c</a>]</span>.  It is not registered.  It will be replaced if a
-Company ID is obtained; until then it is for experiments only and <span class="bcp14">MUST NOT</span> be used in products.  The first four octets are the same over every
+<p id="section-3.2-2">Organization is EA:2D:31, a Company ID assigned by the IEEE Registration
+Authority.  The first four octets are the same over every
 lower layer, so that ta-lslt messages can be told apart from others
 wherever they appear.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
 <p id="section-3.2-3">Flags:<a href="#section-3.2-3" class="pilcrow">¶</a></p>
@@ -3599,10 +3597,6 @@ the Organization identifier, not by IANA.<a href="#section-14-1" class="pilcrow"
         <dd>
 <span class="refAuthor">IEEE</span>, <span class="refTitle">"IEEE Standard for Local and Metropolitan Area Networks--Timing and Synchronization for Time-Sensitive Applications"</span>, <span class="seriesInfo">IEEE Std 802.1AS-2020</span>, <time datetime="2020" class="refDate">2020</time>. </dd>
 <dd class="break"></dd>
-<dt id="IEEE802c">[IEEE802c]</dt>
-        <dd>
-<span class="refAuthor">IEEE</span>, <span class="refTitle">"IEEE Standard for Local and Metropolitan Area Networks: Overview and Architecture--Amendment 2: Local Medium Access Control (MAC) Address Usage"</span>, <span class="seriesInfo">IEEE Std 802c-2017</span>, <time datetime="2017" class="refDate">2017</time>. </dd>
-<dd class="break"></dd>
 <dt id="LINK">[LINK]</dt>
         <dd>
 <span class="refAuthor">Goltz, F.</span>, <span class="refTitle">"Ableton Link - A technology to synchronize music software"</span>, <span class="seriesInfo">Linux Audio Conference 2018</span>, <time datetime="2018" class="refDate">2018</time>, <span>&lt;<a href="https://lac.linuxaudio.org/2018/pdf/42-paper.pdf">https://lac.linuxaudio.org/2018/pdf/42-paper.pdf</a>&gt;</span>. </dd>
@@ -3685,32 +3679,31 @@ the Organization identifier, not by IANA.<a href="#section-14-1" class="pilcrow"
       <h2 id="name-example-messages">
 <a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-example-messages" class="section-name selfRef">Example Messages</a>
       </h2>
-<p id="appendix-A-1">These messages use the provisional Organization identifier.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
-<p id="appendix-A-2">ANNOUNCE with one record, sent one second after its sender created the shared time base (92 octets):<a href="#appendix-A-2" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="appendix-A-3">
+<p id="appendix-A-1">ANNOUNCE with one record, sent one second after its sender created the shared time base (92 octets):<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A-2">
 <pre>
-32 22 e5 02 01 01 00 01  62 65 6e 63 68 2d 30 31
+ea 2d 31 02 01 01 00 01  62 65 6e 63 68 2d 30 31
 00 00 00 00 00 00 00 00  08 91 19 a2 2a b3 3b 81
 00 00 00 00 00 00 00 a1  55 66 77 01 00 00 00 02
 01 00 00 00 00 00 00 00  00 4c 4b 40 ff ff ff ff
 ff c2 f7 00 00 00 00 00  00 00 00 b2 55 66 77 01
 00 00 00 01 00 00 00 00  00 16 e3 60
-</pre><a href="#appendix-A-3" class="pilcrow">¶</a>
+</pre><a href="#appendix-A-2" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A-4">TIMELINE with a next segment: timeline 1 starts in 0.5 seconds at position 0 with normal speed (108 octets):<a href="#appendix-A-4" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="appendix-A-5">
+<p id="appendix-A-3">TIMELINE with a next segment: timeline 1 starts in 0.5 seconds at position 0 with normal speed (108 octets):<a href="#appendix-A-3" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A-4">
 <pre>
-32 22 e5 02 01 02 02 01  62 65 6e 63 68 2d 30 31
+ea 2d 31 02 01 02 02 01  62 65 6e 63 68 2d 30 31
 00 00 00 00 00 00 00 00  08 91 19 a2 2a b3 3b 81
 00 00 00 00 00 16 e3 60  00 00 00 01 00 00 00 01
 00 00 00 00 00 16 e3 60  00 00 00 00 00 00 00 a1
 01 00 00 00 00 00 00 00  00 16 e3 60 00 00 00 00
 00 00 00 00 00 00 00 00  00 00 00 00 00 1e 84 80
 00 00 00 00 00 00 00 00  00 01 00 00
-</pre><a href="#appendix-A-5" class="pilcrow">¶</a>
+</pre><a href="#appendix-A-4" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A-6">The same TIMELINE message as a System Exclusive message, as defined in <a href="#over-midi" class="auto internal xref">Section 8.3</a> (131 octets):<a href="#appendix-A-6" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="appendix-A-7">
+<p id="appendix-A-5">The same TIMELINE message as a System Exclusive message, as defined in <a href="#over-midi" class="auto internal xref">Section 8.3</a> (131 octets):<a href="#appendix-A-5" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A-6">
 <pre>
 f0 7d 6c 74 04 32 22 65  02 01 02 02 00 01 62 65
 6e 63 68 2d 00 30 31 00  00 00 00 00 50 00 00 00
@@ -3721,7 +3714,7 @@ f0 7d 6c 74 04 32 22 65  02 01 02 02 00 01 62 65
 00 00 00 00 00 00 00 00  00 00 00 00 18 00 00 1e
 04 00 00 00 00 00 00 00  00 00 00 00 18 01 00 00
 14 77 f7
-</pre><a href="#appendix-A-7" class="pilcrow">¶</a>
+</pre><a href="#appendix-A-6" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
@@ -3736,31 +3729,28 @@ f0 7d 6c 74 04 32 22 65  02 01 02 02 00 01 62 65
           <p id="appendix-B-2.1.1">The UDP port number.  IPv6 has been tested only within one computer.<a href="#appendix-B-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.2">
-          <p id="appendix-B-2.2.1">The final Organization identifier.<a href="#appendix-B-2.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-2.2.1">The identifier 0x7D in <a href="#over-midi" class="auto internal xref">Section 8.3</a>.  It is meant for non-commercial use and has to be replaced before the
+protocol is used in products.<a href="#appendix-B-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.3">
-          <p id="appendix-B-2.3.1">The identifier 0x7D in <a href="#over-midi" class="auto internal xref">Section 8.3</a>.  It is meant for non-commercial use and has to be replaced before the
-protocol is used in products.<a href="#appendix-B-2.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-2.3.1">The values of <a href="#constants" class="auto internal xref">Section 10</a>, in particular with many devices.<a href="#appendix-B-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.4">
-          <p id="appendix-B-2.4.1">The values of <a href="#constants" class="auto internal xref">Section 10</a>, in particular with many devices.<a href="#appendix-B-2.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-2.4.1">The cost of additional copies over UDP with many devices.<a href="#appendix-B-2.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.5">
-          <p id="appendix-B-2.5.1">The cost of additional copies over UDP with many devices.<a href="#appendix-B-2.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-2.5.1">When all devices start at the same time, several time bases are created
+first and then come together.  With an earlier version and 20 devices this took 7
+to 15 seconds.<a href="#appendix-B-2.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.6">
-          <p id="appendix-B-2.6.1">When all devices start at the same time, several time bases are created
-first and then come together.  With an earlier version and 20 devices this took 7
-to 15 seconds.<a href="#appendix-B-2.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-2.6.1">If one device has a much longer delay than all others, it can take
+more than a minute until it is aligned.<a href="#appendix-B-2.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-B-2.7">
-          <p id="appendix-B-2.7.1">If one device has a much longer delay than all others, it can take
-more than a minute until it is aligned.<a href="#appendix-B-2.7.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-B-2.8">
-          <p id="appendix-B-2.8.1">A device whose time base has just gone wrong can, until it returns, create a state that is
+          <p id="appendix-B-2.7.1">A device whose time base has just gone wrong can, until it returns, create a state that is
 off by the same amount.  All devices agree on it until the next
-change.<a href="#appendix-B-2.8.1" class="pilcrow">¶</a></p>
+change.<a href="#appendix-B-2.7.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -3773,55 +3763,59 @@ change.<a href="#appendix-B-2.8.1" class="pilcrow">¶</a></p>
 <p id="appendix-C-1">This section is to be removed before publishing as an RFC.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-C-2.1">
-          <p id="appendix-C-2.1.1">0.0.13 (2026-12-30): clarified the text after a review.  The learning of the oscillator's rate is given as a formula, the
-replacement of remembered devices as ordered rules, and the changes by a converter as numbered cases.  Clarified how a converter
-counts MIDI Clock while the source is stopped and after an interruption, and which timelines are converted to Open Sound Control.  Corrected the description of a test setup.  An
-application for a UDP port is described as being considered.  The messages are unchanged.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.1.1">0.0.14 (2026-12-30): the Organization is now the Company ID EA:2D:31 instead of the provisional 32:22:E5, so
+messages do not interoperate with 0.0.13 and earlier.  Nothing else changes.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.2">
-          <p id="appendix-C-2.2.1">0.0.12 (2026-12-30): added bridges to systems that do not use ta-lslt: how timelines follow MIDI Time Code, MIDI Clock, and NTP servers, relays, a MIDI message for the delay of a source,
-and the use of MIDI Time Code and Open Sound Control for sinks.  The ta-lslt messages are unchanged.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.2.1">0.0.13 (2026-12-30): clarified the text after a review.  The learning of the oscillator's rate is given as a formula, the
+replacement of remembered devices as ordered rules, and the changes by a converter as numbered cases.  Clarified how a converter
+counts MIDI Clock while the source is stopped and after an interruption, and which timelines are converted to Open Sound Control.  Corrected the description of a test setup.  An
+application for a UDP port is described as being considered.  The messages are unchanged.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.3">
-          <p id="appendix-C-2.3.1">0.0.11 (2026-12-30): defined the use over MIDI connections between two devices.  The messages are unchanged.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.3.1">0.0.12 (2026-12-30): added bridges to systems that do not use ta-lslt: how timelines follow MIDI Time Code, MIDI Clock, and NTP servers, relays, a MIDI message for the delay of a source,
+and the use of MIDI Time Code and Open Sound Control for sinks.  The ta-lslt messages are unchanged.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.4">
-          <p id="appendix-C-2.4.1">0.0.10 (2026-12-30): what was called "shared clock" is now called "shared time base", and the text says that it is
-not the time of day.  The messages are unchanged.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.4.1">0.0.11 (2026-12-30): defined the use over MIDI connections between two devices.  The messages are unchanged.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.5">
-          <p id="appendix-C-2.5.1">0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.
-Defined the use over lines between two devices and over connectionless radio.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.5.1">0.0.10 (2026-12-30): what was called "shared clock" is now called "shared time base", and the text says that it is
+not the time of day.  The messages are unchanged.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.6">
-          <p id="appendix-C-2.6.1">0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.6.1">0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.
+Defined the use over lines between two devices and over connectionless radio.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.7">
-          <p id="appendix-C-2.7.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.7.1">0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.8">
-          <p id="appendix-C-2.8.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.8.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.8.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.8.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.9">
-          <p id="appendix-C-2.9.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.9.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.9.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.9.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.10">
-          <p id="appendix-C-2.10.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
-longer matters.  A device whose own clock has moved returns to the others, and the
-others do not follow it.<a href="#appendix-C-2.10.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.10.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.10.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.11">
-          <p id="appendix-C-2.11.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.11.1" class="pilcrow">¶</a></p>
+          <p id="appendix-C-2.11.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
+longer matters.  A device whose own clock has moved returns to the others, and the
+others do not follow it.<a href="#appendix-C-2.11.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.12">
-          <p id="appendix-C-2.12.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
+          <p id="appendix-C-2.12.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.12.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-C-2.13">
+          <p id="appendix-C-2.13.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
 Stage, and the Hops.
 Passing on no longer depends on what others have sent.  Regular
 TIMELINE messages are sent at a fixed rate per device.  Corrected and
-extended the comparison with existing work.<a href="#appendix-C-2.12.1" class="pilcrow">¶</a></p>
+extended the comparison with existing work.<a href="#appendix-C-2.13.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-C-2.13">
-          <p id="appendix-C-2.13.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.13.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.14">
+          <p id="appendix-C-2.14.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.14.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>

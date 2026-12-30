@@ -56,13 +56,6 @@ informative:
     date: 2020
     seriesinfo:
       IEEE Std: 802.1AS-2020
-  IEEE802c:
-    title: "IEEE Standard for Local and Metropolitan Area Networks: Overview and Architecture--Amendment 2: Local Medium Access Control (MAC) Address Usage"
-    author:
-      org: IEEE
-    date: 2017
-    seriesinfo:
-      IEEE Std: 802c-2017
   GTSP:
     title: "Gradient Clock Synchronization in Wireless Sensor Networks"
     author:
@@ -361,11 +354,8 @@ are sent as zero and ignored on receipt.
 | 8 | 16 | Group Name, padded with zero octets |
 {: #tab-header title="Common header"}
 
-Organization is 32:22:E5 (provisional), a value from the
-Administratively Assigned Identifier quadrant of the local address space
-of {{IEEE802c}}.  It is not registered.  It will be replaced if a
-Company ID is obtained; until then it is for experiments only and MUST
-NOT be used in products.  The first four octets are the same over every
+Organization is EA:2D:31, a Company ID assigned by the IEEE Registration
+Authority.  The first four octets are the same over every
 lower layer, so that ta-lslt messages can be told apart from others
 wherever they appear.
 
@@ -1317,12 +1307,10 @@ the Organization identifier, not by IANA.
 
 # Example Messages {#examples}
 
-These messages use the provisional Organization identifier.
-
 ANNOUNCE with one record, sent one second after its sender created the shared time base (92 octets):
 
 ~~~
-32 22 e5 02 01 01 00 01  62 65 6e 63 68 2d 30 31
+ea 2d 31 02 01 01 00 01  62 65 6e 63 68 2d 30 31
 00 00 00 00 00 00 00 00  08 91 19 a2 2a b3 3b 81
 00 00 00 00 00 00 00 a1  55 66 77 01 00 00 00 02
 01 00 00 00 00 00 00 00  00 4c 4b 40 ff ff ff ff
@@ -1333,7 +1321,7 @@ ff c2 f7 00 00 00 00 00  00 00 00 b2 55 66 77 01
 TIMELINE with a next segment: timeline 1 starts in 0.5 seconds at position 0 with normal speed (108 octets):
 
 ~~~
-32 22 e5 02 01 02 02 01  62 65 6e 63 68 2d 30 31
+ea 2d 31 02 01 02 02 01  62 65 6e 63 68 2d 30 31
 00 00 00 00 00 00 00 00  08 91 19 a2 2a b3 3b 81
 00 00 00 00 00 16 e3 60  00 00 00 01 00 00 00 01
 00 00 00 00 00 16 e3 60  00 00 00 00 00 00 00 a1
@@ -1360,7 +1348,6 @@ f0 7d 6c 74 04 32 22 65  02 01 02 02 00 01 62 65
 {:removeInRFC="true"}
 
 * The UDP port number.  IPv6 has been tested only within one computer.
-* The final Organization identifier.
 * The identifier 0x7D in {{over-midi}}.  It is meant for non-commercial use and has to be replaced before the
   protocol is used in products.
 * The values of {{constants}}, in particular with many devices.
@@ -1377,6 +1364,8 @@ f0 7d 6c 74 04 32 22 65  02 01 02 02 00 01 62 65
 # Change Log
 {:removeInRFC="true"}
 
+* 0.0.14 (2026-12-30): the Organization is now the Company ID EA:2D:31 instead of the provisional 32:22:E5, so
+  messages do not interoperate with 0.0.13 and earlier.  Nothing else changes.
 * 0.0.13 (2026-12-30): clarified the text after a review.  The learning of the oscillator's rate is given as a formula, the
   replacement of remembered devices as ordered rules, and the changes by a converter as numbered cases.  Clarified how a converter
   counts MIDI Clock while the source is stopped and after an interruption, and which timelines are converted to Open Sound Control.  Corrected the description of a test setup.  An
