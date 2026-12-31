@@ -14,7 +14,9 @@ ta-lslt does not encrypt or authenticate messages, and must not be used for func
 
 ## Status
 
-These are the **editor's copies** of two individual Internet-Drafts, written in the IETF format. **They have not been submitted to the IETF**, and they are changing often. The boilerplate in the rendered text ("This Internet-Draft is submitted ...") describes the documents as they will be once submitted.
+Specification version 0.0.15 (the main document) was submitted to the IETF as an individual Internet-Draft, [draft-kodama-talslt-00](https://datatracker.ietf.org/doc/draft-kodama-talslt/), on 2026-12-31. The submitted text is tagged `draft-kodama-talslt-00` in this repository. An Internet-Draft is a working document, not a standard, and the IETF has not endorsed it. The bridge document has not been submitted.
+
+This repository holds the **editor's copies**, where the next revisions are prepared. They can be ahead of the submitted revision. The boilerplate in the rendered bridge document ("This Internet-Draft is submitted ...") describes it as it will be once submitted.
 
 | | |
 |---|---|
@@ -87,7 +89,9 @@ ta-lslt は、違う種類のローカルなネットワークの機器が、1 �
 
 ### 状態
 
-2 つの個人の Internet-Draft の**編集中の版**で、IETF にはまだ提出していません。頻繁に変わります。版は、本体が 0.0.15、ブリッジの文書が 0.0.1 です。
+本体の仕様バージョン 0.0.15 を、個人の Internet-Draft（[draft-kodama-talslt-00](https://datatracker.ietf.org/doc/draft-kodama-talslt/)）として、2026-12-31 に IETF へ提出しました。提出した版には、このリポジトリでタグ `draft-kodama-talslt-00` を付けています。Internet-Draft は作業中の文書であり、標準ではなく、IETF が承認したものでもありません。ブリッジの文書（0.0.1）は、まだ提出していません。
+
+このリポジトリにあるのは**編集中の版**で、次の改訂を準備する場所です。提出した版より先に進んでいることがあります。
 
 組織の識別子は、Company ID の EA:2D:31 です。UDP のポート（57684）は、最終のものではありません。実験だけに使い、製品に使ってはいけません。MIDI の識別子 0x7D も同じです。公開している実装は、まだありません。
 

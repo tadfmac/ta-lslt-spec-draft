@@ -24,10 +24,10 @@ normative:
     title: "ta-lslt: Loosely Synchronized Leaderless Timelines"
     author:
       - name: Hideyuki Kodama
-    date: 2026-12
+    date: 2026-12-31
     seriesinfo:
-      Version: "0.0.15"
-    target: https://tadfmac.github.io/ta-lslt-spec-draft/
+      Internet-Draft: draft-kodama-talslt-00
+    target: https://datatracker.ietf.org/doc/html/draft-kodama-talslt-00
   RFC5905:
   OSC:
     title: "The Open Sound Control 1.0 Specification"

@@ -6,7 +6,7 @@
 |---|---|
 | 英語版（正） | [draft-kodama-talslt-00](https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-00.html) |
 | 著者 | Hideyuki Kodama（TripArts Music） |
-| 想定する位置付け | Experimental（実験的）、個人の Internet-Draft（まだ提出していない） |
+| 想定する位置付け | Experimental（実験的）、個人の Internet-Draft（[2026-12-31 に提出](https://datatracker.ietf.org/doc/draft-kodama-talslt/)） |
 | 関連する文書 | 「ta-lslt とほかのシステムのブリッジ」（[BRIDGE]）。[日本語訳](https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-bridge-00.ja.html) |
 | 草案の版 | 0.0.15（メッセージのバージョン 1） |
 

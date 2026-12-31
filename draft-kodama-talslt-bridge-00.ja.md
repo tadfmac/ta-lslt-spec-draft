@@ -295,7 +295,7 @@ start、stop、continue に値 0 が付いているとき（ボタンを離し�
 - **[RFC2119]** Bradner, S., "Key words for use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119, DOI 10.17487/RFC2119, March 1997, <https://www.rfc-editor.org/rfc/rfc2119>.
 - **[RFC5905]** Mills, D., Martin, J., Ed., Burbank, J., and W. Kasch, "Network Time Protocol Version 4: Protocol and Algorithms Specification", RFC 5905, DOI 10.17487/RFC5905, June 2010, <https://www.rfc-editor.org/rfc/rfc5905>.
 - **[RFC8174]** Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174, May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
-- **[TALSLT]** Kodama, H., "ta-lslt: Loosely Synchronized Leaderless Timelines", Version 0.0.15, December 2026, <https://tadfmac.github.io/ta-lslt-spec-draft/>.
+- **[TALSLT]** Kodama, H., "ta-lslt: Loosely Synchronized Leaderless Timelines", Work in Progress, Internet-Draft, draft-kodama-talslt-00, 31 December 2026, <https://datatracker.ietf.org/doc/html/draft-kodama-talslt-00>.
 
 ### 12.2. そのほかの参考文献（Informative）
 
