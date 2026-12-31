@@ -6,7 +6,7 @@ docname: draft-kodama-talslt-00
 submissiontype: independent
 ipr: trust200902
 v: 3
-date: 2026-12-30
+date: 2026-12-31
 keyword:
   - timeline
   - clock synchronization
@@ -42,6 +42,14 @@ informative:
       - name: Hideyuki Kodama
     date: 2026-12
     target: https://tadfmac.github.io/ta-link-spec-draft/
+  BRIDGE:
+    title: "Bridges Between ta-lslt and Other Systems"
+    author:
+      - name: Hideyuki Kodama
+    date: 2026-12
+    seriesinfo:
+      "Work in Progress": "draft-kodama-talslt-bridge-00"
+    target: https://tadfmac.github.io/ta-lslt-spec-draft/
   IEEE1588:
     title: "IEEE Standard for a Precision Clock Synchronization Protocol for Networked Measurement and Control Systems"
     author:
@@ -94,12 +102,6 @@ informative:
     seriesinfo:
       "Linux Audio Conference": "2018"
     target: https://lac.linuxaudio.org/2018/pdf/42-paper.pdf
-  OSC:
-    title: "The Open Sound Control 1.0 Specification"
-    author:
-      - name: Matt Wright
-    date: 2002-03
-    target: https://opensoundcontrol.stanford.edu/spec-1_0.html
   MIDI:
     title: "MIDI 1.0 Detailed Specification"
     author:
@@ -301,17 +303,8 @@ Segment:
 Following:
 : A device follows a timeline when its application has asked for it.
 
-Source, sink:
-: A system that does not use ta-lslt and that a timeline follows (source), or that follows a timeline (sink).
-
 Bridge:
 : A device that connects its group with another link or with another system ({{bridges}}).
-
-Converter:
-: The function of a bridge that exchanges the position of a timeline with a system that does not use ta-lslt.
-
-Relay:
-: A device or program between a source and a bridge that passes the messages of the source on, but is not a device of the group ({{source-relay}}).
 
 Keeping:
 : Holding the state of a timeline that the device does not follow, in
@@ -803,7 +796,7 @@ to it, approaches it gradually, or stops, how long it continues without
 contact, and how its own output delay is taken into account are
 decisions of the application.
 
-How a timeline is connected to systems that do not use ta-lslt is described in {{bridges}}.
+Connections to systems that do not use ta-lslt are the subject of {{bridges}}.
 
 # Use over Specific Lower Layers {#bindings}
 
@@ -912,273 +905,19 @@ the use of the first four octets, its specification can omit them.
 
 # Bridges {#bridges}
 
-A bridge is a device that connects its group with something that the other devices cannot reach directly.  There are two
-kinds, and one device can be both:
-
-Between links:
-: A device with two or more links.  Everything it has to do is described in the sections above:
-  it measures and corrects on every link ({{measure}}), and it passes timelines from one link to the others
-  ({{relay}}).  It needs no configuration and no further rules.
-
-To another system:
-: A device that exchanges the position of timelines with a device or program that does not use ta-lslt.
-  The function that does this is called a converter.  It is the subject of this section.
-
-A converter has one of two directions.  With a source, for example a device that sends MIDI Clock, a
-timeline follows the other system ({{source}}).  With a sink, for example a program that shows the position, the other
-system follows a timeline ({{sink}}).
-
-A converter uses only the interface of {{interface}}.  It changes timelines with TIMELINE messages as any other device does, and needs no
-message of its own within the group.  Other devices do not need to know that
-there is a source, and no message says so.  A converter MUST NOT adjust the shared time base to a source.
-
-The timeline that a converter uses is configured.  Two sources MUST NOT be configured for the same timeline, except for several bridges
-that receive the same source.
-
-## Following a Source {#source}
-
-A converter for a source turns what arrives into observations.  An observation is a local time t and
-the position p of the source at that time; t is the time at which the first octet of the message arrived.  {{source-mtc}}, {{source-clock}}, and {{source-ntp}} state how they are obtained.  The rest is the
-same for all sources.
-
-### Delay of the Source {#source-delay}
-
-Within the group, the delay is measured in both directions and removed.  Most sources only send, so the delay from the source to the
-bridge cannot be measured.  It remains as an error unless it is known.  Therefore:
-
-* The device closest to the source SHOULD be the bridge.  A relay ({{source-relay}}) adds a delay that
-  nobody can measure; if it becomes the bridge itself, this delay is inside the group.
-* A converter SHOULD have a setting for the delay D of the source, 0 by default.  An observation made at the local time
-  t is used as if it had been made at t - D.  D is a fixed value for the kind of source and connection.  It is not
-  adjusted in operation by the converter.  A source can state it ({{delay-message}}).
-
-D is applied before the timeline is changed.  Positions in TIMELINE messages are
-already corrected, and other devices MUST NOT correct for the delay again.
-
-### Relays Between the Source and the Bridge {#source-relay}
-
-A source cannot always be connected to the bridge directly.  For example, two USB devices need a computer between them.  If this computer
-passes the messages on without joining the group, it is a relay:
-
-~~~
-source --> relay --> bridge <==> other devices of the group
-     one direction           both directions, delay measured
-~~~
-
-A relay is part of the way from the source to the bridge.  What tells it from a bridge is that it has no shared time base.
-
-* It passes the messages of the source on at once, unchanged, and in the same order.
-* Its delay is part of D.  If the source tells a delay ({{delay-message}}), a relay that knows the delay of its own part of the way SHOULD add it to the
-  value before it passes the message on.  This is the only message that a relay changes.
-* Most existing devices cannot tell a delay.  A relay for which the delay is configured SHOULD then send the message
-  in place of the source, with the delay from the source to the bridge.  If the source tells a delay itself, the relay only adds its own part.
-
-If the computer can join the group, it SHOULD be the bridge instead of a relay.
-
-### Changing the Timeline
-
-The converter puts a straight line through the observations of the last seconds, for example by the method of least squares; the method is a local choice.  The line gives the
-speed v of the source, in units of the position per microsecond, and the expected position at any time.  Until the observations cover the shortest time in
-{{tab-source-constants}}, the line has the usual speed of the source, which is given for each kind of source below, and goes through the
-mean point of the observations.
-
-Observations SHOULD be thinned out to one per 100 ms: the one that arrived with the least delay, that is, with the greatest value of p - v * t.
-
-An observation that differs from the line through the earlier ones by more than the limit J is not used.  If this happens three times in a
-row, the source has jumped or changed its speed: all earlier observations are discarded, and the line begins anew with the third one.
-
-To change the timeline, the converter chooses a Start Time Ts which is the lead time L after the present.  Let
-
-* P be the position of the source expected at Ts, and
-* X be the position of the timeline at Ts according to its present state.
-
-It creates a new state as in {{change}}, whose next segment has the Start Time Ts and:
-
-| | Case | Position | Rate | Run |
-|---|---|---|---|---|
-| 1 | The source starts, or the timeline has no state or another Unit | P | 65536 * v | + 1 |
-| 2 | The source runs, but the timeline is stopped | P | 65536 * v | + 1 |
-| 3 | The magnitude of (P - X) / v is more than J | P | 65536 * v | same |
-| 4 | Otherwise | X | 65536 * (v + (P - X) / Tc) | same |
-| 5 | The source stops at, or is moved while stopped to, position p | p | 0 | same |
-{: #tab-source title="Next segment for a source"}
-
-Case 5 is used when the source stops or is moved while stopped.  Otherwise the first of the cases 1 to 4 that applies is used.  If there is no state, Run becomes 1 in every case.
-When the source stops, the timeline goes on until Ts and then returns to p.  An application that knows the next segment can stop its output earlier, at p.
-
-In case 4 the position does not jump; the difference disappears over the time Tc, which is the time until the next planned
-change, but at least 1 second.  Case 4 is not used while a next segment is waiting to take effect, because the change would replace it
-({{change}}) and the timeline would not be at X.  The Rate SHOULD NOT differ from that of the source by more than 5 percent.
-If the local clock and the shared time base run at different speeds, v is converted to the shared time base.
-
-When the source starts, all earlier observations are discarded.  Cases 1, 2, 3, and 5 are handled at once, but after a change, case 1, 2, or 3 is used again only 0.25 seconds later.  A start of the source does not wait for this.  X takes a next
-segment into account that is waiting to take effect.  For case 4, the converter makes one change per interval T, even if there is no difference, so that other
-bridges can see that it is working.  After a start or a jump, the first intervals are shorter: 0.25, 0.5, 1, 2, and 4 seconds, and
-then T.  While the source is stopped, no changes are made.
-
-| Name | Value |
-|---|---|
-| Lead time L | 200 ms |
-| Interval T | 5 s |
-| Limit J | 20 ms; 10 ms for MIDI Clock; 50 ms for NTP |
-| Time used for the line | 10 s; 4 s for MIDI Clock; the last 16 answers for NTP |
-| Shortest time for the speed | 3 s; 1 s for MIDI Clock; 3 answers for NTP |
-{: #tab-source-constants title="Values for converters"}
-
-The source has priority: if another device stops or moves the timeline, the converter puts it back with its next
-change.
-
-### Loss of the Source, and Several Bridges
-
-If nothing arrives from the source any more, the converter makes no changes.  The timeline then goes on at its last Rate.
-A source whose messages simply end when it stops needs a time after which the converter stops
-the timeline ({{source-mtc}}).
-
-Several bridges can receive the same source.  They do not need to know each other.  A converter makes no change of case 4 in {{tab-source}} while the
-present state was decided by another device less than 10 seconds ago.  If that device fails, this one continues.
-
-## MIDI Time Code as a Source {#source-mtc}
-
-The timeline has Unit 1, and its position is the time code since 00:00:00:00.  The usual speed v is 1.
-
-Let N be the number of frames since 00:00:00:00 for the hours h, minutes m, seconds s, and frames f, with 24, 25, or 30 frames counted
-per second (R):
-
-~~~
-N = ((h * 60 + m) * 60 + s) * R + f
-~~~
-
-For the drop-frame type, R is 30, and 2 * (M - floor(M / 10)) with M = h * 60 + m is subtracted from N.  The position in
-microseconds is N * 1000000 / F, where F is the number of frames per second:
-
-| Type | R | F |
-|---|---|---|
-| 0 | 24 | 24 |
-| 1 | 25 | 25 |
-| 2 (drop-frame) | 30 | 30000 / 1001 |
-| 3 | 30 | 30 |
-{: #tab-mtc title="Types of MIDI Time Code"}
-
-Time code begins again after 24 hours.  The position then jumps back to 0.
-
-Quarter Frame (F1 and one octet):
-: Bits 4 to 6 of the octet are the piece number, bits 0 to 3 a part of the time code.  Pieces 0 and 1 are the low and high four bits of f, 2 and 3 of s, 4 and 5 of m,
-  and 6 and 7 of the hours octet.  Bits 0 to 4 of the hours octet are h, bits 5 and 6 the type.  Eight messages with the piece numbers 0 to 7 give one time code, which was valid when piece 0 was sent.  When piece 7
-  arrives after pieces 0 to 6 in order, the position is that of the frame number N + 7/4.  From then on, every message that continues the order
-  is an observation, one quarter of a frame after the one before.  After a gap in the order, the converter waits for the next complete time code.
-
-Full Message (F0 7F, any device ID, 01 01, h, m, s, f, F7):
-: The source has stopped at, or was moved to, this position.  The hours octet contains the type, as in Quarter Frame
-  messages.
-
-If there is no observation for 2 seconds, the converter stops the timeline at the position of the last one.  Time
-code that runs backwards gives no observations, because its pieces are not in this order; the timeline therefore stops.
-
-## MIDI Clock as a Source {#source-clock}
-
-The timeline has Unit 2.  The converter counts the Timing Clock messages (F8) with a number n.  The
-position is n * 1000000 / 24.  The usual speed is computed from the last 24 intervals between Timing Clock messages, or as many as there are, but at least 6.  If the average of the last 6 differs from it
-by more than 2 percent, that average is used instead.  Messages that arrive while the source is stopped are used for this speed, too.  Intervals of more than 250 ms do not count, and earlier ones are
-forgotten after them.  Before 6 intervals are known, there are no observations, but n is counted.  At 120 quarter notes per
-minute, the Rate is 131072.
-
-| Message | Effect |
-|---|---|
-| Start (FA) | n = 0 for the next Timing Clock; the source starts |
-| Timing Clock (F8) | if the source runs, an observation with the number n, after which n increases by 1; if it is stopped, n does not change |
-| Stop (FC) | the source stops at the position for n |
-| Continue (FB) | the source starts; the next Timing Clock has the number n |
-| Song Position Pointer (F2) with the value b | n = 6 * b; if the source is stopped, the timeline moves there, if it runs, the line begins anew |
-{: #tab-clock title="MIDI Clock"}
-
-A converter that has not yet received Start or Song Position Pointer does not know the position.  It does not change the timeline until it
-does.
-
-If the source runs and more than 250 ms have passed since the last Timing Clock, the connection is taken as interrupted.  Because of this limit,
-tempos below 10 quarter notes per minute are not supported.  The first Timing Clock after Start or
-Continue is not checked, because some devices send none while they are stopped.
-
-After an interruption, the converter sets n to the number that is closest to the position expected from the line through the observations before it, but
-not to a lower one.  If there was no line yet, n cannot be corrected.  A shorter loss cannot be told from a change of the tempo and is not corrected: the timeline is
-behind by the lost messages, and further behind with each loss, until the next Start or Song Position Pointer.
-
-If no messages arrive at all, the timeline goes on, because this source tells when it stops.
-
-## An NTP Server as a Source {#source-ntp}
-
-The timeline has Unit 1.  Its position is the time of day in microseconds since 1970-01-01 00:00 UTC, without leap seconds, minus an origin that
-is configured and is 0 by default.  The usual speed is 1.  The converter is a client as in {{RFC5905}} that does not set any clock.
-
-With the local times t1 of the request and t4 of the answer, and the server's Receive Timestamp T2 and Transmit
-Timestamp T3, the observation is
-
-~~~
-t = t4        p = T3 + ((t4 - t1) - (T3 - T2)) / 2 - origin
-~~~
-
-NTP measures in both directions, so D is 0.  The converter SHOULD prefer answers with a short delay.  It asks a few times
-at intervals of 2 seconds at first, and then not more often than once in 64 seconds, unless the server
-is operated for this purpose.  It obeys the messages by which a server limits its use.  An answer from a server that is
-not synchronized is not used.
-
-The shared time base does not become the time of day by this; only the position of this timeline does.
-
-## Telling the Delay of a Source {#delay-message}
-
-A bridge often has no screen, while the source knows its own delay or can be told it.  A
-source that is connected by MIDI can send the following System Exclusive message to the bridge:
-
-| Octets | Meaning |
-|---|---|
-| F0 7D 6C 63 | System Exclusive, identifier as in {{over-midi}}, "lc" for converters |
-| 01 | Delay of the source |
-| d0 d1 d2 | D in microseconds = d0 + 128 * d1 + 16384 * d2, each 0 to 127 |
-| F7 | end |
-{: #tab-delay title="Delay of a source"}
-
-For example, F0 7D 6C 63 01 7E 08 00 F7 tells a delay of 1150 microseconds.
-
-"When a message of mine reaches you, it states the position that I had D ago."  The value covers everything between the position in the source and the arrival
-at the next receiver; relays on the way add their part ({{source-relay}}).  It applies to the MIDI Time Code and MIDI Clock that arrive by the same connection, and
-replaces the configured value until the bridge restarts.  The source, or the relay in its place, SHOULD send it when it is connected and before
-each start.  It is a fixed value and SHOULD NOT be changed while the source runs.
-
-This message is between the source, relays, and the bridge only.  It is not a ta-lslt message, and a bridge MUST NOT pass it on to the
-group.  A bridge ignores messages that begin with F0 7D 6C 63 and continue in another way.
-
-## Following a Timeline: Sinks {#sink}
-
-A converter for a sink reads the timeline and tells the other system.  If it is known how long the other system takes until its
-output is seen or heard, the converter tells everything ahead of time by this latency: it uses the position at the present time plus the
-latency.  Like D, the latency is a fixed value.
-
-A pending next segment is known before it takes effect.  Where the other system can use this, the converter SHOULD announce it, because a system
-that is told only at the moment of the change is always late.
-
-MIDI Time Code:
-: Only for Unit 1.  While the Rate is positive, the converter sends the Quarter Frame messages, each at the time at which the position reaches
-  it, beginning with piece 0 of a time code with an even frame number.  When the timeline starts, stops, or jumps, it sends one
-  Full Message.  Before position 0, nothing is sent.
-
-Open Sound Control {{OSC}}:
-: The addresses in {{tab-osc}}, where n is the Timeline Number.  Times and positions are in seconds, and all
-  numbers are floating-point numbers (f) except where i is given.
-
-For Open Sound Control, only timelines with Unit 1 are converted.  A rate of 1 is normal speed, that is, the Rate field divided by 65536.
-
-| Address | Arguments | Meaning |
-|---|---|---|
-| /lslt/n/position | f | position, many times per second |
-| /lslt/n/state | i f i | running (1 or 0), rate, Run; after a change, and once per second |
-| /lslt/n/next | f f f | an agreed change: time until then, position and rate from then on |
-| /lslt/n/start, /stop, /continue | none | to the converter: change the timeline |
-| /lslt/n/locate | f | to the converter: go to this position |
-| /lslt/latency | f | to the converter: the latency of the program |
-{: #tab-osc title="Open Sound Control"}
-
-An argument of 0 with start, stop, or continue, as sent when a button is released, is ignored.
-
-Other systems can be connected in the same way.  This document does not describe how MIDI Clock is produced from a timeline.
+A device with two or more links connects them.  Everything it has to do is described in the sections above:
+it measures and corrects on every link ({{measure}}), and it passes timelines from one link to the others
+({{relay}}).  It needs no configuration and no further rules.
+
+A device can also connect a timeline to a system that does not use ta-lslt: the timeline follows that system, or that system follows the timeline.
+To the group, such a bridge is a device like any other.  It uses the interface of {{interface}}, it changes timelines as in {{change}}, and
+the other devices do not need to know about it.  Two rules apply:
+
+* It MUST NOT adjust the shared time base to the other system.  Only the position of the timeline follows it.
+* A timeline MUST NOT be configured to follow more than one other system.  Several bridges can let it follow the same one if they
+  convert it in the same way.
+
+Which systems these are, and how they are converted, is outside the scope of this document.  {{BRIDGE}} describes it for some common systems.
 
 # Constants {#constants}
 
@@ -1247,11 +986,6 @@ were obtained with it.
   there by a serial line to another program on the same computer: the time bases of the two programs differed by 0.4 ms in the median and at
   most 0.6 ms.  After a restart of the first microcontroller the connection was
   used again without any action.
-* A microcontroller that only sends MIDI Clock over USB as the source ({{source}}), and a wireless microcontroller at the
-  other end of the group.  With a computer that only passed the messages on to the bridge, the
-  timeline was 1.4 ms late in the median.  With that computer as the bridge it was 0.3 ms late,
-  of which about 0.25 ms is the resolution of the display.  In another run with the first arrangement, it was
-  1.2 ms late without a value for D, and 0.2 ms late after the source had told a delay of 1.15 ms ({{delay-message}}).
 * Two computers through a wireless access point, two instances on
   each: differences of 0.3 to 0.8 ms in the median and at most 1.4 ms(*).
   Changes arrived in 3 to 8 ms.  With an earlier version and multicast
@@ -1275,8 +1009,7 @@ Where this is not acceptable, access to the lower layer has to be
 restricted, for example by a protected wireless network with only
 trusted devices.
 
-A converter ({{bridges}}) extends this to the other system: whoever can send to it, for example by Open Sound Control, can change the timelines
-that it serves.  It SHOULD accept messages only from the configured system.
+A bridge to another system ({{bridges}}) can extend this to everyone who can send to that system.
 
 Over UDP, forged source addresses can cause a device to send copies to
 another host for 10 seconds.  The hop limit of 1 keeps these on the local network, and the
@@ -1364,6 +1097,8 @@ f0 7d 6c 74 04 32 22 65  02 01 02 02 00 01 62 65
 # Change Log
 {:removeInRFC="true"}
 
+* 0.0.15 (2026-12-31): moved the connection to systems that do not use ta-lslt to a separate document.  {{bridges}} now only
+  states what such a bridge is to the group.  The messages are unchanged.
 * 0.0.14 (2026-12-30): the Organization is now the Company ID EA:2D:31 instead of the provisional 32:22:E5, so
   messages do not interoperate with 0.0.13 and earlier.  Nothing else changes.
 * 0.0.13 (2026-12-30): clarified the text after a review.  The learning of the oscillator's rate is given as a formula, the

@@ -60,6 +60,7 @@ def main(src, en_html, out):
         extension_configs={"toc": {"slugify": slugify, "toc_depth": "2-3"}},
     )
     body = md.convert(text)
+    name = re.sub(r".*/|\.ja\.html$", "", out)
     page = f"""<!DOCTYPE html>
 <html lang="ja" class="Internet-Draft">
 <head>
@@ -76,7 +77,7 @@ def main(src, en_html, out):
 <nav class="toc">{md.toc}</nav>
 </section>
 </div>
-<p id="ja-note">これは Internet-Draft draft-kodama-talslt-00 の日本語訳（非公式）です。正は英語版（draft-kodama-talslt-00.html）です。</p>
+<p id="ja-note">これは Internet-Draft {name} の日本語訳（非公式）です。正は英語版（{name}.html）です。</p>
 {body}
 <script>{toc_js}</script>
 </body>
