@@ -9,26 +9,53 @@
          max-width: 44em; margin: 3em auto; padding: 0 1.2em; line-height: 1.7; color: #222; }
   h1 { font-size: 1.6em; margin-bottom: 0.2em; }
   .sub { color: #555; margin-top: 0; }
+  table { border-collapse: collapse; margin: 1em 0; }
+  th, td { border: 1px solid #ccc; padding: 0.35em 0.7em; text-align: left; }
+  th { background: #f3f3f3; font-weight: normal; }
+  h3 { font-size: 1.05em; margin-bottom: 0.2em; }
+  ul { padding-left: 1.2em; }
+  li { margin: 0.3em 0; }
   .note { font-size: 0.92em; color: #555; border-left: 4px solid #ccc; padding-left: 0.8em; }
   a { color: #0645ad; }
 </style>
 </head>
 <body>
 <h1>ta-lslt</h1>
-<p class="sub">Loosely Synchronized Leaderless Timelines &mdash; specification version 0.0.15</p>
-<p>A small protocol with which nearby devices on different kinds of local networks share one time base and timelines, without a leader or a server. There is no published implementation yet. <a href="https://github.com/tadfmac/ta-lslt-spec-draft">Repository on GitHub</a><br>
-<span lang="ja">違う種類のローカルなネットワークにある機器が、リーダーもサーバーもなしに、1 つのタイムベースとタイムラインを共有するための、小さなプロトコルです。公開している実装は、まだありません。</span></p>
+<p class="sub">Loosely Synchronized Leaderless Timelines</p>
+
+<p>A small protocol with which nearby devices on different kinds of local networks share one time base and timelines, without a leader or a server.<br>
+<span lang="ja">違う種類のローカルなネットワークにある機器が、リーダーもサーバーもなしに、1 つのタイムベースとタイムラインを共有するための、小さなプロトコルです。</span></p>
+
+<table>
+<tr><th>Specification version</th><td>0.0.15</td></tr>
+<tr><th>Version of the bridge document</th><td>0.0.1</td></tr>
+<tr><th>Version field in messages</th><td>1 (0x01)</td></tr>
+<tr><th>Intended status</th><td>Experimental</td></tr>
+</table>
+
+<h2>Read</h2>
+<h3>1. ta-lslt <span lang="ja">（本体）</span></h3>
 <ul>
 <li><a href="out/draft-kodama-talslt-00.html">draft-kodama-talslt (HTML)</a> &middot; <a href="out/draft-kodama-talslt-00.txt">text</a> &middot; <a href="out/draft-kodama-talslt-00.xml">XML</a> &mdash; English, normative</li>
 <li lang="ja"><a href="out/draft-kodama-talslt-00.ja.html">日本語訳（非公式）</a></li>
 </ul>
-<p>Bridges between ta-lslt and other systems (MIDI, NTP, Open Sound Control) &mdash; version 0.0.1</p>
+<h3>2. Bridges Between ta-lslt and Other Systems <span lang="ja">（ブリッジ）</span></h3>
+<p>Only needed to connect MIDI, NTP, or Open Sound Control.<br>
+<span lang="ja">MIDI、NTP、Open Sound Control とつなぐ方だけに必要です。</span></p>
 <ul>
 <li><a href="out/draft-kodama-talslt-bridge-00.html">draft-kodama-talslt-bridge (HTML)</a> &middot; <a href="out/draft-kodama-talslt-bridge-00.txt">text</a> &middot; <a href="out/draft-kodama-talslt-bridge-00.xml">XML</a> &mdash; English, normative</li>
 <li lang="ja"><a href="out/draft-kodama-talslt-bridge-00.ja.html">日本語訳（非公式）</a></li>
 </ul>
-<p class="note">This is the editor's copy of two individual Internet-Drafts. They have not been submitted to the IETF and change often.<br>
+
+<p class="note">These are the editor's copies of two individual Internet-Drafts. They have not been submitted to the IETF and change often.<br>
 <span lang="ja">これは 2 つの個人の Internet-Draft の編集中の版です。まだ IETF には提出しておらず、頻繁に変わります。</span></p>
-<p>The text is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The author does not assert any patent rights against implementations of this specification.</p>
+
+<h2>Source, issues, license</h2>
+<ul>
+<li>Source and issue tracker: <a href="https://github.com/tadfmac/ta-lslt-spec-draft">github.com/tadfmac/ta-lslt-spec-draft</a></li>
+<li>There is no published implementation yet. <span lang="ja">公開している実装は、まだありません。</span></li>
+<li>The specification text is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li>The author does not assert any patent rights against implementations of this specification. Anyone may implement it without fee or membership.</li>
+</ul>
 </body>
 </html>
