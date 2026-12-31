@@ -1780,6 +1780,30 @@ Continue is not checked, because some devices send none while they are stopped.<
 not to a lower one.  If there was no line yet, n cannot be corrected.  A shorter loss cannot be told from a change of the tempo and is not corrected: the timeline is
 behind by the lost messages, and further behind with each loss, until the next Start or Song Position Pointer.<a href="#section-5-5" class="pilcrow">¶</a></p>
 <p id="section-5-6">If no messages arrive at all, the timeline goes on, because this source tells when it stops.<a href="#section-5-6" class="pilcrow">¶</a></p>
+<span id="name-following-midi-clock"></span><div id="fig-source-clock">
+<figure id="figure-1">
+        <div class="alignLeft art-text artwork" id="section-5-7.1">
+<pre>
+Source                 Converter                  Group
+|                      |                          |
+|--- F8, F8, ... -----&gt;|  stopped: speed only     |
+|--- FA --------------&gt;|                          |
+|--- F8 (n = 0) ------&gt;|  first observation       |
+|                      |--- TIMELINE, case 1 ----&gt;|  Run + 1
+|--- F8 (n = 1) ------&gt;|                          |
+|--- F8 (n = 2) ------&gt;|                          |
+|       ...            |--- TIMELINE, case 4 ----&gt;|  again and again
+|--- FC --------------&gt;|                          |
+|                      |--- TIMELINE, case 5 ----&gt;|  Rate 0
+|                      |                          |
+</pre>
+</div>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-following-midi-clock" class="selfRef">Following MIDI Clock</a>
+        </figcaption></figure>
+</div>
+<p id="section-5-8"><a href="#fig-source-clock" class="auto internal xref">Figure 1</a> shows a source that sends Timing Clock also while it is stopped, so its speed is already known at the start.  Otherwise, the first change has to wait until there are 6 intervals.
+The cases are those of <a href="#tab-source" class="auto internal xref">Table 1</a>.<a href="#section-5-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="source-ntp">
@@ -1886,7 +1910,30 @@ numbers are floating-point numbers (f) except where i is given.<a href="#section
 </dd>
       <dd class="break"></dd>
 </dl>
-<p id="section-8-5">For Open Sound Control, only timelines with Unit 1 are converted.  A rate of 1 is normal speed, that is, the Rate field divided by 65536.<a href="#section-8-5" class="pilcrow">¶</a></p>
+<span id="name-sending-midi-clock"></span><div id="fig-sink-clock">
+<figure id="figure-2">
+        <div class="alignLeft art-text artwork" id="section-8-5.1">
+<pre>
+Timeline                 Converter              Other system
+                         |                      |
+starts from position 0   |--- FA --------------&gt;|
+position 0               |--- F8 --------------&gt;|
+position 1000000 / 24    |--- F8 --------------&gt;|
+                         |       ...            |
+stops                    |--- FC --------------&gt;|
+                         |                      |
+goes on from there       |--- F2 (position) ---&gt;|
+                         |--- FB --------------&gt;|
+next sixteenth note      |--- F8 --------------&gt;|
+                         |       ...            |
+</pre>
+</div>
+<figcaption><a href="#figure-2" class="selfRef">Figure 2</a>:
+<a href="#name-sending-midi-clock" class="selfRef">Sending MIDI Clock</a>
+        </figcaption></figure>
+</div>
+<p id="section-8-6"><a href="#fig-sink-clock" class="auto internal xref">Figure 2</a> shows the order of the MIDI Clock messages.<a href="#section-8-6" class="pilcrow">¶</a></p>
+<p id="section-8-7">For Open Sound Control, only timelines with Unit 1 are converted.  A rate of 1 is normal speed, that is, the Rate field divided by 65536.<a href="#section-8-7" class="pilcrow">¶</a></p>
 <span id="name-open-sound-control"></span><div id="tab-osc">
 <table class="center" id="table-6">
         <caption>
@@ -1944,11 +1991,11 @@ numbers are floating-point numbers (f) except where i is given.<a href="#section
         </tbody>
       </table>
 </div>
-<p id="section-8-7">The transport, for example UDP, and the addresses and ports are configured.<a href="#section-8-7" class="pilcrow">¶</a></p>
-<p id="section-8-8">These numbers have 32 bits.  A large position is therefore coarse: in steps of about 0.25 ms after 1 hour and 8 ms after 24 hours.  A timeline that follows an NTP server
-with the origin 0 has a position of more than 1.7 billion seconds, which is sent in steps of 128 seconds.  For Open Sound Control, the origin needs to be set close to the time of use, for example to the beginning of the day.<a href="#section-8-8" class="pilcrow">¶</a></p>
-<p id="section-8-9">An argument of 0 with start, stop, or continue, as sent when a button is released, is ignored.<a href="#section-8-9" class="pilcrow">¶</a></p>
-<p id="section-8-10">Other systems can be connected in the same way.<a href="#section-8-10" class="pilcrow">¶</a></p>
+<p id="section-8-9">The transport, for example UDP, and the addresses and ports are configured.<a href="#section-8-9" class="pilcrow">¶</a></p>
+<p id="section-8-10">These numbers have 32 bits.  A large position is therefore coarse: in steps of about 0.25 ms after 1 hour and 8 ms after 24 hours.  A timeline that follows an NTP server
+with the origin 0 has a position of more than 1.7 billion seconds, which is sent in steps of 128 seconds.  For Open Sound Control, the origin needs to be set close to the time of use, for example to the beginning of the day.<a href="#section-8-10" class="pilcrow">¶</a></p>
+<p id="section-8-11">An argument of 0 with start, stop, or continue, as sent when a button is released, is ignored.<a href="#section-8-11" class="pilcrow">¶</a></p>
+<p id="section-8-12">Other systems can be connected in the same way.<a href="#section-8-12" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="status">

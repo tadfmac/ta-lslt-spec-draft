@@ -72,15 +72,15 @@ Table of Contents
    4.  MIDI Time Code as a Source  . . . . . . . . . . . . . . . . .   7
    5.  MIDI Clock as a Source  . . . . . . . . . . . . . . . . . . .   8
    6.  An NTP Server as a Source . . . . . . . . . . . . . . . . . .  10
-   7.  Telling the Delay of a Source . . . . . . . . . . . . . . . .  10
+   7.  Telling the Delay of a Source . . . . . . . . . . . . . . . .  11
    8.  Following a Timeline: Sinks . . . . . . . . . . . . . . . . .  11
-   9.  Implementation Status . . . . . . . . . . . . . . . . . . . .  13
-   10. Security Considerations . . . . . . . . . . . . . . . . . . .  13
+   9.  Implementation Status . . . . . . . . . . . . . . . . . . . .  14
+   10. Security Considerations . . . . . . . . . . . . . . . . . . .  14
    11. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  14
    12. References  . . . . . . . . . . . . . . . . . . . . . . . . .  14
      12.1.  Normative References . . . . . . . . . . . . . . . . . .  14
-     12.2.  Informative References . . . . . . . . . . . . . . . . .  14
-   Appendix A.  Change Log . . . . . . . . . . . . . . . . . . . . .  14
+     12.2.  Informative References . . . . . . . . . . . . . . . . .  15
+   Appendix A.  Change Log . . . . . . . . . . . . . . . . . . . . .  15
    Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  15
    Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  15
 
@@ -506,6 +506,26 @@ Kodama                     Expires 4 July 2027                  [Page 9]
 Internet-Draft               ta-lslt Bridges               December 2026
 
 
+   Source                 Converter                  Group
+   |                      |                          |
+   |--- F8, F8, ... ----->|  stopped: speed only     |
+   |--- FA -------------->|                          |
+   |--- F8 (n = 0) ------>|  first observation       |
+   |                      |--- TIMELINE, case 1 ---->|  Run + 1
+   |--- F8 (n = 1) ------>|                          |
+   |--- F8 (n = 2) ------>|                          |
+   |       ...            |--- TIMELINE, case 4 ---->|  again and again
+   |--- FC -------------->|                          |
+   |                      |--- TIMELINE, case 5 ---->|  Rate 0
+   |                      |                          |
+
+                       Figure 1: Following MIDI Clock
+
+   Figure 1 shows a source that sends Timing Clock also while it is
+   stopped, so its speed is already known at the start.  Otherwise, the
+   first change has to wait until there are 6 intervals.  The cases are
+   those of Table 1.
+
 6.  An NTP Server as a Source
 
    The timeline has Unit 1.  Its position is the time of day in
@@ -529,6 +549,18 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
    The shared time base does not become the time of day by this; only
    the position of this timeline does.
+
+
+
+
+
+
+
+
+Kodama                     Expires 4 July 2027                 [Page 10]
+
+Internet-Draft               ta-lslt Bridges               December 2026
+
 
 7.  Telling the Delay of a Source
 
@@ -555,13 +587,6 @@ Internet-Draft               ta-lslt Bridges               December 2026
    For example, F0 7D 6C 63 01 7E 08 00 F7 tells a delay of 1150
    microseconds.
 
-
-
-Kodama                     Expires 4 July 2027                 [Page 10]
-
-Internet-Draft               ta-lslt Bridges               December 2026
-
-
    "When a message of mine reaches you, it states the position that I
    had D ago."  The value covers everything between the position in the
    source and the arrival at the next receiver; relays on the way add
@@ -585,6 +610,13 @@ Internet-Draft               ta-lslt Bridges               December 2026
    position at the present time plus the latency.  Like D, the latency
    is a fixed value.  MIDI Clock is not sent ahead of time in this
    version.
+
+
+
+Kodama                     Expires 4 July 2027                 [Page 11]
+
+Internet-Draft               ta-lslt Bridges               December 2026
+
 
    A converter MUST NOT send MIDI Time Code or MIDI Clock to a source
    that the same timeline follows, because the two would then follow
@@ -610,14 +642,6 @@ Internet-Draft               ta-lslt Bridges               December 2026
       Start (FA) comes before the first one.  When it goes on from
       another position, the converter sends Song Position Pointer (F2)
       with the next sixteenth note, that is, the next multiple of
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 11]
-
-Internet-Draft               ta-lslt Bridges               December 2026
-
-
       250000, and Continue (FB), and the Timing Clock messages begin at
       that note.  When the timeline stops or jumps, it sends Stop (FC);
       after a jump, it goes on as from another position.  Before
@@ -629,6 +653,30 @@ Internet-Draft               ta-lslt Bridges               December 2026
    Open Sound Control [OSC]:  The addresses in Table 6, where n is the
       Timeline Number.  Times and positions are in seconds, and all
       numbers are floating-point numbers (f) except where i is given.
+
+   Timeline                 Converter              Other system
+                            |                      |
+   starts from position 0   |--- FA -------------->|
+   position 0               |--- F8 -------------->|
+   position 1000000 / 24    |--- F8 -------------->|
+                            |       ...            |
+   stops                    |--- FC -------------->|
+                            |                      |
+   goes on from there       |--- F2 (position) --->|
+                            |--- FB -------------->|
+   next sixteenth note      |--- F8 -------------->|
+                            |       ...            |
+
+
+
+Kodama                     Expires 4 July 2027                 [Page 12]
+
+Internet-Draft               ta-lslt Bridges               December 2026
+
+
+                        Figure 2: Sending MIDI Clock
+
+   Figure 2 shows the order of the MIDI Clock messages.
 
    For Open Sound Control, only timelines with Unit 1 are converted.  A
    rate of 1 is normal speed, that is, the Rate field divided by 65536.
@@ -666,20 +714,21 @@ Internet-Draft               ta-lslt Bridges               December 2026
    The transport, for example UDP, and the addresses and ports are
    configured.
 
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 12]
-
-Internet-Draft               ta-lslt Bridges               December 2026
-
-
    These numbers have 32 bits.  A large position is therefore coarse: in
    steps of about 0.25 ms after 1 hour and 8 ms after 24 hours.  A
    timeline that follows an NTP server with the origin 0 has a position
    of more than 1.7 billion seconds, which is sent in steps of 128
    seconds.  For Open Sound Control, the origin needs to be set close to
    the time of use, for example to the beginning of the day.
+
+
+
+
+
+Kodama                     Expires 4 July 2027                 [Page 13]
+
+Internet-Draft               ta-lslt Bridges               December 2026
+
 
    An argument of 0 with start, stop, or continue, as sent when a button
    is released, is ignored.
@@ -720,16 +769,6 @@ Internet-Draft               ta-lslt Bridges               December 2026
    Control, can change the timelines that it serves.  It SHOULD accept
    messages only from the configured system.
 
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 13]
-
-Internet-Draft               ta-lslt Bridges               December 2026
-
-
 11.  IANA Considerations
 
    This document requests no action from IANA.
@@ -737,6 +776,15 @@ Internet-Draft               ta-lslt Bridges               December 2026
 12.  References
 
 12.1.  Normative References
+
+
+
+
+
+Kodama                     Expires 4 July 2027                 [Page 14]
+
+Internet-Draft               ta-lslt Bridges               December 2026
+
 
    [MIDI]     MIDI Association, "MIDI 1.0 Detailed Specification", 1996,
               <https://midi.org/midi-1-0-detailed-specification>.
@@ -778,14 +826,6 @@ Appendix A.  Change Log
       ta-lslt draft up to version 0.0.14.  Added the production of MIDI
       Clock from a timeline.
 
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 14]
-
-Internet-Draft               ta-lslt Bridges               December 2026
-
-
 Acknowledgments
 
    This document was written with the help of an AI coding assistant.
@@ -794,6 +834,14 @@ Author's Address
 
    Hideyuki Kodama
    TripArts Music
+
+
+
+Kodama                     Expires 4 July 2027                 [Page 15]
+
+Internet-Draft               ta-lslt Bridges               December 2026
+
+
    Email: tadfmac@gmail.com
 
 
@@ -837,4 +885,12 @@ Author's Address
 
 
 
-Kodama                     Expires 4 July 2027                 [Page 15]
+
+
+
+
+
+
+
+
+Kodama                     Expires 4 July 2027                 [Page 16]

@@ -2206,12 +2206,36 @@ creates a shared time base that starts at 0, and chooses a random Precedence bet
 2^63.<a href="#section-5.2-2.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-5.2-3">A device that restarts does the same and does not need to remember
-anything.<a href="#section-5.2-3" class="pilcrow">¶</a></p>
-<p id="section-5.2-4">A shared time base of 10^18 or more in magnitude, or a Precedence above
+<span id="name-a-device-joins"></span><div id="fig-join">
+<figure id="figure-1">
+          <div class="alignLeft art-text artwork" id="section-5.2-3.1">
+<pre>
+A (joined, Precedence 7)               B (just started)
+|                                      |
+|&lt;------- ANNOUNCE b1, Prec. 0 --------|  no record of A
+|                                      |
+|-------- ANNOUNCE a52, Prec. 7 ------&gt;|  with a record of b1
+|                                      |  B measures and joins:
+|                                      |  time base of A, Prec. 7
+|&lt;------- ANNOUNCE b2, Prec. 7 --------|  with a record of a52
+|  A measures                          |
+|                                      |
+|-------- TIMELINE, Prec. 7 ----------&gt;|  B now uses it
+|                                      |
+</pre>
+</div>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-a-device-joins" class="selfRef">A Device Joins</a>
+          </figcaption></figure>
+</div>
+<p id="section-5.2-4"><a href="#fig-join" class="auto internal xref">Figure 1</a> shows a device that starts near a joined one.  The letters and numbers, such as b1, stand for the sender and its Sequence Number.  Every device sends at its
+own pace, so the messages can also come in another order.  Before it has joined, B discards TIMELINE messages.<a href="#section-5.2-4" class="pilcrow">¶</a></p>
+<p id="section-5.2-5">A device that restarts does the same and does not need to remember
+anything.<a href="#section-5.2-5" class="pilcrow">¶</a></p>
+<p id="section-5.2-6">A shared time base of 10^18 or more in magnitude, or a Precedence above
 2^64 - 2^40, is impossible.  A device that finds itself with such a value <span class="bcp14">MUST</span> act as if it had
 just started, and a device <span class="bcp14">MUST</span> ignore ANNOUNCE messages with such
-values.<a href="#section-5.2-4" class="pilcrow">¶</a></p>
+values.<a href="#section-5.2-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="measure">
@@ -2244,32 +2268,53 @@ diff   = ((t2 - t1) - (t4 - t3)) / 2    local clock of B minus A
 error  = diff + Offset(B) - Offset(A)   shared time base of B minus A
 </pre><a href="#section-5.3-4" class="pilcrow">¶</a>
 </div>
-<p id="section-5.3-5">A <span class="bcp14">MUST</span> ignore the record unless its Boot Number and Sequence Number
+<span id="name-a-measurement"></span><div id="fig-measure">
+<figure id="figure-2">
+          <div class="alignLeft art-text artwork" id="section-5.3-5.1">
+<pre>
+A                                      B
+|                                      |
+t1 ------- ANNOUNCE a1 ---------------&gt;t2
+|                                      |
+|            (up to about 1 s: B sends at its own pace)
+|                                      |
+t4 &lt;------ ANNOUNCE b1 ----------------t3
+|          record: a1 arrived at t2    |
+|                                      |
+A computes total, diff, and error      |
+</pre>
+</div>
+<figcaption><a href="#figure-2" class="selfRef">Figure 2</a>:
+<a href="#name-a-measurement" class="selfRef">A Measurement</a>
+          </figcaption></figure>
+</div>
+<p id="section-5.3-6"><a href="#fig-measure" class="auto internal xref">Figure 2</a> shows where the four times are taken.  The message from B is not a reply; it is the next one that B sends anyway.  The time between t2 and t3 does not matter, because it is not part of the total.<a href="#section-5.3-6" class="pilcrow">¶</a></p>
+<p id="section-5.3-7">A <span class="bcp14">MUST</span> ignore the record unless its Boot Number and Sequence Number
 match a message that A sent on this link since its last start and
 within the last 20 seconds.  A <span class="bcp14">MUST</span> ignore an ANNOUNCE message with the
 same Boot Number and a Sequence Number that is not newer than the last
 one from that device, unless nothing was heard from that device for 3
-seconds.<a href="#section-5.3-5" class="pilcrow">¶</a></p>
-<p id="section-5.3-6">A <span class="bcp14">MUST</span> ignore a measurement whose total is negative or is not below the
-limit for that device.  The limit:<a href="#section-5.3-6" class="pilcrow">¶</a></p>
+seconds.<a href="#section-5.3-7" class="pilcrow">¶</a></p>
+<p id="section-5.3-8">A <span class="bcp14">MUST</span> ignore a measurement whose total is negative or is not below the
+limit for that device.  The limit:<a href="#section-5.3-8" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-5.3-7.1">
-            <p id="section-5.3-7.1.1">starts at 20 ms, or at twice the usual limit of the link if that is
-smaller;<a href="#section-5.3-7.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-5.3-9.1">
+            <p id="section-5.3-9.1.1">starts at 20 ms, or at twice the usual limit of the link if that is
+smaller;<a href="#section-5.3-9.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.3-7.2">
-            <p id="section-5.3-7.2.1">is doubled if no measurement was accepted from that device for 10
-seconds although records arrived; and<a href="#section-5.3-7.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-5.3-9.2">
+            <p id="section-5.3-9.2.1">is doubled if no measurement was accepted from that device for 10
+seconds although records arrived; and<a href="#section-5.3-9.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.3-7.3">
-            <p id="section-5.3-7.3.1">is multiplied by 0.9 after each accepted measurement whose total is below half
-of the limit, but does not become smaller than 2 ms.<a href="#section-5.3-7.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-5.3-9.3">
+            <p id="section-5.3-9.3.1">is multiplied by 0.9 after each accepted measurement whose total is below half
+of the limit, but does not become smaller than 2 ms.<a href="#section-5.3-9.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-5.3-8">The usual limit of a link is a moving average, over the accepted measurements of
-that link, of twice the total; how it is averaged is a local choice.<a href="#section-5.3-8" class="pilcrow">¶</a></p>
-<p id="section-5.3-9">The limit has to be able to grow, because a fixed limit would keep
-devices apart forever on a slow link.<a href="#section-5.3-9" class="pilcrow">¶</a></p>
+<p id="section-5.3-10">The usual limit of a link is a moving average, over the accepted measurements of
+that link, of twice the total; how it is averaged is a local choice.<a href="#section-5.3-10" class="pilcrow">¶</a></p>
+<p id="section-5.3-11">The limit has to be able to grow, because a fixed limit would keep
+devices apart forever on a slow link.<a href="#section-5.3-11" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="small">
@@ -2364,6 +2409,33 @@ all times in the timelines it holds, Decision Time and Start Times, so that
 the positions continue unchanged.  The only exception is that A
 remembers B and finds, as in <a href="#step" class="auto internal xref">Section 5.5</a>, that A itself has moved; then it
 <span class="bcp14">MUST NOT</span> add d.<a href="#section-5.6-4" class="pilcrow">¶</a></p>
+<span id="name-two-time-bases-meet-2"></span><div id="fig-merge">
+<figure id="figure-3">
+          <div class="alignLeft art-text artwork" id="section-5.6-5.1">
+<pre>
+A (Precedence 3)                       B (Precedence 9)
+|                                      |
+|-------- TIMELINE, Prec. 3 ----------&gt;|  ignored
+|&lt;------- TIMELINE, Prec. 9 -----------|
+|  ignored                             |
+|-------- ANNOUNCE a1, Prec. 3 -------&gt;|
+|&lt;------- ANNOUNCE b1, Prec. 9 --------|  with a record of a1
+|  A measures: 9 is higher             |
+|  takes over time base and Prec. 9    |
+|  adds d to the times of its timelines|
+|                                      |
+|-------- ANNOUNCE a2, Prec. 9 -------&gt;|  with a record of b1
+|-------- TIMELINE, Prec. 9 ----------&gt;|  used
+|&lt;------- TIMELINE, Prec. 9 -----------|
+|  used                                |
+</pre>
+</div>
+<figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
+<a href="#name-two-time-bases-meet-2" class="selfRef">Two Time Bases Meet</a>
+          </figcaption></figure>
+</div>
+<p id="section-5.6-6"><a href="#fig-merge" class="auto internal xref">Figure 3</a> shows two devices from groups that were separate.  The other devices of the group of A follow in the same way, one after another.  If both groups have
+a timeline with the same number, the order of states (<a href="#order" class="auto internal xref">Section 6.2</a>) decides.<a href="#section-5.6-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="peers">
@@ -2547,10 +2619,56 @@ long.  The choice of one device is independent of that of others.<a href="#secti
 </dd>
         <dd class="break"></dd>
 </dl>
-<p id="section-6.6-3">What a device sends does not depend on how often it has heard the same
+<span id="name-a-change-reaches-all-device"></span><div id="fig-change">
+<figure id="figure-4">
+          <div class="alignLeft art-text artwork" id="section-6.6-3.1">
+<pre>
+  ms   A                      B                      C
+       |                      |                      |
+   0   |------ TIMELINE -----&gt;|                      |
+  20   |&lt;----- TIMELINE ------|------ TIMELINE -----&gt;|
+  30   |------ TIMELINE -----&gt;|                      |
+  45   |                      |&lt;----- TIMELINE ------|
+  60   |------ TIMELINE -----&gt;|                      |
+ 120   |&lt;----- TIMELINE ------|------ TIMELINE -----&gt;|
+ 145   |                      |&lt;----- TIMELINE ------|
+       |                      |                      |
+ 500   *                      *                      *
+       the next segment takes effect in all devices
+</pre>
+</div>
+<figcaption><a href="#figure-4" class="selfRef">Figure 4</a>:
+<a href="#name-a-change-reaches-all-device" class="selfRef">A Change Reaches All Devices</a>
+          </figcaption></figure>
+</div>
+<p id="section-6.6-4"><a href="#fig-change" class="auto internal xref">Figure 4</a> shows an example in which A changes a timeline and C cannot hear A.  The Start Time of the next segment is 500 ms ahead.  A sends the state three times; B and C each pass it on twice, at random times.
+Copies of a state that a device already holds cause nothing further.<a href="#section-6.6-4" class="pilcrow">¶</a></p>
+<span id="name-a-device-returns"></span><div id="fig-return">
+<figure id="figure-5">
+          <div class="alignLeft art-text artwork" id="section-6.6-5.1">
+<pre>
+A (holds the newer state S2)           C (still holds S1)
+|                                      |
+|&lt;------- TIMELINE, S1 ----------------|  regular sending
+|                                      |
+|  waits 3 to 100 ms                   |
+|-------- TIMELINE, S2 ---------------&gt;|  S2 replaces S1
+|                                      |
+|&lt;------- TIMELINE, S2 ----------------|  C passes it on
+|&lt;------- TIMELINE, S2 ----------------|  and once more
+|                                      |
+</pre>
+</div>
+<figcaption><a href="#figure-5" class="selfRef">Figure 5</a>:
+<a href="#name-a-device-returns" class="selfRef">A Device Returns</a>
+          </figcaption></figure>
+</div>
+<p id="section-6.6-6"><a href="#fig-return" class="auto internal xref">Figure 5</a> shows a device C that was out of contact while the timeline was changed, and that has the same Precedence as A.  If A sends first, C has the newer state even earlier.  From S2, C calculates the present position,
+also when the change has already taken effect.<a href="#section-6.6-6" class="pilcrow">¶</a></p>
+<p id="section-6.6-7">What a device sends does not depend on how often it has heard the same
 state from others.  The random times keep devices from sending together, as in
 <span>[<a href="#RFC5148" class="cite xref">RFC5148</a>]</span>.  The regular traffic of a device is about two messages per second on each link,
-however many timelines there are.<a href="#section-6.6-3" class="pilcrow">¶</a></p>
+however many timelines there are.<a href="#section-6.6-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="forget">
@@ -3233,7 +3351,7 @@ change.<a href="#appendix-B-2.7.1" class="pilcrow">¶</a></p>
           <p id="appendix-C-2.1.1">0.0.15 (2026-12-31): moved the connection to systems that do not use ta-lslt to a separate document.  <a href="#bridges" class="auto internal xref">Section 9</a> now only
 states what such a bridge is to the group.  The messages are unchanged.
 Corrected the System Exclusive message in <a href="#examples" class="auto internal xref">Appendix A</a>, which still had the old Organization.  Stated the sign of the difference when a time base is taken over,
-and that the regular interval applies to each link.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
+and that the regular interval applies to each link.  Added figures that show the order of messages.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-C-2.2">
           <p id="appendix-C-2.2.1">0.0.14 (2026-12-30): the Organization is now the Company ID EA:2D:31 instead of the provisional 32:22:E5, so

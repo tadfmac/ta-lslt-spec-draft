@@ -263,6 +263,25 @@ behind by the lost messages, and further behind with each loss, until the next S
 
 If no messages arrive at all, the timeline goes on, because this source tells when it stops.
 
+~~~
+Source                 Converter                  Group
+|                      |                          |
+|--- F8, F8, ... ----->|  stopped: speed only     |
+|--- FA -------------->|                          |
+|--- F8 (n = 0) ------>|  first observation       |
+|                      |--- TIMELINE, case 1 ---->|  Run + 1
+|--- F8 (n = 1) ------>|                          |
+|--- F8 (n = 2) ------>|                          |
+|       ...            |--- TIMELINE, case 4 ---->|  again and again
+|--- FC -------------->|                          |
+|                      |--- TIMELINE, case 5 ---->|  Rate 0
+|                      |                          |
+~~~
+{: #fig-source-clock title="Following MIDI Clock"}
+
+{{fig-source-clock}} shows a source that sends Timing Clock also while it is stopped, so its speed is already known at the start.  Otherwise, the first change has to wait until there are 6 intervals.
+The cases are those of {{tab-source}}.
+
 # An NTP Server as a Source {#source-ntp}
 
 The timeline has Unit 1.  Its position is the time of day in microseconds since 1970-01-01 00:00 UTC, without leap seconds, minus an origin that
@@ -331,6 +350,24 @@ MIDI Clock:
 Open Sound Control {{OSC}}:
 : The addresses in {{tab-osc}}, where n is the Timeline Number.  Times and positions are in seconds, and all
   numbers are floating-point numbers (f) except where i is given.
+
+~~~
+Timeline                 Converter              Other system
+                         |                      |
+starts from position 0   |--- FA -------------->|
+position 0               |--- F8 -------------->|
+position 1000000 / 24    |--- F8 -------------->|
+                         |       ...            |
+stops                    |--- FC -------------->|
+                         |                      |
+goes on from there       |--- F2 (position) --->|
+                         |--- FB -------------->|
+next sixteenth note      |--- F8 -------------->|
+                         |       ...            |
+~~~
+{: #fig-sink-clock title="Sending MIDI Clock"}
+
+{{fig-sink-clock}} shows the order of the MIDI Clock messages.
 
 For Open Sound Control, only timelines with Unit 1 are converted.  A rate of 1 is normal speed, that is, the Rate field divided by 65536.
 

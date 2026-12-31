@@ -506,6 +506,25 @@ sending ANNOUNCE messages with Precedence 0.
   creates a shared time base that starts at 0, and chooses a random Precedence between 1 and
   2^63.
 
+~~~
+A (joined, Precedence 7)               B (just started)
+|                                      |
+|<------- ANNOUNCE b1, Prec. 0 --------|  no record of A
+|                                      |
+|-------- ANNOUNCE a52, Prec. 7 ------>|  with a record of b1
+|                                      |  B measures and joins:
+|                                      |  time base of A, Prec. 7
+|<------- ANNOUNCE b2, Prec. 7 --------|  with a record of a52
+|  A measures                          |
+|                                      |
+|-------- TIMELINE, Prec. 7 ---------->|  B now uses it
+|                                      |
+~~~
+{: #fig-join title="A Device Joins"}
+
+{{fig-join}} shows a device that starts near a joined one.  The letters and numbers, such as b1, stand for the sender and its Sequence Number.  Every device sends at its
+own pace, so the messages can also come in another order.  Before it has joined, B discards TIMELINE messages.
+
 A device that restarts does the same and does not need to remember
 anything.
 
@@ -532,6 +551,22 @@ total  = (t2 - t1) + (t4 - t3)
 diff   = ((t2 - t1) - (t4 - t3)) / 2    local clock of B minus A
 error  = diff + Offset(B) - Offset(A)   shared time base of B minus A
 ~~~
+
+~~~
+A                                      B
+|                                      |
+t1 ------- ANNOUNCE a1 --------------->t2
+|                                      |
+|            (up to about 1 s: B sends at its own pace)
+|                                      |
+t4 <------ ANNOUNCE b1 ----------------t3
+|          record: a1 arrived at t2    |
+|                                      |
+A computes total, diff, and error      |
+~~~
+{: #fig-measure title="A Measurement"}
+
+{{fig-measure}} shows where the four times are taken.  The message from B is not a reply; it is the next one that B sends anyway.  The time between t2 and t3 does not matter, because it is not part of the total.
 
 A MUST ignore the record unless its Boot Number and Sequence Number
 match a message that A sent on this link since its last start and
@@ -632,6 +667,28 @@ all times in the timelines it holds, Decision Time and Start Times, so that
 the positions continue unchanged.  The only exception is that A
 remembers B and finds, as in {{step}}, that A itself has moved; then it
 MUST NOT add d.
+
+~~~
+A (Precedence 3)                       B (Precedence 9)
+|                                      |
+|-------- TIMELINE, Prec. 3 ---------->|  ignored
+|<------- TIMELINE, Prec. 9 -----------|
+|  ignored                             |
+|-------- ANNOUNCE a1, Prec. 3 ------->|
+|<------- ANNOUNCE b1, Prec. 9 --------|  with a record of a1
+|  A measures: 9 is higher             |
+|  takes over time base and Prec. 9    |
+|  adds d to the times of its timelines|
+|                                      |
+|-------- ANNOUNCE a2, Prec. 9 ------->|  with a record of b1
+|-------- TIMELINE, Prec. 9 ---------->|  used
+|<------- TIMELINE, Prec. 9 -----------|
+|  used                                |
+~~~
+{: #fig-merge title="Two Time Bases Meet"}
+
+{{fig-merge}} shows two devices from groups that were separate.  The other devices of the group of A follow in the same way, one after another.  If both groups have
+a timeline with the same number, the order of states ({{order}}) decides.
 
 ## Remembering Other Devices {#peers}
 
@@ -753,6 +810,42 @@ At other times:
 : The device sends one of the states it holds every 0.4 to 0.6 seconds.
   It chooses at random, and prefers those that it has not sent for
   long.  The choice of one device is independent of that of others.
+
+~~~
+  ms   A                      B                      C
+       |                      |                      |
+   0   |------ TIMELINE ----->|                      |
+  20   |<----- TIMELINE ------|------ TIMELINE ----->|
+  30   |------ TIMELINE ----->|                      |
+  45   |                      |<----- TIMELINE ------|
+  60   |------ TIMELINE ----->|                      |
+ 120   |<----- TIMELINE ------|------ TIMELINE ----->|
+ 145   |                      |<----- TIMELINE ------|
+       |                      |                      |
+ 500   *                      *                      *
+       the next segment takes effect in all devices
+~~~
+{: #fig-change title="A Change Reaches All Devices"}
+
+{{fig-change}} shows an example in which A changes a timeline and C cannot hear A.  The Start Time of the next segment is 500 ms ahead.  A sends the state three times; B and C each pass it on twice, at random times.
+Copies of a state that a device already holds cause nothing further.
+
+~~~
+A (holds the newer state S2)           C (still holds S1)
+|                                      |
+|<------- TIMELINE, S1 ----------------|  regular sending
+|                                      |
+|  waits 3 to 100 ms                   |
+|-------- TIMELINE, S2 --------------->|  S2 replaces S1
+|                                      |
+|<------- TIMELINE, S2 ----------------|  C passes it on
+|<------- TIMELINE, S2 ----------------|  and once more
+|                                      |
+~~~
+{: #fig-return title="A Device Returns"}
+
+{{fig-return}} shows a device C that was out of contact while the timeline was changed, and that has the same Precedence as A.  If A sends first, C has the newer state even earlier.  From S2, C calculates the present position,
+also when the change has already taken effect.
 
 What a device sends does not depend on how often it has heard the same
 state from others.  The random times keep devices from sending together, as in
@@ -1106,7 +1199,7 @@ f0 7d 6c 74 01 6a 2d 31  02 01 02 02 00 01 62 65
 * 0.0.15 (2026-12-31): moved the connection to systems that do not use ta-lslt to a separate document.  {{bridges}} now only
   states what such a bridge is to the group.  The messages are unchanged.
   Corrected the System Exclusive message in {{examples}}, which still had the old Organization.  Stated the sign of the difference when a time base is taken over,
-  and that the regular interval applies to each link.
+  and that the regular interval applies to each link.  Added figures that show the order of messages.
 * 0.0.14 (2026-12-30): the Organization is now the Company ID EA:2D:31 instead of the provisional 32:22:E5, so
   messages do not interoperate with 0.0.13 and earlier.  Nothing else changes.
 * 0.0.13 (2026-12-30): clarified the text after a review.  The learning of the oscillator's rate is given as a formula, the
