@@ -139,7 +139,7 @@ Internet-Draft               ta-lslt Bridges               December 2026
    A converter has one of two directions.  With a source, for example a
    device that sends MIDI Clock, a timeline follows the other system
    (Section 3).  With a sink, for example a program that shows the
-   position, the other system follows a timeline (Section 8).  A
+   elapsed time, the other system follows a timeline (Section 8).  A
    converter uses only the interface in Section 7 of [TALSLT].  The
    timeline that it uses is configured.
 

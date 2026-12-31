@@ -86,7 +86,7 @@ Relay:
 : A device or program between a source and a bridge that passes the messages of the source on, but is not a device of the group ({{source-relay}}).
 
 A converter has one of two directions.  With a source, for example a device that sends MIDI Clock, a
-timeline follows the other system ({{source}}).  With a sink, for example a program that shows the position, the other
+timeline follows the other system ({{source}}).  With a sink, for example a program that shows the elapsed time, the other
 system follows a timeline ({{sink}}).  A converter uses only the interface in Section 7 of {{TALSLT}}.
 The timeline that it uses is configured.
 

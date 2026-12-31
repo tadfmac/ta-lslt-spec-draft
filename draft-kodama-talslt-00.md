@@ -148,7 +148,7 @@ serial lines and MIDI connections between two devices, and over simple radio sys
 # Introduction
 
 Devices that play sound, light, images, or movement together need to
-agree on where in the performance they are.  Within one kind of network there are good
+agree on how far the performance has progressed.  Within one kind of network there are good
 solutions for this: many of them exist for IP networks, some for particular radio
 systems.  In practice, however, the devices of one performance
 are often connected in different ways: software on computers in an IP network, a device on
@@ -168,10 +168,11 @@ that all others can be expected to reach, and any connection between them can fa
 The protocol handles three things only:
 
 * agreeing on the current time,
-* agreeing on the current position of each timeline, and
+* agreeing on how far each timeline has progressed, its position, and
 * agreeing on a change that will happen at a stated time.
 
-What a position means, and what a device does when a position is
+In this document, a position is never a place in space.  It is a point on a timeline, for example an
+elapsed time or a number of musical beats.  What a position means, and what a device does when a position is
 reached, is up to the application.  The protocol carries no audio,
 video, lighting levels, or device control.
 
@@ -290,6 +291,10 @@ Group:
 Link:
 : One attachment of a device to a lower layer.  A device can have more
   than one.
+
+Position:
+: A number that tells how far a timeline has progressed, counted in time, in musical beats, or in a unit defined by the
+  application.  It is not a place in space.
 
 Timeline:
 : A position that depends on the shared time base, identified by a Timeline

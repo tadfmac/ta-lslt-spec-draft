@@ -128,7 +128,7 @@ Internet-Draft                   ta-lslt                   December 2026
 1.  Introduction
 
    Devices that play sound, light, images, or movement together need to
-   agree on where in the performance they are.  Within one kind of
+   agree on how far the performance has progressed.  Within one kind of
    network there are good solutions for this: many of them exist for IP
    networks, some for particular radio systems.  In practice, however,
    the devices of one performance are often connected in different ways:
@@ -152,16 +152,16 @@ Internet-Draft                   ta-lslt                   December 2026
 
    *  agreeing on the current time,
 
-   *  agreeing on the current position of each timeline, and
+   *  agreeing on how far each timeline has progressed, its position,
+      and
 
    *  agreeing on a change that will happen at a stated time.
 
-   What a position means, and what a device does when a position is
-   reached, is up to the application.  The protocol carries no audio,
-   video, lighting levels, or device control.
-
-
-
+   In this document, a position is never a place in space.  It is a
+   point on a timeline, for example an elapsed time or a number of
+   musical beats.  What a position means, and what a device does when a
+   position is reached, is up to the application.  The protocol carries
+   no audio, video, lighting levels, or device control.
 
 
 
@@ -322,14 +322,14 @@ Internet-Draft                   ta-lslt                   December 2026
    Link:  One attachment of a device to a lower layer.  A device can
       have more than one.
 
+   Position:  A number that tells how far a timeline has progressed,
+      counted in time, in musical beats, or in a unit defined by the
+      application.  It is not a place in space.
+
    Timeline:  A position that depends on the shared time base,
       identified by a Timeline Number.
 
    Segment:  A start time, the position at that time, and a rate.
-
-   Following:  A device follows a timeline when its application has
-      asked for it.
-
 
 
 
@@ -337,6 +337,9 @@ Kodama                     Expires 4 July 2027                  [Page 6]
 
 Internet-Draft                   ta-lslt                   December 2026
 
+
+   Following:  A device follows a timeline when its application has
+      asked for it.
 
    Bridge:  A device that connects its group with another link or with
       another system (Section 9).
@@ -383,9 +386,6 @@ Internet-Draft                   ta-lslt                   December 2026
      +--------+------+----------------------------------------------+
      | 4      | 1    | Version: 0x01                                |
      +--------+------+----------------------------------------------+
-     | 5      | 1    | Type: 1 = ANNOUNCE, 2 = TIMELINE             |
-     +--------+------+----------------------------------------------+
-     | 6      | 1    | Flags                                        |
 
 
 
@@ -394,6 +394,9 @@ Kodama                     Expires 4 July 2027                  [Page 7]
 Internet-Draft                   ta-lslt                   December 2026
 
 
+     | 5      | 1    | Type: 1 = ANNOUNCE, 2 = TIMELINE             |
+     +--------+------+----------------------------------------------+
+     | 6      | 1    | Flags                                        |
      +--------+------+----------------------------------------------+
      | 7      | 1    | Synchronization Method: 1 = the method of    |
      |        |      | Section 5                                    |
@@ -439,9 +442,6 @@ Internet-Draft                   ta-lslt                   December 2026
      | 32     | 8    | Device Number                                 |
      +--------+------+-----------------------------------------------+
      | 40     | 4    | Boot Number                                   |
-     +--------+------+-----------------------------------------------+
-     | 44     | 4    | Sequence Number                               |
-     +--------+------+-----------------------------------------------+
 
 
 
@@ -450,6 +450,9 @@ Kodama                     Expires 4 July 2027                  [Page 8]
 Internet-Draft                   ta-lslt                   December 2026
 
 
+     +--------+------+-----------------------------------------------+
+     | 44     | 4    | Sequence Number                               |
+     +--------+------+-----------------------------------------------+
      | 48     | 1    | Record Count n                                |
      +--------+------+-----------------------------------------------+
      | 49     | 3    | Reserved                                      |
@@ -494,9 +497,6 @@ Internet-Draft                   ta-lslt                   December 2026
    contents.  This version defines no options.  Type 1 is reserved.  A
    receiver MUST skip options that it does not know, and MUST discard
    the message if an option extends beyond its end.
-
-
-
 
 
 
