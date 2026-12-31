@@ -25,6 +25,8 @@ normative:
     author:
       - name: Hideyuki Kodama
     date: 2026-12
+    seriesinfo:
+      Version: "0.0.15"
     target: https://tadfmac.github.io/ta-lslt-spec-draft/
   RFC5905:
   OSC:
@@ -56,8 +58,8 @@ produced from a timeline.  The ta-lslt protocol itself is not changed.
 # Introduction
 
 ta-lslt {{TALSLT}} defines how the devices of a group share timelines.  It leaves
-open how a timeline is connected to other systems.  To the group, a device that makes such a connection, a bridge, is a
-device like any other.
+open how a timeline is connected to other systems.  To the group, a device that makes such a connection is a
+device like any other.  In this document, "bridge" always means a bridge of this kind, not one between two links.
 
 This document describes this connection for some common systems: MIDI Time Code and MIDI Clock {{MIDI}}, NTP {{RFC5905}}, and Open Sound Control {{OSC}}.  A bridge that connects one of them as described here behaves
 predictably, and bridges, sources, and relays of different makers work together.
@@ -137,7 +139,7 @@ mean point of the observations.
 
 Observations SHOULD be thinned out to one per 100 ms: the one that arrived with the least delay, that is, with the greatest value of p - v * t.
 
-An observation that differs from the line through the earlier ones by more than the limit J is not used.  If this happens three times in a
+An observation is not used if its position differs from the line through the earlier ones by more than J * v, where J is the limit in {{tab-source-constants}}.  If this happens three times in a
 row, the source has jumped or changed its speed: all earlier observations are discarded, and the line begins anew with the third one.
 
 To change the timeline, the converter chooses a Start Time Ts which is the lead time L after the present.  Let
@@ -164,6 +166,7 @@ change, but at least 1 second.  Case 4 is not used while a next segment is waiti
 (Section 6.3 of {{TALSLT}}) and the timeline would not be at X.  The Rate SHOULD NOT differ from that of the source by more than 5 percent.
 If the local clock and the shared time base run at different speeds, v is converted to the shared time base.
 
+MIDI Clock tells when the source starts ({{source-clock}}).  MIDI Time Code and NTP do not: there, the source starts with the first observation that is made while it is not running.
 When the source starts, all earlier observations are discarded.  Cases 1, 2, 3, and 5 are handled at once, but after a change, case 1, 2, or 3 is used again only 0.25 seconds later.  A start of the source does not wait for this.  X takes a next
 segment into account that is waiting to take effect.  For case 4, the converter makes one change per interval T, even if there is no difference, so that other
 bridges can see that it is working.  After a start or a jump, the first intervals are shorter: 0.25, 0.5, 1, 2, and 4 seconds, and
@@ -213,6 +216,9 @@ microseconds is N * 1000000 / F, where F is the number of frames per second:
 {: #tab-mtc title="Types of MIDI Time Code"}
 
 Time code begins again after 24 hours.  The position then jumps back to 0.
+
+Time code that is used with 23.976 or 29.97 frames per second without dropped frames arrives as type 0 or 3.  The position is then what the time code shows, which
+differs from the time that has passed by 0.1 percent, or 3.6 seconds per hour.
 
 Quarter Frame (F1 and one octet):
 : Bits 4 to 6 of the octet are the piece number, bits 0 to 3 a part of the time code.  Pieces 0 and 1 are the low and high four bits of f, 2 and 3 of s, 4 and 5 of m,
@@ -283,7 +289,7 @@ source that is connected by MIDI can send the following System Exclusive message
 
 | Octets | Meaning |
 |---|---|
-| F0 7D 6C 63 | System Exclusive, identifier as in Section 8.3 of {{TALSLT}}, "lc" for converters |
+| F0 7D 6C 63 | System Exclusive, identifier as in Section 8.3 of {{TALSLT}} (non-commercial use only), "lc" for converters |
 | 01 | Delay of the source |
 | d0 d1 d2 | D in microseconds = d0 + 128 * d1 + 16384 * d2, each 0 to 127 |
 | F7 | end |
@@ -303,13 +309,15 @@ group.  A bridge ignores messages that begin with F0 7D 6C 63 and continue in an
 
 A converter for a sink reads the timeline and tells the other system.  With MIDI Time Code and Open Sound Control, if it is known how long the other system takes until its
 output is seen or heard, the converter tells everything ahead of time by this latency: it uses the position at the present time plus the
-latency.  Like D, the latency is a fixed value.
+latency.  Like D, the latency is a fixed value.  MIDI Clock is not sent ahead of time in this version.
+
+A converter MUST NOT send MIDI Time Code or MIDI Clock to a source that the same timeline follows, because the two would then follow each other.
 
 A pending next segment is known before it takes effect.  Where the other system can use this, the converter SHOULD announce it, because a system
 that is told only at the moment of the change is always late.
 
 MIDI Time Code:
-: Only for Unit 1.  While the Rate is positive, the converter sends the Quarter Frame messages, each at the time at which the position reaches
+: Only for Unit 1.  The type in {{tab-mtc}} is configured.  A position of 24 hours or more is sent as the remainder after division by 24 hours.  While the Rate is positive, the converter sends the Quarter Frame messages, each at the time at which the position reaches
   it, beginning with piece 0 of a time code with an even frame number.  When the timeline starts, stops, or jumps, it sends one
   Full Message.  Before position 0, nothing is sent.
 
@@ -317,8 +325,8 @@ MIDI Clock:
 : Only for Unit 2.  While the Rate is positive, the converter sends a Timing Clock (F8) each time the position reaches a multiple of 1000000 / 24, so
   a change of the tempo needs no message of its own.  When the timeline starts from position 0, Start (FA) comes before the first one.  When it goes on from another position,
   the converter sends Song Position Pointer (F2) with the next sixteenth note, that is, the next multiple of 250000, and Continue (FB), and the Timing Clock messages begin
-  at that note.  When the timeline stops or jumps, it sends Stop (FC); after a jump, it goes on as from another position.  Before position 0, nothing is sent.  Song Position Pointer counts up to 16383 sixteenth notes and then begins again at 0.
-  A converter MUST NOT send MIDI Clock to a source that the same timeline follows, because the two would then follow each other.
+  at that note.  When the timeline stops or jumps, it sends Stop (FC); after a jump, it goes on as from another position.  Before position 0, nothing is sent.  While the timeline is stopped, no Timing Clock
+  is sent, because its state then contains no tempo.  Song Position Pointer counts up to 16383 sixteenth notes and then begins again at 0.
 
 Open Sound Control {{OSC}}:
 : The addresses in {{tab-osc}}, where n is the Timeline Number.  Times and positions are in seconds, and all
@@ -331,10 +339,17 @@ For Open Sound Control, only timelines with Unit 1 are converted.  A rate of 1 i
 | /lslt/n/position | f | position, many times per second |
 | /lslt/n/state | i f i | running (1 or 0), rate, Run; after a change, and once per second |
 | /lslt/n/next | f f f | an agreed change: time until then, position and rate from then on |
-| /lslt/n/start, /stop, /continue | none | to the converter: change the timeline |
+| /lslt/n/start | none | to the converter: run from position 0 at a rate of 1; Run + 1 |
+| /lslt/n/stop | none | to the converter: stop at the present position |
+| /lslt/n/continue | none | to the converter: run from the present position at a rate of 1 |
 | /lslt/n/locate | f | to the converter: go to this position |
 | /lslt/latency | f | to the converter: the latency of the program |
 {: #tab-osc title="Open Sound Control"}
+
+The transport, for example UDP, and the addresses and ports are configured.
+
+These numbers have 32 bits.  A large position is therefore coarse: in steps of about 0.25 ms after 1 hour and 8 ms after 24 hours.  A timeline that follows an NTP server
+with the origin 0 has a position of more than 1.7 billion seconds, which is sent in steps of 128 seconds.  For Open Sound Control, the origin needs to be set close to the time of use, for example to the beginning of the day.
 
 An argument of 0 with start, stop, or continue, as sent when a button is released, is ignored.
 

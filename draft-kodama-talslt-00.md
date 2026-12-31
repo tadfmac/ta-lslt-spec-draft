@@ -22,6 +22,20 @@ author:
 normative:
   RFC768:
   RFC1112:
+  COBS:
+    title: "Consistent Overhead Byte Stuffing"
+    author:
+      - name: S. Cheshire
+      - name: M. Baker
+    date: 1999
+    seriesinfo:
+      "IEEE/ACM": "Transactions on Networking, vol. 7, no. 2, pp. 159-172"
+  MIDI:
+    title: "MIDI 1.0 Detailed Specification"
+    author:
+      org: MIDI Association
+    date: 1996
+    target: https://midi.org/midi-1-0-detailed-specification
 
 informative:
   RFC5905:
@@ -47,8 +61,6 @@ informative:
     author:
       - name: Hideyuki Kodama
     date: 2026-12
-    seriesinfo:
-      "Work in Progress": "draft-kodama-talslt-bridge-00"
     target: https://tadfmac.github.io/ta-lslt-spec-draft/
   IEEE1588:
     title: "IEEE Standard for a Precision Clock Synchronization Protocol for Networked Measurement and Control Systems"
@@ -102,25 +114,11 @@ informative:
     seriesinfo:
       "Linux Audio Conference": "2018"
     target: https://lac.linuxaudio.org/2018/pdf/42-paper.pdf
-  MIDI:
-    title: "MIDI 1.0 Detailed Specification"
-    author:
-      org: MIDI Association
-    date: 1996
-    target: https://midi.org/midi-1-0-detailed-specification
   ESPNOW:
     title: "ESP-NOW"
     author:
       org: Espressif Systems
     target: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html
-  COBS:
-    title: "Consistent Overhead Byte Stuffing"
-    author:
-      - name: S. Cheshire
-      - name: M. Baker
-    date: 1999
-    seriesinfo:
-      "IEEE/ACM": "Transactions on Networking, vol. 7, no. 2, pp. 159-172"
   FTSP:
     title: "The Flooding Time Synchronization Protocol"
     author:
@@ -241,7 +239,7 @@ connects different kinds of local networks, needs no leader, and does not depend
   method of synchronization without requests and responses, and
   no dependence on IP.
 * The generalized PTP of {{IEEE802.1AS}} passes a clock across different media, such as
-  Ethernet and Wi-Fi.  It requires support for it in every bridge on the way, and
+  Ethernet and Wi-Fi.  It requires support for it in every network bridge on the way, and
   one device, the grandmaster, provides the time.  It does not describe timelines.
 * NTP {{RFC5905}} and PTP {{IEEE1588}} synchronize clocks.  They do not
   describe timelines.  Synchronization Method 1 uses the calculation of NTP; as in
@@ -376,7 +374,7 @@ own, or if the message is too short for its contents.
 | 48 | 1 | Record Count n |
 | 49 | 3 | Reserved |
 | 52 | 8 | Send Time: local clock of the sender, see {{sending}} |
-| 60 | 8 | Offset (signed): shared time base minus local clock of the sender |
+| 60 | 8 | Offset (signed): shared time base minus local clock of the sender; 0 if it has not joined |
 | 68 | 24 n | Records |
 | 68 + 24 n | | Options |
 {: #tab-announce title="ANNOUNCE"}
@@ -624,7 +622,7 @@ This does not depend on which time base is ahead.  The Precedence is a property 
 network or a group.  Devices of one group therefore use each other's ANNOUNCE messages whatever
 their Precedence is.  TIMELINE messages are used only at the same Precedence ({{tl-rx}}).
 
-When A takes over another time base that differs from its own by d, it MUST add d to
+When A takes over another time base, let d be that time base minus its own.  It MUST add d to
 all times in the timelines it holds, Decision Time and Start Times, so that
 the positions continue unchanged.  The only exception is that A
 remembers B and finds, as in {{step}}, that A itself has moved; then it
@@ -753,7 +751,7 @@ At other times:
 
 What a device sends does not depend on how often it has heard the same
 state from others.  The random times keep devices from sending together, as in
-{{RFC5148}}.  The regular traffic of a device is about two messages per second,
+{{RFC5148}}.  The regular traffic of a device is about two messages per second on each link,
 however many timelines there are.
 
 ## Forgetting {#forget}
@@ -878,6 +876,9 @@ within a System Exclusive message and do not end it.
 The Receive Time is the arrival of the first octet.  If the
 operating system states the time of arrival, a device uses that time.
 
+At 31250 bits per second, as on MIDI cables with 5-pin connectors, a TIMELINE message with 131 octets takes about 42 ms, and other messages have to wait for it.
+Such a connection is better not shared with a performance.  The identifier 0x7D is for non-commercial use and is not suitable for products ({{open}}).
+
 This use has no relation to MIDI Clock or MIDI Time Code.  Those tell a
 receiver a tempo or a position, but not when they were sent, and they work in one direction.  A
 bridge can convert them ({{bridges}}).
@@ -940,7 +941,7 @@ change.
 | Repetition after a change | 3 times, 30 ms apart |
 | Devices remembered as aligned | 64 |
 | Times a newer state is passed on | 2 |
-| Regular interval of TIMELINE, per device | 0.4 to 0.6 s |
+| Regular interval of TIMELINE, per device and link | 0.4 to 0.6 s |
 | Acceptance of Send Time | 3 ms ahead to 1 s behind |
 | Acceptance of Decision Time | up to 5 s ahead |
 | Forgetting | 600 s |
@@ -1066,15 +1067,15 @@ ea 2d 31 02 01 02 02 01  62 65 6e 63 68 2d 30 31
 The same TIMELINE message as a System Exclusive message, as defined in {{over-midi}} (131 octets):
 
 ~~~
-f0 7d 6c 74 04 32 22 65  02 01 02 02 00 01 62 65
+f0 7d 6c 74 01 6a 2d 31  02 01 02 02 00 01 62 65
 6e 63 68 2d 00 30 31 00  00 00 00 00 50 00 00 00
 08 11 19 22 0a 2a 33 3b  01 00 00 00 08 00 00 16
 63 60 00 00 00 00 01 00  00 00 01 00 20 00 00 00
 00 16 63 60 00 00 00 00  00 00 00 00 01 21 01 00
 00 00 00 00 10 00 00 00  16 63 60 00 00 00 00 00
 00 00 00 00 00 00 00 00  00 00 00 00 18 00 00 1e
-04 00 00 00 00 00 00 00  00 00 00 00 18 01 00 00
-14 77 f7
+04 00 00 00 00 00 00 00  00 00 00 00 08 01 00 00
+1f 2b f7
 ~~~
 
 # Open Issues {#open}
@@ -1099,6 +1100,8 @@ f0 7d 6c 74 04 32 22 65  02 01 02 02 00 01 62 65
 
 * 0.0.15 (2026-12-31): moved the connection to systems that do not use ta-lslt to a separate document.  {{bridges}} now only
   states what such a bridge is to the group.  The messages are unchanged.
+  Corrected the System Exclusive message in {{examples}}, which still had the old Organization.  Stated the sign of the difference when a time base is taken over,
+  and that the regular interval applies to each link.
 * 0.0.14 (2026-12-30): the Organization is now the Company ID EA:2D:31 instead of the provisional 32:22:E5, so
   messages do not interoperate with 0.0.13 and earlier.  Nothing else changes.
 * 0.0.13 (2026-12-30): clarified the text after a review.  The learning of the oscillator's rate is given as a formula, the
