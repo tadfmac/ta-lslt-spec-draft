@@ -681,7 +681,7 @@ ta-lslt を、非常停止や可動機械のロック解除など、人の安全
 - **[RFC7942]** Sheffer, Y. and A. Farrel, "Improving Awareness of Running Code: The Implementation Status Section", BCP 205, RFC 7942, DOI 10.17487/RFC7942, July 2016, <https://www.rfc-editor.org/rfc/rfc7942>.
 - **[RFC8085]** Eggert, L., Fairhurst, G., and G. Shepherd, "UDP Usage Guidelines", BCP 145, RFC 8085, DOI 10.17487/RFC8085, March 2017, <https://www.rfc-editor.org/rfc/rfc8085>.
 - **[RFC9119]** Perkins, C., McBride, M., Stanley, D., Kumari, W., and JC. Zúñiga, "Multicast Considerations over IEEE 802 Wireless Media", RFC 9119, DOI 10.17487/RFC9119, October 2021, <https://www.rfc-editor.org/rfc/rfc9119>.
-- **[TALINK]** Kodama, H., "ta-link: A Low-Latency Connectionless Transport for Short-Range Radio Links", December 2026, <https://tadfmac.github.io/ta-link-spec-draft/>.
+- **[TALINK]** Kodama, H., "ta-link: A Low-Latency Connectionless Transport for Short-Range Radio Links", Work in Progress, Internet-Draft, draft-kodama-talink-00, 31 December 2026, <https://datatracker.ietf.org/doc/html/draft-kodama-talink-00>.
 - **[TIMING]** W3C Multi-Device Timing Community Group, "Timing Object", December 2024, <https://www.w3.org/community/reports/webtiming/CG-FINAL-timingobject-20241203/>.
 
 ## 付録 A. メッセージの例

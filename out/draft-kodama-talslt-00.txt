@@ -1753,8 +1753,10 @@ Internet-Draft                   ta-lslt                   December 2026
               <https://www.rfc-editor.org/rfc/rfc9119>.
 
    [TALINK]   Kodama, H., "ta-link: A Low-Latency Connectionless
-              Transport for Short-Range Radio Links", December 2026,
-              <https://tadfmac.github.io/ta-link-spec-draft/>.
+              Transport for Short-Range Radio Links", Work in Progress,
+              Internet-Draft, draft-kodama-talink-00, 31 December 2026,
+              <https://datatracker.ietf.org/doc/html/draft-kodama-
+              talink-00>.
 
    [TIMING]   W3C Multi-Device Timing Community Group, "Timing Object",
               December 2024,
@@ -1784,8 +1786,6 @@ Appendix A.  Example Messages
    00 00 00 00 00 00 00 00  00 00 00 00 00 1e 84 80
    00 00 00 00 00 00 00 00  00 01 00 00
 
-   The same TIMELINE message as a System Exclusive message, as defined
-   in Section 8.3 (131 octets):
 
 
 
@@ -1793,6 +1793,9 @@ Kodama                     Expires 4 July 2027                 [Page 32]
 
 Internet-Draft                   ta-lslt                   December 2026
 
+
+   The same TIMELINE message as a System Exclusive message, as defined
+   in Section 8.3 (131 octets):
 
    f0 7d 6c 74 01 6a 2d 31  02 01 02 02 00 01 62 65
    6e 63 68 2d 00 30 31 00  00 00 00 00 50 00 00 00
@@ -1834,13 +1837,10 @@ Appendix C.  Change Log
 
    This section is to be removed before publishing as an RFC.
 
-   *  0.0.15 (2026-12-31): moved the connection to systems that do not
-      use ta-lslt to a separate document.  Section 9 now only states
-      what such a bridge is to the group.  The messages are unchanged.
-      Corrected the System Exclusive message in Appendix A, which still
-      had the old Organization.  Stated the sign of the difference when
-      a time base is taken over, and that the regular interval applies
-      to each link.  Added figures that show the order of messages.
+
+
+
+
 
 
 
@@ -1849,6 +1849,14 @@ Kodama                     Expires 4 July 2027                 [Page 33]
 
 Internet-Draft                   ta-lslt                   December 2026
 
+
+   *  0.0.15 (2026-12-31): moved the connection to systems that do not
+      use ta-lslt to a separate document.  Section 9 now only states
+      what such a bridge is to the group.  The messages are unchanged.
+      Corrected the System Exclusive message in Appendix A, which still
+      had the old Organization.  Stated the sign of the difference when
+      a time base is taken over, and that the regular interval applies
+      to each link.  Added figures that show the order of messages.
 
    *  0.0.14 (2026-12-30): the Organization is now the Company ID
       EA:2D:31 instead of the provisional 32:22:E5, so messages do not
@@ -1889,14 +1897,6 @@ Internet-Draft                   ta-lslt                   December 2026
 
    *  0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.
 
-   *  0.0.5 (2026-12-29): Send Time includes the usual delay of the
-      sender.
-
-   *  0.0.4 (2026-12-29): new message format.  Added the Precedence.
-      Which clock is ahead no longer matters.  A device whose own clock
-      has moved returns to the others, and the others do not follow it.
-
-   *  0.0.3 (2026-12-29): stated that accuracy is also a goal.
 
 
 
@@ -1905,6 +1905,15 @@ Kodama                     Expires 4 July 2027                 [Page 34]
 
 Internet-Draft                   ta-lslt                   December 2026
 
+
+   *  0.0.5 (2026-12-29): Send Time includes the usual delay of the
+      sender.
+
+   *  0.0.4 (2026-12-29): new message format.  Added the Precedence.
+      Which clock is ahead no longer matters.  A device whose own clock
+      has moved returns to the others, and the others do not follow it.
+
+   *  0.0.3 (2026-12-29): stated that accuracy is also a goal.
 
    *  0.0.2 (2026-12-29): new message format.  Removed the Clock Number,
       the Stage, and the Hops.  Passing on no longer depends on what
@@ -1924,15 +1933,6 @@ Author's Address
    Hideyuki Kodama
    TripArts Music
    Email: tadfmac@gmail.com
-
-
-
-
-
-
-
-
-
 
 
 

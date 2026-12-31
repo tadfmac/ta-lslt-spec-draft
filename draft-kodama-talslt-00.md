@@ -54,8 +54,10 @@ informative:
     title: "ta-link: A Low-Latency Connectionless Transport for Short-Range Radio Links"
     author:
       - name: Hideyuki Kodama
-    date: 2026-12
-    target: https://tadfmac.github.io/ta-link-spec-draft/
+    date: 2026-12-31
+    seriesinfo:
+      Internet-Draft: draft-kodama-talink-00
+    target: https://datatracker.ietf.org/doc/html/draft-kodama-talink-00
   BRIDGE:
     title: "Bridges Between ta-lslt and Other Systems"
     author:
