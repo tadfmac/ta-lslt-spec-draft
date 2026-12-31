@@ -4,13 +4,13 @@
 
 | | |
 |---|---|
-| 原文 | `draft-kodama-talslt-bridge-00.md`（英語。kramdown-rfc の原稿。これが正） |
+| 英語版（正） | [draft-kodama-talslt-bridge-00](https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-bridge-00.html) |
 | 著者 | Hideyuki Kodama（TripArts Music） |
 | 想定する位置付け | Experimental（実験的）、個人の Internet-Draft（まだ提出していない） |
-| 関連する文書 | 本体「ta-lslt：リーダーのいない、ゆるやかに同期するタイムライン」（[TALSLT]、0.0.15）。日本語訳は `draft-kodama-talslt-00.ja.md` |
+| 関連する文書 | 本体「ta-lslt：リーダーのいない、ゆるやかに同期するタイムライン」（[TALSLT]、0.0.15）。[日本語訳](https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-00.ja.html) |
 | 草案の版 | 0.0.1 |
 
-この文書は、草案の原文の日本語訳です。原文と食い違うときは、原文に従います。Internet-Draft の定型の文は訳していません。節の番号は、清書した原文（`out/draft-kodama-talslt-bridge-00.txt`）と同じです。（MUST）などは、原文が規定として書いている所に付けています（2.1 節）。
+この文書は、英語で書かれた草案の日本語訳です。英語版と食い違うときは、英語版に従います。Internet-Draft の定型の文は訳していません。節の番号は、英語版と同じです。（MUST）などは、英語版が規定として書いている所に付けています（2.1 節）。
 
 ---
 
@@ -28,7 +28,7 @@ ta-lslt [TALSLT] は、グループの機器がタイムラインを共有する
 
 ### 2.1. 要求レベルの表記
 
-原文の大文字の "MUST" などは、BCP 14 [RFC2119] [RFC8174] のとおりに解釈します。この訳では、MUST を「しなければならない」、MUST NOT を「してはいけない」、SHOULD を「するのがよい」、SHOULD NOT を「しないのがよい」、RECOMMENDED を「勧める」、MAY を「してもよい」と訳し、原文の語を（MUST）のように添えます。
+英語版の大文字の "MUST" などは、BCP 14 [RFC2119] [RFC8174] のとおりに解釈します。この訳では、MUST を「しなければならない」、MUST NOT を「してはいけない」、SHOULD を「するのがよい」、SHOULD NOT を「しないのがよい」、RECOMMENDED を「勧める」、MAY を「してもよい」と訳し、英語版の語を（MUST）のように添えます。
 
 ### 2.2. 用語
 
@@ -288,7 +288,18 @@ start、stop、continue に値 0 が付いているとき（ボタンを離し�
 
 ## 12. 参考文献
 
-原文を参照してください。
+### 12.1. 必須の参考文献（Normative）
+
+- **[MIDI]** MIDI Association, "MIDI 1.0 Detailed Specification", 1996, <https://midi.org/midi-1-0-detailed-specification>.
+- **[OSC]** Wright, M., "The Open Sound Control 1.0 Specification", March 2002, <https://opensoundcontrol.stanford.edu/spec-1_0.html>.
+- **[RFC2119]** Bradner, S., "Key words for use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119, DOI 10.17487/RFC2119, March 1997, <https://www.rfc-editor.org/rfc/rfc2119>.
+- **[RFC5905]** Mills, D., Martin, J., Ed., Burbank, J., and W. Kasch, "Network Time Protocol Version 4: Protocol and Algorithms Specification", RFC 5905, DOI 10.17487/RFC5905, June 2010, <https://www.rfc-editor.org/rfc/rfc5905>.
+- **[RFC8174]** Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174, May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
+- **[TALSLT]** Kodama, H., "ta-lslt: Loosely Synchronized Leaderless Timelines", Version 0.0.15, December 2026, <https://tadfmac.github.io/ta-lslt-spec-draft/>.
+
+### 12.2. そのほかの参考文献（Informative）
+
+- **[RFC7942]** Sheffer, Y. and A. Farrel, "Improving Awareness of Running Code: The Implementation Status Section", BCP 205, RFC 7942, DOI 10.17487/RFC7942, July 2016, <https://www.rfc-editor.org/rfc/rfc7942>.
 
 ## 付録 A. 変更の履歴
 

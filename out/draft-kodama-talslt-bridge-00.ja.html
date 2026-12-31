@@ -1225,7 +1225,11 @@ th { background: #f3f3f3; }
 <li><a href="#section-9">9. 実装の状況</a></li>
 <li><a href="#section-10">10. セキュリティについての考察</a></li>
 <li><a href="#section-11">11. IANA についての考察</a></li>
-<li><a href="#section-12">12. 参考文献</a></li>
+<li><a href="#section-12">12. 参考文献</a><ul>
+<li><a href="#section-12.1">12.1. 必須の参考文献（Normative）</a></li>
+<li><a href="#section-12.2">12.2. そのほかの参考文献（Informative）</a></li>
+</ul>
+</li>
 <li><a href="#appendix-A">付録 A. 変更の履歴</a></li>
 <li><a href="#s-謝辞">謝辞</a></li>
 </ul>
@@ -1245,8 +1249,8 @@ th { background: #f3f3f3; }
 </thead>
 <tbody>
 <tr>
-<td>原文</td>
-<td><code>draft-kodama-talslt-bridge-00.md</code>（英語。kramdown-rfc の原稿。これが正）</td>
+<td>英語版（正）</td>
+<td><a href="https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-bridge-00.html">draft-kodama-talslt-bridge-00</a></td>
 </tr>
 <tr>
 <td>著者</td>
@@ -1258,7 +1262,7 @@ th { background: #f3f3f3; }
 </tr>
 <tr>
 <td>関連する文書</td>
-<td>本体「ta-lslt：リーダーのいない、ゆるやかに同期するタイムライン」（[TALSLT]、0.0.15）。日本語訳は <code>draft-kodama-talslt-00.ja.md</code></td>
+<td>本体「ta-lslt：リーダーのいない、ゆるやかに同期するタイムライン」（[TALSLT]、0.0.15）。<a href="https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-00.ja.html">日本語訳</a></td>
 </tr>
 <tr>
 <td>草案の版</td>
@@ -1266,7 +1270,7 @@ th { background: #f3f3f3; }
 </tr>
 </tbody>
 </table>
-<p>この文書は、草案の原文の日本語訳です。原文と食い違うときは、原文に従います。Internet-Draft の定型の文は訳していません。節の番号は、清書した原文（<code>out/draft-kodama-talslt-bridge-00.txt</code>）と同じです。（MUST）などは、原文が規定として書いている所に付けています（2.1 節）。</p>
+<p>この文書は、英語で書かれた草案の日本語訳です。英語版と食い違うときは、英語版に従います。Internet-Draft の定型の文は訳していません。節の番号は、英語版と同じです。（MUST）などは、英語版が規定として書いている所に付けています（2.1 節）。</p>
 <hr />
 <h2 id="s-要旨">要旨</h2>
 <p>ta-lslt を使うと、近くにある機器のグループが、タイムベースとタイムラインを共有できます。この文書は、グループの機器が、ta-lslt を使わないシステムとタイムラインをつなぐ方法を定めます。タイムラインが MIDI タイムコード、MIDI Clock、NTP サーバーに従う方法と、タイムラインから MIDI タイムコード、MIDI Clock、Open Sound Control を作る方法です。ta-lslt のプロトコルそのものは変えません。</p>
@@ -1275,7 +1279,7 @@ th { background: #f3f3f3; }
 <p>この文書は、よく使われるシステムである MIDI タイムコードと MIDI Clock [MIDI]、NTP [RFC5905]、Open Sound Control [OSC] について、つなぎ方を書きます。このとおりにつなぐブリッジは、動作を予測でき、作り手の違うブリッジ、ソース、リレーが一緒に動きます。実装は、この文書の一部だけに対応してもかまいません。ほかのシステムとつなぐことも、同じシステムをほかの方法でつなぐこともできます。その場合は、[TALSLT] の 9 章だけを守ります。</p>
 <h2 id="section-2">2. 表記と用語</h2>
 <h3 id="section-2.1">2.1. 要求レベルの表記</h3>
-<p>原文の大文字の "MUST" などは、BCP 14 [RFC2119] [RFC8174] のとおりに解釈します。この訳では、MUST を「しなければならない」、MUST NOT を「してはいけない」、SHOULD を「するのがよい」、SHOULD NOT を「しないのがよい」、RECOMMENDED を「勧める」、MAY を「してもよい」と訳し、原文の語を（MUST）のように添えます。</p>
+<p>英語版の大文字の "MUST" などは、BCP 14 [RFC2119] [RFC8174] のとおりに解釈します。この訳では、MUST を「しなければならない」、MUST NOT を「してはいけない」、SHOULD を「するのがよい」、SHOULD NOT を「しないのがよい」、RECOMMENDED を「勧める」、MAY を「してもよい」と訳し、英語版の語を（MUST）のように添えます。</p>
 <h3 id="section-2.2">2.2. 用語</h3>
 <p>[TALSLT] の用語に加えて、次の用語を使います。</p>
 <ul>
@@ -1627,7 +1631,19 @@ next sixteenth note      |--- F8 --------------&gt;|
 <h2 id="section-11">11. IANA についての考察</h2>
 <p>この文書は、IANA に何も求めません。</p>
 <h2 id="section-12">12. 参考文献</h2>
-<p>原文を参照してください。</p>
+<h3 id="section-12.1">12.1. 必須の参考文献（Normative）</h3>
+<ul>
+<li><strong>[MIDI]</strong> MIDI Association, "MIDI 1.0 Detailed Specification", 1996, <a href="https://midi.org/midi-1-0-detailed-specification">https://midi.org/midi-1-0-detailed-specification</a>.</li>
+<li><strong>[OSC]</strong> Wright, M., "The Open Sound Control 1.0 Specification", March 2002, <a href="https://opensoundcontrol.stanford.edu/spec-1_0.html">https://opensoundcontrol.stanford.edu/spec-1_0.html</a>.</li>
+<li><strong>[RFC2119]</strong> Bradner, S., "Key words for use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119, DOI 10.17487/RFC2119, March 1997, <a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>.</li>
+<li><strong>[RFC5905]</strong> Mills, D., Martin, J., Ed., Burbank, J., and W. Kasch, "Network Time Protocol Version 4: Protocol and Algorithms Specification", RFC 5905, DOI 10.17487/RFC5905, June 2010, <a href="https://www.rfc-editor.org/rfc/rfc5905">https://www.rfc-editor.org/rfc/rfc5905</a>.</li>
+<li><strong>[RFC8174]</strong> Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174, May 2017, <a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>.</li>
+<li><strong>[TALSLT]</strong> Kodama, H., "ta-lslt: Loosely Synchronized Leaderless Timelines", Version 0.0.15, December 2026, <a href="https://tadfmac.github.io/ta-lslt-spec-draft/">https://tadfmac.github.io/ta-lslt-spec-draft/</a>.</li>
+</ul>
+<h3 id="section-12.2">12.2. そのほかの参考文献（Informative）</h3>
+<ul>
+<li><strong>[RFC7942]</strong> Sheffer, Y. and A. Farrel, "Improving Awareness of Running Code: The Implementation Status Section", BCP 205, RFC 7942, DOI 10.17487/RFC7942, July 2016, <a href="https://www.rfc-editor.org/rfc/rfc7942">https://www.rfc-editor.org/rfc/rfc7942</a>.</li>
+</ul>
 <h2 id="appendix-A">付録 A. 変更の履歴</h2>
 <ul>
 <li>0.0.1（2026-12-31）：最初の版。ta-lslt の草案の 0.0.14 までの 9 章だったもの。タイムラインから MIDI Clock を作る方法を足した。</li>

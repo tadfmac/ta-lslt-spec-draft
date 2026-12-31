@@ -1256,7 +1256,11 @@ th { background: #f3f3f3; }
 <li><a href="#section-12">12. セキュリティについての考察</a></li>
 <li><a href="#section-13">13. プライバシーについての考察</a></li>
 <li><a href="#section-14">14. IANA についての考察</a></li>
-<li><a href="#section-15">15. 参考文献</a></li>
+<li><a href="#section-15">15. 参考文献</a><ul>
+<li><a href="#section-15.1">15.1. 必須の参考文献（Normative）</a></li>
+<li><a href="#section-15.2">15.2. そのほかの参考文献（Informative）</a></li>
+</ul>
+</li>
 <li><a href="#appendix-A">付録 A. メッセージの例</a></li>
 <li><a href="#appendix-B">付録 B. 未決のこと</a></li>
 <li><a href="#appendix-C">付録 C. 変更の履歴</a></li>
@@ -1278,8 +1282,8 @@ th { background: #f3f3f3; }
 </thead>
 <tbody>
 <tr>
-<td>原文</td>
-<td><code>draft-kodama-talslt-00.md</code>（英語。kramdown-rfc の原稿。これが正）</td>
+<td>英語版（正）</td>
+<td><a href="https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-00.html">draft-kodama-talslt-00</a></td>
 </tr>
 <tr>
 <td>著者</td>
@@ -1291,7 +1295,7 @@ th { background: #f3f3f3; }
 </tr>
 <tr>
 <td>関連する文書</td>
-<td>「ta-lslt とほかのシステムのブリッジ」（[BRIDGE]）。日本語訳は <code>draft-kodama-talslt-bridge-00.ja.md</code></td>
+<td>「ta-lslt とほかのシステムのブリッジ」（[BRIDGE]）。<a href="https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-bridge-00.ja.html">日本語訳</a></td>
 </tr>
 <tr>
 <td>草案の版</td>
@@ -1299,7 +1303,7 @@ th { background: #f3f3f3; }
 </tr>
 </tbody>
 </table>
-<p>この文書は、草案の原文の日本語訳です。原文と食い違うときは、原文に従います。Internet-Draft の定型の文は訳していません。節の番号は、清書した原文（<code>out/draft-kodama-talslt-00.txt</code>）と同じです。「通知」は原文の ANNOUNCE、「加入」は join、「追従」は follow、「保持」は keep の訳です。（MUST）などは、原文が規定として書いている所に付けています（1.4 節）。</p>
+<p>この文書は、英語で書かれた草案の日本語訳です。英語版と食い違うときは、英語版に従います。Internet-Draft の定型の文は訳していません。節の番号は、英語版と同じです。「通知」は英語版の ANNOUNCE、「加入」は join、「追従」は follow、「保持」は keep の訳です。（MUST）などは、英語版が規定として書いている所に付けています（1.4 節）。</p>
 <hr />
 <h2 id="s-要旨">要旨</h2>
 <p>この文書は ta-lslt を定めます。ta-lslt は、近くにある機器の集まりが、1 つのタイムベースと、そのタイムベースの上の任意の数のタイムラインを共有するための、小さなプロトコルです。リーダーも、サーバーも、ネットワークの設備も要りません。タイムラインは、どの共有時刻にどこまで進んでいて、どの速さで進むかを表し、決まった時刻に有効になる変更を 1 つまで持てます。どの機器でもタイムラインを変更でき、離れていた機器は、再び通信できるようになれば、1 つのタイムベースと 1 つの状態に戻ります。このプロトコルは、特定の下位層に依存しません。この文書は、UDP、シリアル接続、USB-MIDI 接続、コネクションレス無線の上での使い方を定めます。暗号化と認証は定めません。</p>
@@ -1341,7 +1345,7 @@ th { background: #f3f3f3; }
 <li>DNCP [RFC7787] は、6.7 節と同じように、状態と一緒にその経過時間も伝えます。</li>
 </ul>
 <h3 id="section-1.4">1.4. 要求レベルの表記</h3>
-<p>原文の大文字の "MUST" などは、BCP 14 [RFC2119] [RFC8174] のとおりに解釈します。この訳では、MUST を「しなければならない」、MUST NOT を「してはいけない」、SHOULD を「するのがよい」、SHOULD NOT を「しないのがよい」、RECOMMENDED を「勧める」、MAY を「してもよい」と訳し、原文の語を（MUST）のように添えます。</p>
+<p>英語版の大文字の "MUST" などは、BCP 14 [RFC2119] [RFC8174] のとおりに解釈します。この訳では、MUST を「しなければならない」、MUST NOT を「してはいけない」、SHOULD を「するのがよい」、SHOULD NOT を「しないのがよい」、RECOMMENDED を「勧める」、MAY を「してもよい」と訳し、英語版の語を（MUST）のように添えます。</p>
 <h3 id="section-1.5">1.5. 用語</h3>
 <ul>
 <li><strong>機器</strong>：1 つの参加者（1.1 節）。機器番号を持つ。</li>
@@ -2047,7 +2051,41 @@ A computes total, diff, and error      |
 <h2 id="section-14">14. IANA についての考察</h2>
 <p>この文書は、今のところ、IANA に何も求めません。ユーザーポートの範囲の UDP のポート番号を、サービス名とともに申請することを検討しています。マルチキャストのアドレスは申請しません。プロトコル番号 0x02 は、組織の識別子の持ち主が割り当てるもので、IANA が割り当てるものではありません。</p>
 <h2 id="section-15">15. 参考文献</h2>
-<p>原文を参照してください。</p>
+<h3 id="section-15.1">15.1. 必須の参考文献（Normative）</h3>
+<ul>
+<li><strong>[COBS]</strong> Cheshire, S. and M. Baker, "Consistent Overhead Byte Stuffing", IEEE/ACM Transactions on Networking, vol. 7, no. 2, pp. 159-172, 1999.</li>
+<li><strong>[MIDI]</strong> MIDI Association, "MIDI 1.0 Detailed Specification", 1996, <a href="https://midi.org/midi-1-0-detailed-specification">https://midi.org/midi-1-0-detailed-specification</a>.</li>
+<li><strong>[RFC1112]</strong> Deering, S., "Host extensions for IP multicasting", STD 5, RFC 1112, DOI 10.17487/RFC1112, August 1989, <a href="https://www.rfc-editor.org/rfc/rfc1112">https://www.rfc-editor.org/rfc/rfc1112</a>.</li>
+<li><strong>[RFC2119]</strong> Bradner, S., "Key words for use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119, DOI 10.17487/RFC2119, March 1997, <a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>.</li>
+<li><strong>[RFC768]</strong> Postel, J., "User Datagram Protocol", STD 6, RFC 768, DOI 10.17487/RFC768, August 1980, <a href="https://www.rfc-editor.org/rfc/rfc768">https://www.rfc-editor.org/rfc/rfc768</a>.</li>
+<li><strong>[RFC8174]</strong> Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174, May 2017, <a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>.</li>
+</ul>
+<h3 id="section-15.2">15.2. そのほかの参考文献（Informative）</h3>
+<ul>
+<li><strong>[BRIDGE]</strong> Kodama, H., "Bridges Between ta-lslt and Other Systems", December 2026, <a href="https://tadfmac.github.io/ta-lslt-spec-draft/">https://tadfmac.github.io/ta-lslt-spec-draft/</a>.</li>
+<li><strong>[DVB-CSS]</strong> ETSI, "Digital Video Broadcasting (DVB); Companion Screens and Streams; Part 2: Content Identification and Media Synchronization", ETSI TS 103 286-2 V1.3.1, January 2022.</li>
+<li><strong>[ESPNOW]</strong> Espressif Systems, "ESP-NOW", n.d., <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html">https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html</a>.</li>
+<li><strong>[FTSP]</strong> Maroti, M., Kusy, B., Simon, G., and A. Ledeczi, "The Flooding Time Synchronization Protocol", ACM SenSys 2004, pp. 39-49, 2004.</li>
+<li><strong>[GTSP]</strong> Sommer, P. and R. Wattenhofer, "Gradient Clock Synchronization in Wireless Sensor Networks", ACM/IEEE IPSN 2009, pp. 37-48, 2009.</li>
+<li><strong>[IEEE1588]</strong> IEEE, "IEEE Standard for a Precision Clock Synchronization Protocol for Networked Measurement and Control Systems", IEEE Std 1588-2019, 2020.</li>
+<li><strong>[IEEE802.1AS]</strong> IEEE, "IEEE Standard for Local and Metropolitan Area Networks--Timing and Synchronization for Time-Sensitive Applications", IEEE Std 802.1AS-2020, 2020.</li>
+<li><strong>[LINK]</strong> Goltz, F., "Ableton Link - A technology to synchronize music software", Linux Audio Conference 2018, 2018, <a href="https://lac.linuxaudio.org/2018/pdf/42-paper.pdf">https://lac.linuxaudio.org/2018/pdf/42-paper.pdf</a>.</li>
+<li><strong>[PISYNC]</strong> Yildirim, K. S., Carli, R., and L. Schenato, "Proportional-Integral Clock Synchronization in Wireless Sensor Networks", arXiv 1410.8176, 2014.</li>
+<li><strong>[RFC2365]</strong> Meyer, D., "Administratively Scoped IP Multicast", BCP 23, RFC 2365, DOI 10.17487/RFC2365, July 1998, <a href="https://www.rfc-editor.org/rfc/rfc2365">https://www.rfc-editor.org/rfc/rfc2365</a>.</li>
+<li><strong>[RFC3307]</strong> Haberman, B., "Allocation Guidelines for IPv6 Multicast Addresses", RFC 3307, DOI 10.17487/RFC3307, September 2002, <a href="https://www.rfc-editor.org/rfc/rfc3307">https://www.rfc-editor.org/rfc/rfc3307</a>.</li>
+<li><strong>[RFC4291]</strong> Hinden, R. and S. Deering, "IP Version 6 Addressing Architecture", RFC 4291, DOI 10.17487/RFC4291, February 2006, <a href="https://www.rfc-editor.org/rfc/rfc4291">https://www.rfc-editor.org/rfc/rfc4291</a>.</li>
+<li><strong>[RFC5148]</strong> Clausen, T., Dearlove, C., and B. Adamson, "Jitter Considerations in Mobile Ad Hoc Networks (MANETs)", RFC 5148, DOI 10.17487/RFC5148, February 2008, <a href="https://www.rfc-editor.org/rfc/rfc5148">https://www.rfc-editor.org/rfc/rfc5148</a>.</li>
+<li><strong>[RFC5905]</strong> Mills, D., Martin, J., Ed., Burbank, J., and W. Kasch, "Network Time Protocol Version 4: Protocol and Algorithms Specification", RFC 5905, DOI 10.17487/RFC5905, June 2010, <a href="https://www.rfc-editor.org/rfc/rfc5905">https://www.rfc-editor.org/rfc/rfc5905</a>.</li>
+<li><strong>[RFC6335]</strong> Cotton, M., Eggert, L., Touch, J., Westerlund, M., and S. Cheshire, "Internet Assigned Numbers Authority (IANA) Procedures for the Management of the Service Name and Transport Protocol Port Number Registry", BCP 165, RFC 6335, DOI 10.17487/RFC6335, August 2011, <a href="https://www.rfc-editor.org/rfc/rfc6335">https://www.rfc-editor.org/rfc/rfc6335</a>.</li>
+<li><strong>[RFC6973]</strong> Cooper, A., Tschofenig, H., Aboba, B., Peterson, J., Morris, J., Hansen, M., and R. Smith, "Privacy Considerations for Internet Protocols", RFC 6973, DOI 10.17487/RFC6973, July 2013, <a href="https://www.rfc-editor.org/rfc/rfc6973">https://www.rfc-editor.org/rfc/rfc6973</a>.</li>
+<li><strong>[RFC7272]</strong> van Brandenburg, R., Stokking, H., van Deventer, O., Boronat, F., Montagud, M., and K. Gross, "Inter-Destination Media Synchronization (IDMS) Using the RTP Control Protocol (RTCP)", RFC 7272, DOI 10.17487/RFC7272, June 2014, <a href="https://www.rfc-editor.org/rfc/rfc7272">https://www.rfc-editor.org/rfc/rfc7272</a>.</li>
+<li><strong>[RFC7787]</strong> Stenberg, M. and S. Barth, "Distributed Node Consensus Protocol", RFC 7787, DOI 10.17487/RFC7787, April 2016, <a href="https://www.rfc-editor.org/rfc/rfc7787">https://www.rfc-editor.org/rfc/rfc7787</a>.</li>
+<li><strong>[RFC7942]</strong> Sheffer, Y. and A. Farrel, "Improving Awareness of Running Code: The Implementation Status Section", BCP 205, RFC 7942, DOI 10.17487/RFC7942, July 2016, <a href="https://www.rfc-editor.org/rfc/rfc7942">https://www.rfc-editor.org/rfc/rfc7942</a>.</li>
+<li><strong>[RFC8085]</strong> Eggert, L., Fairhurst, G., and G. Shepherd, "UDP Usage Guidelines", BCP 145, RFC 8085, DOI 10.17487/RFC8085, March 2017, <a href="https://www.rfc-editor.org/rfc/rfc8085">https://www.rfc-editor.org/rfc/rfc8085</a>.</li>
+<li><strong>[RFC9119]</strong> Perkins, C., McBride, M., Stanley, D., Kumari, W., and JC. Zúñiga, "Multicast Considerations over IEEE 802 Wireless Media", RFC 9119, DOI 10.17487/RFC9119, October 2021, <a href="https://www.rfc-editor.org/rfc/rfc9119">https://www.rfc-editor.org/rfc/rfc9119</a>.</li>
+<li><strong>[TALINK]</strong> Kodama, H., "ta-link: A Low-Latency Connectionless Transport for Short-Range Radio Links", December 2026, <a href="https://tadfmac.github.io/ta-link-spec-draft/">https://tadfmac.github.io/ta-link-spec-draft/</a>.</li>
+<li><strong>[TIMING]</strong> W3C Multi-Device Timing Community Group, "Timing Object", December 2024, <a href="https://www.w3.org/community/reports/webtiming/CG-FINAL-timingobject-20241203/">https://www.w3.org/community/reports/webtiming/CG-FINAL-timingobject-20241203/</a>.</li>
+</ul>
 <h2 id="appendix-A">付録 A. メッセージの例</h2>
 <p>レコードが 1 つある通知。送信側が共有タイムベースを作ってから 1 秒後に送信したもの（92 バイト）：</p>
 <pre><code>ea 2d 31 02 01 01 00 01  62 65 6e 63 68 2d 30 31

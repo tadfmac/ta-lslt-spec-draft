@@ -4,13 +4,13 @@
 
 | | |
 |---|---|
-| 原文 | `draft-kodama-talslt-00.md`（英語。kramdown-rfc の原稿。これが正） |
+| 英語版（正） | [draft-kodama-talslt-00](https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-00.html) |
 | 著者 | Hideyuki Kodama（TripArts Music） |
 | 想定する位置付け | Experimental（実験的）、個人の Internet-Draft（まだ提出していない） |
-| 関連する文書 | 「ta-lslt とほかのシステムのブリッジ」（[BRIDGE]）。日本語訳は `draft-kodama-talslt-bridge-00.ja.md` |
+| 関連する文書 | 「ta-lslt とほかのシステムのブリッジ」（[BRIDGE]）。[日本語訳](https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-bridge-00.ja.html) |
 | 草案の版 | 0.0.15（メッセージのバージョン 1） |
 
-この文書は、草案の原文の日本語訳です。原文と食い違うときは、原文に従います。Internet-Draft の定型の文は訳していません。節の番号は、清書した原文（`out/draft-kodama-talslt-00.txt`）と同じです。「通知」は原文の ANNOUNCE、「加入」は join、「追従」は follow、「保持」は keep の訳です。（MUST）などは、原文が規定として書いている所に付けています（1.4 節）。
+この文書は、英語で書かれた草案の日本語訳です。英語版と食い違うときは、英語版に従います。Internet-Draft の定型の文は訳していません。節の番号は、英語版と同じです。「通知」は英語版の ANNOUNCE、「加入」は join、「追従」は follow、「保持」は keep の訳です。（MUST）などは、英語版が規定として書いている所に付けています（1.4 節）。
 
 ---
 
@@ -73,7 +73,7 @@ I2C や SPI のようなバスは、対象と考えません。片方が、や�
 
 ### 1.4. 要求レベルの表記
 
-原文の大文字の "MUST" などは、BCP 14 [RFC2119] [RFC8174] のとおりに解釈します。この訳では、MUST を「しなければならない」、MUST NOT を「してはいけない」、SHOULD を「するのがよい」、SHOULD NOT を「しないのがよい」、RECOMMENDED を「勧める」、MAY を「してもよい」と訳し、原文の語を（MUST）のように添えます。
+英語版の大文字の "MUST" などは、BCP 14 [RFC2119] [RFC8174] のとおりに解釈します。この訳では、MUST を「しなければならない」、MUST NOT を「してはいけない」、SHOULD を「するのがよい」、SHOULD NOT を「しないのがよい」、RECOMMENDED を「勧める」、MAY を「してもよい」と訳し、英語版の語を（MUST）のように添えます。
 
 ### 1.5. 用語
 
@@ -649,7 +649,40 @@ ta-lslt を、非常停止や可動機械のロック解除など、人の安全
 
 ## 15. 参考文献
 
-原文を参照してください。
+### 15.1. 必須の参考文献（Normative）
+
+- **[COBS]** Cheshire, S. and M. Baker, "Consistent Overhead Byte Stuffing", IEEE/ACM Transactions on Networking, vol. 7, no. 2, pp. 159-172, 1999.
+- **[MIDI]** MIDI Association, "MIDI 1.0 Detailed Specification", 1996, <https://midi.org/midi-1-0-detailed-specification>.
+- **[RFC1112]** Deering, S., "Host extensions for IP multicasting", STD 5, RFC 1112, DOI 10.17487/RFC1112, August 1989, <https://www.rfc-editor.org/rfc/rfc1112>.
+- **[RFC2119]** Bradner, S., "Key words for use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119, DOI 10.17487/RFC2119, March 1997, <https://www.rfc-editor.org/rfc/rfc2119>.
+- **[RFC768]** Postel, J., "User Datagram Protocol", STD 6, RFC 768, DOI 10.17487/RFC768, August 1980, <https://www.rfc-editor.org/rfc/rfc768>.
+- **[RFC8174]** Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174, May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
+
+### 15.2. そのほかの参考文献（Informative）
+
+- **[BRIDGE]** Kodama, H., "Bridges Between ta-lslt and Other Systems", December 2026, <https://tadfmac.github.io/ta-lslt-spec-draft/>.
+- **[DVB-CSS]** ETSI, "Digital Video Broadcasting (DVB); Companion Screens and Streams; Part 2: Content Identification and Media Synchronization", ETSI TS 103 286-2 V1.3.1, January 2022.
+- **[ESPNOW]** Espressif Systems, "ESP-NOW", n.d., <https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html>.
+- **[FTSP]** Maroti, M., Kusy, B., Simon, G., and A. Ledeczi, "The Flooding Time Synchronization Protocol", ACM SenSys 2004, pp. 39-49, 2004.
+- **[GTSP]** Sommer, P. and R. Wattenhofer, "Gradient Clock Synchronization in Wireless Sensor Networks", ACM/IEEE IPSN 2009, pp. 37-48, 2009.
+- **[IEEE1588]** IEEE, "IEEE Standard for a Precision Clock Synchronization Protocol for Networked Measurement and Control Systems", IEEE Std 1588-2019, 2020.
+- **[IEEE802.1AS]** IEEE, "IEEE Standard for Local and Metropolitan Area Networks--Timing and Synchronization for Time-Sensitive Applications", IEEE Std 802.1AS-2020, 2020.
+- **[LINK]** Goltz, F., "Ableton Link - A technology to synchronize music software", Linux Audio Conference 2018, 2018, <https://lac.linuxaudio.org/2018/pdf/42-paper.pdf>.
+- **[PISYNC]** Yildirim, K. S., Carli, R., and L. Schenato, "Proportional-Integral Clock Synchronization in Wireless Sensor Networks", arXiv 1410.8176, 2014.
+- **[RFC2365]** Meyer, D., "Administratively Scoped IP Multicast", BCP 23, RFC 2365, DOI 10.17487/RFC2365, July 1998, <https://www.rfc-editor.org/rfc/rfc2365>.
+- **[RFC3307]** Haberman, B., "Allocation Guidelines for IPv6 Multicast Addresses", RFC 3307, DOI 10.17487/RFC3307, September 2002, <https://www.rfc-editor.org/rfc/rfc3307>.
+- **[RFC4291]** Hinden, R. and S. Deering, "IP Version 6 Addressing Architecture", RFC 4291, DOI 10.17487/RFC4291, February 2006, <https://www.rfc-editor.org/rfc/rfc4291>.
+- **[RFC5148]** Clausen, T., Dearlove, C., and B. Adamson, "Jitter Considerations in Mobile Ad Hoc Networks (MANETs)", RFC 5148, DOI 10.17487/RFC5148, February 2008, <https://www.rfc-editor.org/rfc/rfc5148>.
+- **[RFC5905]** Mills, D., Martin, J., Ed., Burbank, J., and W. Kasch, "Network Time Protocol Version 4: Protocol and Algorithms Specification", RFC 5905, DOI 10.17487/RFC5905, June 2010, <https://www.rfc-editor.org/rfc/rfc5905>.
+- **[RFC6335]** Cotton, M., Eggert, L., Touch, J., Westerlund, M., and S. Cheshire, "Internet Assigned Numbers Authority (IANA) Procedures for the Management of the Service Name and Transport Protocol Port Number Registry", BCP 165, RFC 6335, DOI 10.17487/RFC6335, August 2011, <https://www.rfc-editor.org/rfc/rfc6335>.
+- **[RFC6973]** Cooper, A., Tschofenig, H., Aboba, B., Peterson, J., Morris, J., Hansen, M., and R. Smith, "Privacy Considerations for Internet Protocols", RFC 6973, DOI 10.17487/RFC6973, July 2013, <https://www.rfc-editor.org/rfc/rfc6973>.
+- **[RFC7272]** van Brandenburg, R., Stokking, H., van Deventer, O., Boronat, F., Montagud, M., and K. Gross, "Inter-Destination Media Synchronization (IDMS) Using the RTP Control Protocol (RTCP)", RFC 7272, DOI 10.17487/RFC7272, June 2014, <https://www.rfc-editor.org/rfc/rfc7272>.
+- **[RFC7787]** Stenberg, M. and S. Barth, "Distributed Node Consensus Protocol", RFC 7787, DOI 10.17487/RFC7787, April 2016, <https://www.rfc-editor.org/rfc/rfc7787>.
+- **[RFC7942]** Sheffer, Y. and A. Farrel, "Improving Awareness of Running Code: The Implementation Status Section", BCP 205, RFC 7942, DOI 10.17487/RFC7942, July 2016, <https://www.rfc-editor.org/rfc/rfc7942>.
+- **[RFC8085]** Eggert, L., Fairhurst, G., and G. Shepherd, "UDP Usage Guidelines", BCP 145, RFC 8085, DOI 10.17487/RFC8085, March 2017, <https://www.rfc-editor.org/rfc/rfc8085>.
+- **[RFC9119]** Perkins, C., McBride, M., Stanley, D., Kumari, W., and JC. Zúñiga, "Multicast Considerations over IEEE 802 Wireless Media", RFC 9119, DOI 10.17487/RFC9119, October 2021, <https://www.rfc-editor.org/rfc/rfc9119>.
+- **[TALINK]** Kodama, H., "ta-link: A Low-Latency Connectionless Transport for Short-Range Radio Links", December 2026, <https://tadfmac.github.io/ta-link-spec-draft/>.
+- **[TIMING]** W3C Multi-Device Timing Community Group, "Timing Object", December 2024, <https://www.w3.org/community/reports/webtiming/CG-FINAL-timingobject-20241203/>.
 
 ## 付録 A. メッセージの例
 
