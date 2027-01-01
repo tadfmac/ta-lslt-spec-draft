@@ -16,8 +16,9 @@ Abstract
    ta-lslt lets a group of nearby devices share a time base and
    timelines.  This document specifies how a device of such a group
    connects a timeline to a system that does not use ta-lslt: how a
-   timeline follows MIDI Time Code, MIDI Clock, or an NTP server, and
-   how MIDI Time Code, MIDI Clock, and Open Sound Control are produced
+   timeline follows MIDI Time Code, MIDI Clock, an NTP server, or the
+   clock of a computer or an audio output, and how MIDI Time Code, MIDI
+   Clock, Open Sound Control, and sounds at given positions are produced
    from a timeline.  The ta-lslt protocol itself is not changed.
 
 Status of This Memo
@@ -52,7 +53,6 @@ Copyright Notice
 
 
 
-
 Kodama                     Expires 5 July 2027                  [Page 1]
 
 Internet-Draft               ta-lslt Bridges                January 2027
@@ -61,28 +61,30 @@ Internet-Draft               ta-lslt Bridges                January 2027
 Table of Contents
 
    1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   2
-   2.  Conventions and Terminology . . . . . . . . . . . . . . . . .   2
+   2.  Conventions and Terminology . . . . . . . . . . . . . . . . .   3
      2.1.  Requirements Language . . . . . . . . . . . . . . . . . .   3
      2.2.  Terminology . . . . . . . . . . . . . . . . . . . . . . .   3
    3.  Following a Source  . . . . . . . . . . . . . . . . . . . . .   3
-     3.1.  Delay of the Source . . . . . . . . . . . . . . . . . . .   3
+     3.1.  Delay of the Source . . . . . . . . . . . . . . . . . . .   4
      3.2.  Relays Between the Source and the Bridge  . . . . . . . .   4
-     3.3.  Changing the Timeline . . . . . . . . . . . . . . . . . .   4
+     3.3.  Changing the Timeline . . . . . . . . . . . . . . . . . .   5
      3.4.  Loss of the Source, and Several Bridges . . . . . . . . .   7
    4.  MIDI Time Code as a Source  . . . . . . . . . . . . . . . . .   7
-   5.  MIDI Clock as a Source  . . . . . . . . . . . . . . . . . . .   8
+   5.  MIDI Clock as a Source  . . . . . . . . . . . . . . . . . . .   9
    6.  An NTP Server as a Source . . . . . . . . . . . . . . . . . .  10
-   7.  Telling the Delay of a Source . . . . . . . . . . . . . . . .  11
-   8.  Following a Timeline: Sinks . . . . . . . . . . . . . . . . .  11
-   9.  Implementation Status . . . . . . . . . . . . . . . . . . . .  14
-   10. Security Considerations . . . . . . . . . . . . . . . . . . .  14
-   11. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  14
-   12. References  . . . . . . . . . . . . . . . . . . . . . . . . .  14
-     12.1.  Normative References . . . . . . . . . . . . . . . . . .  14
-     12.2.  Informative References . . . . . . . . . . . . . . . . .  15
-   Appendix A.  Change Log . . . . . . . . . . . . . . . . . . . . .  15
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  16
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  16
+   7.  The Clock of a Computer or of an Audio Output as a Source . .  11
+     7.1.  Audio Output  . . . . . . . . . . . . . . . . . . . . . .  11
+   8.  Telling the Delay of a Source . . . . . . . . . . . . . . . .  12
+   9.  Following a Timeline: Sinks . . . . . . . . . . . . . . . . .  13
+   10. Implementation Status . . . . . . . . . . . . . . . . . . . .  16
+   11. Security Considerations . . . . . . . . . . . . . . . . . . .  17
+   12. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  17
+   13. References  . . . . . . . . . . . . . . . . . . . . . . . . .  17
+     13.1.  Normative References . . . . . . . . . . . . . . . . . .  17
+     13.2.  Informative References . . . . . . . . . . . . . . . . .  18
+   Appendix A.  Change Log . . . . . . . . . . . . . . . . . . . . .  18
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  18
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  18
 
 1.  Introduction
 
@@ -93,15 +95,13 @@ Table of Contents
    kind, not one between two links.
 
    This document describes this connection for some common systems: MIDI
-   Time Code and MIDI Clock [MIDI], NTP [RFC5905], and Open Sound
-   Control [OSC].  A bridge that connects one of them as described here
-   behaves predictably, and bridges, sources, and relays of different
-   makers work together.  An implementation can support any part of this
-   document.  Other systems, and other ways to connect the same ones,
-   are possible.  They only have to meet Section 9 of [TALSLT].
-
-2.  Conventions and Terminology
-
+   Time Code and MIDI Clock [MIDI], NTP [RFC5905], the clocks of
+   computers and audio outputs, and Open Sound Control [OSC].  A bridge
+   that connects one of them as described here behaves predictably, and
+   bridges, sources, and relays of different makers work together.  An
+   implementation can support any part of this document.  Other systems,
+   and other ways to connect the same ones, are possible.  They only
+   have to meet Section 9 of [TALSLT].
 
 
 
@@ -113,6 +113,8 @@ Kodama                     Expires 5 July 2027                  [Page 2]
 
 Internet-Draft               ta-lslt Bridges                January 2027
 
+
+2.  Conventions and Terminology
 
 2.1.  Requirements Language
 
@@ -139,7 +141,7 @@ Internet-Draft               ta-lslt Bridges                January 2027
    A converter has one of two directions.  With a source, for example a
    device that sends MIDI Clock, a timeline follows the other system
    (Section 3).  With a sink, for example a program that shows the
-   elapsed time, the other system follows a timeline (Section 8).  A
+   elapsed time, the other system follows a timeline (Section 9).  A
    converter uses only the interface in Section 7 of [TALSLT].  The
    timeline that it uses is configured.
 
@@ -148,8 +150,25 @@ Internet-Draft               ta-lslt Bridges                January 2027
    A converter for a source turns what arrives into observations.  An
    observation is a local time t and the position p of the source at
    that time; t is the time at which the first octet of the message
-   arrived.  Section 4, Section 5, and Section 6 state how they are
-   obtained.  The rest is the same for all sources.
+   arrived.  If the operating system tells this time, it SHOULD be used
+   instead of the time at which the program reads the message.
+   Section 4, Section 5, Section 6, and Section 7 state how observations
+   are obtained.  Only with an NTP server is the position a time of day;
+   with the other sources it tells how far something has advanced.  The
+   rest is the same for all sources.
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                  [Page 3]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
 
 3.1.  Delay of the Source
 
@@ -162,19 +181,11 @@ Internet-Draft               ta-lslt Bridges                January 2027
       (Section 3.2) adds a delay that nobody can measure; if it becomes
       the bridge itself, this delay is inside the group.
 
-
-
-
-Kodama                     Expires 5 July 2027                  [Page 3]
-
-Internet-Draft               ta-lslt Bridges                January 2027
-
-
    *  A converter SHOULD have a setting for the delay D of the source, 0
       by default.  An observation made at the local time t is used as if
       it had been made at t - D.  D is a fixed value for the kind of
       source and connection.  It is not adjusted in operation by the
-      converter.  A source can state it (Section 7).
+      converter.  A source can state it (Section 8).
 
    D is applied before the timeline is changed.  Positions in TIMELINE
    messages are already corrected, and other devices MUST NOT correct
@@ -196,7 +207,7 @@ Internet-Draft               ta-lslt Bridges                January 2027
    *  It passes the messages of the source on at once, unchanged, and in
       the same order.
 
-   *  Its delay is part of D.  If the source tells a delay (Section 7),
+   *  Its delay is part of D.  If the source tells a delay (Section 8),
       a relay that knows the delay of its own part of the way SHOULD add
       it to the value before it passes the message on.  This is the only
       message that a relay changes.
@@ -205,6 +216,15 @@ Internet-Draft               ta-lslt Bridges                January 2027
       delay is configured SHOULD then tell it in place of the source,
       with the delay from the source to the bridge.  If the source tells
       a delay itself, the relay only adds its own part.
+
+
+
+
+
+Kodama                     Expires 5 July 2027                  [Page 4]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
 
    If the computer can join the group, it SHOULD be the bridge instead
    of a relay.
@@ -218,14 +238,6 @@ Internet-Draft               ta-lslt Bridges                January 2027
    any time.  Until the observations cover the shortest time in Table 2,
    the line has the usual speed of the source, which is given for each
    kind of source below, and goes through the mean point of the
-
-
-
-Kodama                     Expires 5 July 2027                  [Page 4]
-
-Internet-Draft               ta-lslt Bridges                January 2027
-
-
    observations.
 
    Observations SHOULD be thinned out to one per 100 ms: the one that
@@ -248,6 +260,27 @@ Internet-Draft               ta-lslt Bridges                January 2027
 
    It creates a new state as in Section 6.3 of [TALSLT], whose next
    segment has the Start Time Ts and:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                  [Page 5]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
 
        +===+========================+==========+===========+======+
        |   | Case                   | Position | Rate      | Run  |
@@ -274,14 +307,6 @@ Internet-Draft               ta-lslt Bridges                January 2027
 
                     Table 1: Next segment for a source
 
-
-
-
-Kodama                     Expires 5 July 2027                  [Page 5]
-
-Internet-Draft               ta-lslt Bridges                January 2027
-
-
    Case 5 is used when the source stops or is moved while stopped.
    Otherwise the first of the cases 1 to 4 that applies is used.  If
    there is no state, Run becomes 1 in every case.  When the source
@@ -298,38 +323,13 @@ Internet-Draft               ta-lslt Bridges                January 2027
    clock and the shared time base run at different speeds, v is
    converted to the shared time base.
 
-   MIDI Clock tells when the source starts (Section 5).  MIDI Time Code
-   and NTP do not: there, the source starts with the first observation
-   that is made while it is not running.  When the source starts, all
-   earlier observations are discarded.  Cases 1, 2, 3, and 5 are handled
-   at once, but after a change, case 1, 2, or 3 is used again only 0.25
+   MIDI Clock tells when the source starts (Section 5).  The others do
+   not: there, the source starts with the first observation that is made
+   while it is not running.  When the source starts, all earlier
+   observations are discarded.  Cases 1, 2, 3, and 5 are handled at
+   once, but after a change, case 1, 2, or 3 is used again only 0.25
    seconds later.  A start of the source does not wait for this.  X
    takes a next segment into account that is waiting to take effect.
-   For case 4, the converter makes one change per interval T, even if
-   there is no difference, so that other bridges can see that it is
-   working.  After a start or a jump, the first intervals are shorter:
-   0.25, 0.5, 1, 2, and 4 seconds, and then T.  While the source is
-   stopped, no changes are made.
-
-      +===============+============================================+
-      | Name          | Value                                      |
-      +===============+============================================+
-      | Lead time L   | 200 ms                                     |
-      +---------------+--------------------------------------------+
-      | Interval T    | 5 s                                        |
-      +---------------+--------------------------------------------+
-      | Limit J       | 20 ms; 10 ms for MIDI Clock; 50 ms for NTP |
-      +---------------+--------------------------------------------+
-      | Time used for | 10 s; 4 s for MIDI Clock; the last 16      |
-      | the line      | answers for NTP                            |
-      +---------------+--------------------------------------------+
-      | Shortest time | 3 s; 1 s for MIDI Clock; 3 answers for NTP |
-      | for the speed |                                            |
-      +---------------+--------------------------------------------+
-
-                      Table 2: Values for converters
-
-
 
 
 
@@ -337,6 +337,35 @@ Kodama                     Expires 5 July 2027                  [Page 6]
 
 Internet-Draft               ta-lslt Bridges                January 2027
 
+
+   For case 4, the converter makes one change per interval T, even if
+   there is no difference, so that other bridges can see that it is
+   working.  After a start or a jump, the first intervals are shorter:
+   0.25, 0.5, 1, 2, and 4 seconds, and then T.  While the source is
+   stopped, no changes are made.
+
+   +===========+======================================================+
+   | Name      | Value                                                |
+   +===========+======================================================+
+   | Lead time | 200 ms                                               |
+   | L         |                                                      |
+   +-----------+------------------------------------------------------+
+   | Interval  | 5 s                                                  |
+   | T         |                                                      |
+   +-----------+------------------------------------------------------+
+   | Limit J   | 20 ms; 10 ms for MIDI Clock; 50 ms for NTP; 3 ms for |
+   |           | the clock of a computer; 6 ms for an audio output    |
+   +-----------+------------------------------------------------------+
+   | Time used | 10 s; 4 s for MIDI Clock; the last 16 answers for    |
+   | for the   | NTP                                                  |
+   | line      |                                                      |
+   +-----------+------------------------------------------------------+
+   | Shortest  | 3 s; 1 s for MIDI Clock; 3 answers for NTP           |
+   | time for  |                                                      |
+   | the speed |                                                      |
+   +-----------+------------------------------------------------------+
+
+                      Table 2: Values for converters
 
    The source has priority: if another device stops or moves the
    timeline, the converter puts it back with its next change.
@@ -357,6 +386,13 @@ Internet-Draft               ta-lslt Bridges                January 2027
 
    The timeline has Unit 1, and its position is the time code since
    00:00:00:00.  The usual speed v is 1.
+
+
+
+Kodama                     Expires 5 July 2027                  [Page 7]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
 
    Let N be the number of frames since 00:00:00:00 for the hours h,
    minutes m, seconds s, and frames f, with 24, 25, or 30 frames counted
@@ -385,15 +421,6 @@ Internet-Draft               ta-lslt Bridges                January 2027
    Time code begins again after 24 hours.  The position then jumps back
    to 0.
 
-
-
-
-
-Kodama                     Expires 5 July 2027                  [Page 7]
-
-Internet-Draft               ta-lslt Bridges                January 2027
-
-
    Time code that is used with 23.976 or 29.97 frames per second without
    dropped frames arrives as type 0 or 3.  The position is then what the
    time code shows, which differs from the time that has passed by 0.1
@@ -415,6 +442,14 @@ Internet-Draft               ta-lslt Bridges                January 2027
       source has stopped at, or was moved to, this position.  The hours
       octet contains the type, as in Quarter Frame messages.
 
+
+
+
+Kodama                     Expires 5 July 2027                  [Page 8]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
+
    If there is no observation for 2 seconds, the converter stops the
    timeline at the position of the last one.  Time code that runs
    backwards gives no observations, because its pieces are not in this
@@ -432,23 +467,6 @@ Internet-Draft               ta-lslt Bridges                January 2027
    do not count, and earlier ones are forgotten after them.  Before 6
    intervals are known, there are no observations, but n is counted.  At
    120 quarter notes per minute, the Rate is 131072.
-
-
-
-
-
-
-
-
-
-
-
-
-
-Kodama                     Expires 5 July 2027                  [Page 8]
-
-Internet-Draft               ta-lslt Bridges                January 2027
-
 
       +==================+==========================================+
       | Message          | Effect                                   |
@@ -476,6 +494,18 @@ Internet-Draft               ta-lslt Bridges                January 2027
    does not know the position.  It does not change the timeline until it
    does.
 
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                  [Page 9]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
+
    If the source runs and more than 250 ms have passed since the last
    Timing Clock, the connection is taken as interrupted.  Because of
    this limit, tempos below 10 quarter notes per minute are not
@@ -492,19 +522,6 @@ Internet-Draft               ta-lslt Bridges                January 2027
 
    If no messages arrive at all, the timeline goes on, because this
    source tells when it stops.
-
-
-
-
-
-
-
-
-
-Kodama                     Expires 5 July 2027                  [Page 9]
-
-Internet-Draft               ta-lslt Bridges                January 2027
-
 
    Source                 Converter                  Group
    |                      |                          |
@@ -538,6 +555,13 @@ Internet-Draft               ta-lslt Bridges                January 2027
    server's Receive Timestamp T2 and Transmit Timestamp T3, the
    observation is
 
+
+
+Kodama                     Expires 5 July 2027                 [Page 10]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
+
    t = t4        p = T3 + ((t4 - t1) - (T3 - T2)) / 2 - origin
 
    NTP measures in both directions, so D is 0.  The converter SHOULD
@@ -550,23 +574,105 @@ Internet-Draft               ta-lslt Bridges                January 2027
    The shared time base does not become the time of day by this; only
    the position of this timeline does.
 
+7.  The Clock of a Computer or of an Audio Output as a Source
+
+   A program that plays something by the precise clock of its computer,
+   such as animations or MIDI messages with a time, can let the timeline
+   follow this clock.  The program is the bridge, and the clock is one
+   that advances evenly and is never set, for example performance.now()
+   in a web browser.  Such a clock has no agreed beginning.  It is not
+   converted to the time of day; only how far it has advanced since the
+   start is used.
+
+   The timeline has Unit 1, or Unit 2 if the tempo is constant and
+   known.  The usual speed v is 1, or the number of quarter notes per
+   minute divided by 60.  With t as the present time and t0 as the time
+   at which the position is p0, both in microseconds, the observation is
+
+   p = p0 + (t - t0) * v
+
+   This clock is usually also the local clock.  Then the observations
+   are exact, D is 0, and nothing has to be measured.  Without the
+   converter, a timeline that was started once would advance with the
+   shared time base, which runs at a slightly different speed.
+
+7.1.  Audio Output
+
+   An audio output has a clock of its own, which runs at a slightly
+   different speed than the clock of the computer.  Music that is being
+   played cannot follow another clock without a change of its sound.
+   Therefore the timeline follows the music.  The bridge is the device
+   that plays it.
+
+   This is only needed for longer pieces of music, where the difference
+   between the two clocks becomes audible.  The Unit and the usual speed
+   are as above.
 
 
 
 
 
 
-
-Kodama                     Expires 5 July 2027                 [Page 10]
+Kodama                     Expires 5 July 2027                 [Page 11]
 
 Internet-Draft               ta-lslt Bridges                January 2027
 
 
-7.  Telling the Delay of a Source
+   Many operating systems and programming interfaces tell which point of
+   the audio clock is heard at which time of the clock of the computer,
+   for example getOutputTimestamp() in [WEBAUDIO].  From such a pair,
+   the audio time a and the time t, both in microseconds, the
+   observation is
+
+   p = p0 + (a - a0) * v
+
+   where p0 is the position of the music that is played at the audio
+   time a0.  If t is not a time of the local clock, it is converted.
+
+   *  The pair SHOULD be one that describes what is heard.  The time up
+      to which the sound has been computed is not suitable: it is ahead
+      by the latency of the output, and it advances in blocks.
+
+   *  In some implementations the pairs advance in blocks too, and
+      single pairs differ from a straight line by some milliseconds.  J
+      has to be larger than this; otherwise the scatter is taken for
+      jumps.
+
+   *  The latency that the system knows is already in the pair, so D is
+      0.  If the output takes longer than the system knows, as some
+      wireless loudspeakers do, D is negative: minus the additional
+      latency.
+
+   *  Observations are also made before the music begins.  Their
+      positions are less than p0.  In this way the whole group knows the
+      beginning in advance.
+
+   *  When the output pauses, this is case 5 in Table 1, with the
+      position of the last observation.  Pairs from before the pause are
+      not used afterwards.
+
+   *  Some systems stop the output after a time of complete silence and
+      go on with another clock.  The pairs then step by some
+      milliseconds, without any change of the music.  A bridge SHOULD
+      prevent this, for example with a signal that is too weak to be
+      heard.
+
+8.  Telling the Delay of a Source
 
    A bridge often has no screen, while the source knows its own delay or
    can be told it.  A source that is connected by MIDI can send the
    following System Exclusive message to the bridge:
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 12]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
 
    +========+=========================================================+
    | Octets | Meaning                                                 |
@@ -601,7 +707,7 @@ Internet-Draft               ta-lslt Bridges                January 2027
    group.  A bridge ignores messages that begin with F0 7D 6C 63 and
    continue in another way.
 
-8.  Following a Timeline: Sinks
+9.  Following a Timeline: Sinks
 
    A converter for a sink reads the timeline and tells the other system.
    With MIDI Time Code and Open Sound Control, if it is known how long
@@ -611,16 +717,18 @@ Internet-Draft               ta-lslt Bridges                January 2027
    is a fixed value.  MIDI Clock is not sent ahead of time in this
    version.
 
-
-
-Kodama                     Expires 5 July 2027                 [Page 11]
-
-Internet-Draft               ta-lslt Bridges                January 2027
-
-
    A converter MUST NOT send MIDI Time Code or MIDI Clock to a source
    that the same timeline follows, because the two would then follow
    each other.
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 13]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
 
    A pending next segment is known before it takes effect.  Where the
    other system can use this, the converter SHOULD announce it, because
@@ -667,16 +775,16 @@ Internet-Draft               ta-lslt Bridges                January 2027
    next sixteenth note      |--- F8 -------------->|
                             |       ...            |
 
-
-
-Kodama                     Expires 5 July 2027                 [Page 12]
-
-Internet-Draft               ta-lslt Bridges                January 2027
-
-
                         Figure 2: Sending MIDI Clock
 
    Figure 2 shows the order of the MIDI Clock messages.
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 14]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
 
    For Open Sound Control, only timelines with Unit 1 are converted.  A
    rate of 1 is normal speed, that is, the Rate field divided by 65536.
@@ -721,21 +829,32 @@ Internet-Draft               ta-lslt Bridges                January 2027
    seconds.  For Open Sound Control, the origin needs to be set close to
    the time of use, for example to the beginning of the day.
 
+   An argument of 0 with start, stop, or continue, as sent when a button
+   is released, is ignored.
+
+   Audio output:  To let a sound be heard at a position, the converter
 
 
 
 
-Kodama                     Expires 5 July 2027                 [Page 13]
+Kodama                     Expires 5 July 2027                 [Page 15]
 
 Internet-Draft               ta-lslt Bridges                January 2027
 
 
-   An argument of 0 with start, stop, or continue, as sent when a button
-   is released, is ignored.
+      determines the time of the local clock at which the timeline
+      reaches the position, and from the latest pair (Section 7.1) the
+      audio time at which the sound has to start.  The latency of the
+      output is then included, except for the part that the system does
+      not know.  The sound has to be planned ahead by more than this
+      latency; 100 to 300 ms are suitable.  The converter computes the
+      audio time anew for each sound, because the clocks drift apart.
+      If the timeline changes, sounds that are planned for a time after
+      the change are planned again.
 
    Other systems can be connected in the same way.
 
-9.  Implementation Status
+10.  Implementation Status
 
    This section is to be removed before publishing as an RFC.
 
@@ -753,7 +872,7 @@ Internet-Draft               ta-lslt Bridges                January 2027
       about 0.25 ms is the resolution of the display.  In another run
       with the first arrangement, it was 1.2 ms late without a value for
       D, and 0.2 ms late after the source had told a delay of 1.15 ms
-      (Section 7).
+      (Section 8).
 
    *  MIDI Clock produced from a timeline was tested with a simulated
       receiver: the messages were at the positions of the timeline, also
@@ -764,27 +883,56 @@ Internet-Draft               ta-lslt Bridges                January 2027
       131.0.  Whether the difference comes from the synthesizer was not
       determined.
 
-10.  Security Considerations
+   *  With the clock of the computer as the source, and without an audio
+      output, the timeline in two devices of a group simulated in a
+      browser was within 0.1 ms of this clock in one browser, and within
+      0.3 ms in two others, where this clock can only be read in steps
+      of 1 ms.
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 16]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
+
+   *  With the same source, a microcontroller connected by USB-MIDI
+      followed the timeline and sent a Note On every half second.  In
+      one browser, in runs of up to 60 seconds, these messages arrived
+      0.1 ms after the time of the computer's clock in the median, and
+      at most 0.6 ms after it.
+
+   *  The audio output as the source was first tested in one browser on
+      one computer with its built-in loudspeakers.  The pairs agreed
+      with a straight line within 0.1 ms, while the time up to which
+      sound had been computed differed from it by 3 to 11 ms, depending
+      on the size of the blocks.  Two devices of a group simulated in
+      the browser were within 0.3 ms of the pairs.  After 30 seconds of
+      complete silence, the pairs stepped by 4 to 20 ms; with a signal
+      of -100 dB they did not.  Whether the pairs agree with the sound
+      in the air was not measured.  Wireless loudspeakers were not
+      tested.  In two other browsers on the same computer, the pairs
+      differed from a straight line by at most 0.5 and 3.6 ms.  In the
+      latter, with J = 3 ms, the scatter was taken for jumps and the
+      timeline moved within a range of 4.4 ms; when the recorded pairs
+      were replayed with J = 6 ms, the range was 0.9 ms.
+
+11.  Security Considerations
 
    The considerations of [TALSLT] apply.  A converter extends them to
    the other system: whoever can send to it, for example by Open Sound
    Control, can change the timelines that it serves.  It SHOULD accept
    messages only from the configured system.
 
-11.  IANA Considerations
+12.  IANA Considerations
 
    This document requests no action from IANA.
 
-12.  References
+13.  References
 
-12.1.  Normative References
-
-
-
-Kodama                     Expires 5 July 2027                 [Page 14]
-
-Internet-Draft               ta-lslt Bridges                January 2027
-
+13.1.  Normative References
 
    [MIDI]     MIDI Association, "MIDI 1.0 Detailed Specification", 1996,
               <https://midi.org/midi-1-0-detailed-specification>.
@@ -797,6 +945,14 @@ Internet-Draft               ta-lslt Bridges                January 2027
               Requirement Levels", BCP 14, RFC 2119,
               DOI 10.17487/RFC2119, March 1997,
               <https://www.rfc-editor.org/rfc/rfc2119>.
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 17]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
 
    [RFC5905]  Mills, D., Martin, J., Ed., Burbank, J., and W. Kasch,
               "Network Time Protocol Version 4: Protocol and Algorithms
@@ -813,12 +969,15 @@ Internet-Draft               ta-lslt Bridges                January 2027
               <https://datatracker.ietf.org/doc/html/draft-kodama-
               talslt-00>.
 
-12.2.  Informative References
+13.2.  Informative References
 
    [RFC7942]  Sheffer, Y. and A. Farrel, "Improving Awareness of Running
               Code: The Implementation Status Section", BCP 205,
               RFC 7942, DOI 10.17487/RFC7942, July 2016,
               <https://www.rfc-editor.org/rfc/rfc7942>.
+
+   [WEBAUDIO] W3C, "Web Audio API", 17 June 2021,
+              <https://www.w3.org/TR/2021/REC-webaudio-20210617/>.
 
 Appendix A.  Change Log
 
@@ -828,25 +987,28 @@ Appendix A.  Change Log
       ta-lslt draft up to version 0.0.14.  Added the production of MIDI
       Clock from a timeline.
 
-   *  0.0.2 (2027-01-01): the implementation is published (Section 9).
+   *  0.0.2 (2027-01-01): the implementation is published (Section 10).
       Nothing else changes.
 
-
-
-
-
-
-
-Kodama                     Expires 5 July 2027                 [Page 15]
-
-Internet-Draft               ta-lslt Bridges                January 2027
-
+   *  0.0.3 (2027-01-01): added the clock of a computer and that of an
+      audio output as sources (Section 7), audio outputs as a sink
+      (Section 9), and the use of arrival times told by the operating
+      system.
 
 Acknowledgments
 
    This document was written with the help of an AI coding assistant.
 
 Author's Address
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 18]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
 
    Hideyuki Kodama
    TripArts Music
@@ -893,4 +1055,10 @@ Author's Address
 
 
 
-Kodama                     Expires 5 July 2027                 [Page 16]
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 19]

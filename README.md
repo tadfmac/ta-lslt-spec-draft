@@ -8,7 +8,7 @@
 
 ta-lslt is a small protocol with which devices on different kinds of local networks share one time base and any number of timelines: computers in an IP network, a device on a USB cable, battery-powered devices on a radio link that knows nothing of IP. A device that is attached to two networks connects them by itself. There is no leader and no server. The time base is not the time of day; ta-lslt does not replace NTP. Any device can change a timeline, changes can be agreed on before they take effect, and devices that were separated return to one time base and one state when they can communicate again. It carries no audio, video, lighting levels, or device control, only the time and how far each timeline has progressed. It is meant for things that have to happen together: sound and lighting in an installation, instruments that share a tempo, exhibits that repeat a programme.
 
-It does not depend on a particular lower layer. The specification defines its use over UDP, over a line between two devices (UART, USB serial, USB-MIDI), and over simple radio systems such as ESP-NOW and [ta-link](https://github.com/tadfmac/ta-link-spec-draft). A second document describes bridges to systems that do not use ta-lslt: how a timeline follows MIDI Time Code, MIDI Clock, or an NTP server, and how MIDI Time Code, MIDI Clock, and Open Sound Control are produced from a timeline.
+It does not depend on a particular lower layer. The specification defines its use over UDP, over a line between two devices (UART, USB serial, USB-MIDI), and over simple radio systems such as ESP-NOW and [ta-link](https://github.com/tadfmac/ta-link-spec-draft). A second document describes bridges to systems that do not use ta-lslt: how a timeline follows MIDI Time Code, MIDI Clock, an NTP server, or the clock of a computer or an audio output, and how MIDI Time Code, MIDI Clock, and Open Sound Control are produced from a timeline.
 
 ta-lslt does not encrypt or authenticate messages, and must not be used for functions on which the safety of people depends.
 
@@ -21,11 +21,11 @@ This repository holds the **editor's copies**, where the next revisions are prep
 | | |
 |---|---|
 | Specification version | 0.0.16 (draft of -01, not submitted) |
-| Version of the bridge document | 0.0.2 |
+| Version of the bridge document | 0.0.3 |
 | Version field in messages | 1 (0x01) |
 | Intended status | Experimental |
 
-Read the main document first; the bridge document is only needed to connect MIDI, NTP, or Open Sound Control.
+Read the main document first; the bridge document is only needed to connect MIDI, NTP, the clock of a computer or an audio output, or Open Sound Control.
 
 The Organization identifier is the Company ID EA:2D:31. The UDP port (57684) is not final: it is for experiments only and must not be used in products. The same applies to the MIDI identifier 0x7D.
 
@@ -83,15 +83,15 @@ The protocol was designed and implemented with the help of an AI coding assistan
 
 ta-lslt は、違う種類のローカルなネットワークの機器が、1 つのタイムベースと、その上の任意の数の「タイムライン」を共有するための、小さなプロトコルです。IP のネットワークのコンピューター、USB のケーブルの先の機器、IP を使わない無線の、電池で動く機器などです。2 つのネットワークにつながった機器は、設定しなくても 2 つをつなぎます。運ぶのは、共有する時間と、それぞれのタイムラインがどこまで進んだかだけです。音声、映像、照明の値、機器の制御は運びません。リーダーもサーバーもありません。タイムベースは実際の時刻ではなく、NTP の代わりではありません。どの機器でもタイムラインを変更でき、変更は効く前に合意できます。離れていた機器は、再び通信できるようになれば、1 つのタイムベースと 1 つの状態に戻ります。インスタレーションの音と照明、テンポを共有する楽器、演目を繰り返す展示など、同時に起きてほしいもののためのプロトコルです。
 
-まず[本体の日本語訳](draft-kodama-talslt-01.ja.md)を読んでください。MIDI、NTP、Open Sound Control とつなぐ方は、続けて[ブリッジの文書の日本語訳](draft-kodama-talslt-bridge-00.ja.md)を読んでください。正は英語版です。
+まず[本体の日本語訳](draft-kodama-talslt-01.ja.md)を読んでください。MIDI、NTP、コンピューターや音声の出力のクロック、Open Sound Control とつなぐ方は、続けて[ブリッジの文書の日本語訳](draft-kodama-talslt-bridge-00.ja.md)を読んでください。正は英語版です。
 
-特定の下位層に依存しません。仕様は、UDP、シリアル接続（UART、USB シリアル）、USB-MIDI 接続、ESP-NOW や [ta-link](https://github.com/tadfmac/ta-link-spec-draft) のようなコネクションレス無線の上での使い方を定めます。ta-lslt を使わないシステムとのブリッジは、もう 1 つの文書に書いています。タイムラインを MIDI タイムコード、MIDI Clock、NTP サーバーに従わせる方法と、タイムラインから MIDI タイムコード、MIDI Clock、Open Sound Control を作る方法です。
+特定の下位層に依存しません。仕様は、UDP、シリアル接続（UART、USB シリアル）、USB-MIDI 接続、ESP-NOW や [ta-link](https://github.com/tadfmac/ta-link-spec-draft) のようなコネクションレス無線の上での使い方を定めます。ta-lslt を使わないシステムとのブリッジは、もう 1 つの文書に書いています。タイムラインを MIDI タイムコード、MIDI Clock、NTP サーバー、コンピューターや音声の出力のクロックに従わせる方法と、タイムラインから MIDI タイムコード、MIDI Clock、Open Sound Control を作る方法です。
 
 暗号化も認証もしません。人の安全に関わる機能に使ってはいけません。
 
 ### 状態
 
-本体の仕様バージョン 0.0.15 を、個人の Internet-Draft（[draft-kodama-talslt-00](https://datatracker.ietf.org/doc/draft-kodama-talslt/)）として、2026-12-31 に IETF へ提出しました。提出した版には、このリポジトリでタグ `draft-kodama-talslt-00` を付けています。Internet-Draft は作業中の文書であり、標準ではなく、IETF が承認したものでもありません。ブリッジの文書（0.0.2）は、まだ提出していません。
+本体の仕様バージョン 0.0.15 を、個人の Internet-Draft（[draft-kodama-talslt-00](https://datatracker.ietf.org/doc/draft-kodama-talslt/)）として、2026-12-31 に IETF へ提出しました。提出した版には、このリポジトリでタグ `draft-kodama-talslt-00` を付けています。Internet-Draft は作業中の文書であり、標準ではなく、IETF が承認したものでもありません。ブリッジの文書（0.0.3）は、まだ提出していません。
 
 このリポジトリにあるのは**編集中の版**で、次の改訂を準備する場所です。提出した版より先に進んでいることがあります。今は 0.0.16（-01 の下書き。未提出）です。3 つのタイムベースが順に出会うと、全員が誤った位置で一致することがある不具合を直し、実装の試験（付録 B）を足し、あいまいだった規則をはっきりさせました。メッセージは変わらず、0.0.15 の機器とも一緒に動きます。
 

@@ -9,8 +9,8 @@
 <meta content="
        ta-lslt lets a group of nearby devices share a time base and timelines.
 This document specifies how a device of such a group connects a timeline to a system that does not
-use ta-lslt: how a timeline follows MIDI Time Code, MIDI Clock, or an NTP
-server, and how MIDI Time Code, MIDI Clock, and Open Sound Control are
+use ta-lslt: how a timeline follows MIDI Time Code, MIDI Clock, an NTP
+server, or the clock of a computer or an audio output, and how MIDI Time Code, MIDI Clock, Open Sound Control, and sounds at given positions are
 produced from a timeline.  The ta-lslt protocol itself is not changed. 
     " name="description">
 <meta content="xml2rfc 3.31.0" name="generator">
@@ -1260,8 +1260,8 @@ li > p:last-of-type:only-child {
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">ta-lslt lets a group of nearby devices share a time base and timelines.
 This document specifies how a device of such a group connects a timeline to a system that does not
-use ta-lslt: how a timeline follows MIDI Time Code, MIDI Clock, or an NTP
-server, and how MIDI Time Code, MIDI Clock, and Open Sound Control are
+use ta-lslt: how a timeline follows MIDI Time Code, MIDI Clock, an NTP
+server, or the clock of a computer or an audio output, and how MIDI Time Code, MIDI Clock, Open Sound Control, and sounds at given positions are
 produced from a timeline.  The ta-lslt protocol itself is not changed.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <div id="status-of-memo">
@@ -1350,39 +1350,47 @@ produced from a timeline.  The ta-lslt protocol itself is not changed.<a href="#
             <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-an-ntp-server-as-a-source" class="internal xref">An NTP Server as a Source</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
-            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-telling-the-delay-of-a-sour" class="internal xref">Telling the Delay of a Source</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
-            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-following-a-timeline-sinks" class="internal xref">Following a Timeline: Sinks</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
-            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-implementation-status" class="internal xref">Implementation Status</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
-            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#section-12" class="auto internal xref">12</a>. <a href="#name-references" class="internal xref">References</a></p>
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-the-clock-of-a-computer-or-" class="internal xref">The Clock of a Computer or of an Audio Output as a Source</a></p>
 <ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.1">
-                <p id="section-toc.1-1.12.2.1.1"><a href="#section-12.1" class="auto internal xref">12.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.2">
-                <p id="section-toc.1-1.12.2.2.1"><a href="#section-12.2" class="auto internal xref">12.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1">
+                <p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1" class="auto internal xref">7.1</a>.  <a href="#name-audio-output" class="internal xref">Audio Output</a></p>
 </li>
             </ul>
 </li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-telling-the-delay-of-a-sour" class="internal xref">Telling the Delay of a Source</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-following-a-timeline-sinks" class="internal xref">Following a Timeline: Sinks</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-implementation-status" class="internal xref">Implementation Status</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
+            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
+            <p id="section-toc.1-1.12.1"><a href="#section-12" class="auto internal xref">12</a>. <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+</li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-change-log" class="internal xref">Change Log</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#section-13" class="auto internal xref">13</a>. <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.1">
+                <p id="section-toc.1-1.13.2.1.1"><a href="#section-13.1" class="auto internal xref">13.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.2">
+                <p id="section-toc.1-1.13.2.2.1"><a href="#section-13.2" class="auto internal xref">13.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.14.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-change-log" class="internal xref">Change Log</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
-            <p id="section-toc.1-1.15.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.15.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
+            <p id="section-toc.1-1.16.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1396,7 +1404,7 @@ produced from a timeline.  The ta-lslt protocol itself is not changed.<a href="#
 <p id="section-1-1">ta-lslt <span>[<a href="#TALSLT" class="cite xref">TALSLT</a>]</span> defines how the devices of a group share timelines.  It leaves
 open how a timeline is connected to other systems.  To the group, a device that makes such a connection is a
 device like any other.  In this document, "bridge" always means a bridge of this kind, not one between two links.<a href="#section-1-1" class="pilcrow">¶</a></p>
-<p id="section-1-2">This document describes this connection for some common systems: MIDI Time Code and MIDI Clock <span>[<a href="#MIDI" class="cite xref">MIDI</a>]</span>, NTP <span>[<a href="#RFC5905" class="cite xref">RFC5905</a>]</span>, and Open Sound Control <span>[<a href="#OSC" class="cite xref">OSC</a>]</span>.  A bridge that connects one of them as described here behaves
+<p id="section-1-2">This document describes this connection for some common systems: MIDI Time Code and MIDI Clock <span>[<a href="#MIDI" class="cite xref">MIDI</a>]</span>, NTP <span>[<a href="#RFC5905" class="cite xref">RFC5905</a>]</span>, the clocks of computers and audio outputs, and Open Sound Control <span>[<a href="#OSC" class="cite xref">OSC</a>]</span>.  A bridge that connects one of them as described here behaves
 predictably, and bridges, sources, and relays of different makers work together.
 An implementation can support any part of this document.  Other systems, and other ways to connect the same ones, are possible.  They
 only have to meet Section 9 of <span>[<a href="#TALSLT" class="cite xref">TALSLT</a>]</span>.<a href="#section-1-2" class="pilcrow">¶</a></p>
@@ -1443,7 +1451,7 @@ appear in all capitals, as shown here.<a href="#section-2.1-1" class="pilcrow">�
 </dl>
 <p id="section-2.2-3">A converter has one of two directions.  With a source, for example a device that sends MIDI Clock, a
 timeline follows the other system (<a href="#source" class="auto internal xref">Section 3</a>).  With a sink, for example a program that shows the elapsed time, the other
-system follows a timeline (<a href="#sink" class="auto internal xref">Section 8</a>).  A converter uses only the interface in Section 7 of <span>[<a href="#TALSLT" class="cite xref">TALSLT</a>]</span>.
+system follows a timeline (<a href="#sink" class="auto internal xref">Section 9</a>).  A converter uses only the interface in Section 7 of <span>[<a href="#TALSLT" class="cite xref">TALSLT</a>]</span>.
 The timeline that it uses is configured.<a href="#section-2.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1455,7 +1463,9 @@ The timeline that it uses is configured.<a href="#section-2.2-3" class="pilcrow"
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-following-a-source" class="section-name selfRef">Following a Source</a>
       </h2>
 <p id="section-3-1">A converter for a source turns what arrives into observations.  An observation is a local time t and
-the position p of the source at that time; t is the time at which the first octet of the message arrived.  <a href="#source-mtc" class="auto internal xref">Section 4</a>, <a href="#source-clock" class="auto internal xref">Section 5</a>, and <a href="#source-ntp" class="auto internal xref">Section 6</a> state how they are obtained.  The rest is the
+the position p of the source at that time; t is the time at which the first octet of the message arrived.  If the operating system tells this time, it <span class="bcp14">SHOULD</span> be used instead of the
+time at which the program reads the message.  <a href="#source-mtc" class="auto internal xref">Section 4</a>, <a href="#source-clock" class="auto internal xref">Section 5</a>, <a href="#source-ntp" class="auto internal xref">Section 6</a>, and <a href="#source-audio" class="auto internal xref">Section 7</a> state how observations are obtained.
+Only with an NTP server is the position a time of day; with the other sources it tells how far something has advanced.  The rest is the
 same for all sources.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <div id="source-delay">
 <section id="section-3.1">
@@ -1472,7 +1482,7 @@ nobody can measure; if it becomes the bridge itself, this delay is inside the gr
           <li class="normal" id="section-3.1-2.2">
             <p id="section-3.1-2.2.1">A converter <span class="bcp14">SHOULD</span> have a setting for the delay D of the source, 0 by default.  An observation made at the local time
 t is used as if it had been made at t - D.  D is a fixed value for the kind of source and connection.  It is not
-adjusted in operation by the converter.  A source can state it (<a href="#delay-message" class="auto internal xref">Section 7</a>).<a href="#section-3.1-2.2.1" class="pilcrow">¶</a></p>
+adjusted in operation by the converter.  A source can state it (<a href="#delay-message" class="auto internal xref">Section 8</a>).<a href="#section-3.1-2.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-3.1-3">D is applied before the timeline is changed.  Positions in TIMELINE messages are
@@ -1498,7 +1508,7 @@ source --&gt; relay --&gt; bridge &lt;==&gt; other devices of the group
             <p id="section-3.2-4.1.1">It passes the messages of the source on at once, unchanged, and in the same order.<a href="#section-3.2-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.2-4.2">
-            <p id="section-3.2-4.2.1">Its delay is part of D.  If the source tells a delay (<a href="#delay-message" class="auto internal xref">Section 7</a>), a relay that knows the delay of its own part of the way <span class="bcp14">SHOULD</span> add it to the
+            <p id="section-3.2-4.2.1">Its delay is part of D.  If the source tells a delay (<a href="#delay-message" class="auto internal xref">Section 8</a>), a relay that knows the delay of its own part of the way <span class="bcp14">SHOULD</span> add it to the
 value before it passes the message on.  This is the only message that a relay changes.<a href="#section-3.2-4.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.2-4.3">
@@ -1591,7 +1601,7 @@ When the source stops, the timeline goes on until Ts and then returns to p.  An 
 change, but at least 1 second.  Case 4 is not used while a next segment is waiting to take effect, because the change would replace it
 (Section 6.3 of <span>[<a href="#TALSLT" class="cite xref">TALSLT</a>]</span>) and the timeline would not be at X.  The Rate <span class="bcp14">SHOULD NOT</span> differ from that of the source by more than 5 percent.
 If the local clock and the shared time base run at different speeds, v is converted to the shared time base.<a href="#section-3.3-9" class="pilcrow">¶</a></p>
-<p id="section-3.3-10">MIDI Clock tells when the source starts (<a href="#source-clock" class="auto internal xref">Section 5</a>).  MIDI Time Code and NTP do not: there, the source starts with the first observation that is made while it is not running.
+<p id="section-3.3-10">MIDI Clock tells when the source starts (<a href="#source-clock" class="auto internal xref">Section 5</a>).  The others do not: there, the source starts with the first observation that is made while it is not running.
 When the source starts, all earlier observations are discarded.  Cases 1, 2, 3, and 5 are handled at once, but after a change, case 1, 2, or 3 is used again only 0.25 seconds later.  A start of the source does not wait for this.  X takes a next
 segment into account that is waiting to take effect.  For case 4, the converter makes one change per interval T, even if there is no difference, so that other
 bridges can see that it is working.  After a start or a jump, the first intervals are shorter: 0.25, 0.5, 1, 2, and 4 seconds, and
@@ -1619,7 +1629,7 @@ then T.  While the source is stopped, no changes are made.<a href="#section-3.3-
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">Limit J</td>
-              <td class="text-left" rowspan="1" colspan="1">20 ms; 10 ms for MIDI Clock; 50 ms for NTP</td>
+              <td class="text-left" rowspan="1" colspan="1">20 ms; 10 ms for MIDI Clock; 50 ms for NTP; 3 ms for the clock of a computer; 6 ms for an audio output</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">Time used for the line</td>
@@ -1827,13 +1837,74 @@ not synchronized is not used.<a href="#section-6-4" class="pilcrow">¶</a></p>
 <p id="section-6-5">The shared time base does not become the time of day by this; only the position of this timeline does.<a href="#section-6-5" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="delay-message">
+<div id="source-audio">
 <section id="section-7">
-      <h2 id="name-telling-the-delay-of-a-sour">
-<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-telling-the-delay-of-a-sour" class="section-name selfRef">Telling the Delay of a Source</a>
+      <h2 id="name-the-clock-of-a-computer-or-">
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-the-clock-of-a-computer-or-" class="section-name selfRef">The Clock of a Computer or of an Audio Output as a Source</a>
       </h2>
-<p id="section-7-1">A bridge often has no screen, while the source knows its own delay or can be told it.  A
-source that is connected by MIDI can send the following System Exclusive message to the bridge:<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-1">A program that plays something by the precise clock of its computer, such as animations or MIDI messages with a time, can let the timeline follow this clock.
+The program is the bridge, and the clock is one that advances evenly and is never set, for example
+performance.now() in a web browser.  Such a clock has no agreed beginning.  It is not converted to the time of day; only how far it has advanced since the start is used.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-2">The timeline has Unit 1, or Unit 2 if the tempo is constant and known.  The usual speed v is 1, or the number of quarter notes per minute divided by 60.
+With t as the present time and t0 as the time at which the position is p0, both in microseconds, the observation is<a href="#section-7-2" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-7-3">
+<pre>
+p = p0 + (t - t0) * v
+</pre><a href="#section-7-3" class="pilcrow">¶</a>
+</div>
+<p id="section-7-4">This clock is usually also the local clock.  Then the observations are exact, D is 0, and nothing has to be measured.  Without the converter,
+a timeline that was started once would advance with the shared time base, which runs at a slightly different speed.<a href="#section-7-4" class="pilcrow">¶</a></p>
+<div id="audio-clock">
+<section id="section-7.1">
+        <h3 id="name-audio-output">
+<a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-audio-output" class="section-name selfRef">Audio Output</a>
+        </h3>
+<p id="section-7.1-1">An audio output has a clock of its own, which runs at a slightly different speed than the clock of the computer.  Music that is being played
+cannot follow another clock without a change of its sound.  Therefore the timeline follows the music.  The bridge is the device that
+plays it.<a href="#section-7.1-1" class="pilcrow">¶</a></p>
+<p id="section-7.1-2">This is only needed for longer pieces of music, where the difference between the two clocks becomes audible.  The Unit and the usual speed are as above.<a href="#section-7.1-2" class="pilcrow">¶</a></p>
+<p id="section-7.1-3">Many operating systems and programming interfaces tell which point of the audio clock is heard at which time of the clock of
+the computer, for example getOutputTimestamp() in <span>[<a href="#WEBAUDIO" class="cite xref">WEBAUDIO</a>]</span>.  From such a pair, the audio time a and the time t, both in microseconds, the observation is<a href="#section-7.1-3" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-7.1-4">
+<pre>
+p = p0 + (a - a0) * v
+</pre><a href="#section-7.1-4" class="pilcrow">¶</a>
+</div>
+<p id="section-7.1-5">where p0 is the position of the music that is played at the audio time a0.  If t is not a time of the local clock, it is converted.<a href="#section-7.1-5" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-7.1-6.1">
+            <p id="section-7.1-6.1.1">The pair <span class="bcp14">SHOULD</span> be one that describes what is heard.  The time up to which the sound has been computed is not suitable: it is ahead by the latency of the
+output, and it advances in blocks.<a href="#section-7.1-6.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-7.1-6.2">
+            <p id="section-7.1-6.2.1">In some implementations the pairs advance in blocks too, and single pairs differ from a straight line by some milliseconds.  J has to be larger than this; otherwise the scatter is taken for jumps.<a href="#section-7.1-6.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-7.1-6.3">
+            <p id="section-7.1-6.3.1">The latency that the system knows is already in the pair, so D is 0.  If the output takes longer than the system knows, as some
+wireless loudspeakers do, D is negative: minus the additional latency.<a href="#section-7.1-6.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-7.1-6.4">
+            <p id="section-7.1-6.4.1">Observations are also made before the music begins.  Their positions are less than p0.  In this way the whole group knows the beginning in advance.<a href="#section-7.1-6.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-7.1-6.5">
+            <p id="section-7.1-6.5.1">When the output pauses, this is case 5 in <a href="#tab-source" class="auto internal xref">Table 1</a>, with the position of the last observation.  Pairs from before the pause are not used afterwards.<a href="#section-7.1-6.5.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-7.1-6.6">
+            <p id="section-7.1-6.6.1">Some systems stop the output after a time of complete silence and go on with another clock.  The pairs then step by some
+milliseconds, without any change of the music.  A bridge <span class="bcp14">SHOULD</span> prevent this, for example with a signal that is too weak to be heard.<a href="#section-7.1-6.6.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+</section>
+</div>
+<div id="delay-message">
+<section id="section-8">
+      <h2 id="name-telling-the-delay-of-a-sour">
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-telling-the-delay-of-a-sour" class="section-name selfRef">Telling the Delay of a Source</a>
+      </h2>
+<p id="section-8-1">A bridge often has no screen, while the source knows its own delay or can be told it.  A
+source that is connected by MIDI can send the following System Exclusive message to the bridge:<a href="#section-8-1" class="pilcrow">¶</a></p>
 <span id="name-delay-of-a-source"></span><div id="tab-delay">
 <table class="center" id="table-5">
         <caption>
@@ -1866,53 +1937,53 @@ source that is connected by MIDI can send the following System Exclusive message
         </tbody>
       </table>
 </div>
-<p id="section-7-3">For example, F0 7D 6C 63 01 7E 08 00 F7 tells a delay of 1150 microseconds.<a href="#section-7-3" class="pilcrow">¶</a></p>
-<p id="section-7-4">"When a message of mine reaches you, it states the position that I had D ago."  The value covers everything between the position in the source and the arrival
+<p id="section-8-3">For example, F0 7D 6C 63 01 7E 08 00 F7 tells a delay of 1150 microseconds.<a href="#section-8-3" class="pilcrow">¶</a></p>
+<p id="section-8-4">"When a message of mine reaches you, it states the position that I had D ago."  The value covers everything between the position in the source and the arrival
 at the next receiver; relays on the way add their part (<a href="#source-relay" class="auto internal xref">Section 3.2</a>).  It applies to the MIDI Time Code and MIDI Clock that arrive by the same connection, and
 replaces the configured value until the bridge restarts.  The source, or the relay in its place, <span class="bcp14">SHOULD</span> send it when it is connected and before
-each start.  It is a fixed value and <span class="bcp14">SHOULD NOT</span> be changed while the source runs.<a href="#section-7-4" class="pilcrow">¶</a></p>
-<p id="section-7-5">This message is between the source, relays, and the bridge only.  It is not a ta-lslt message, and a bridge <span class="bcp14">MUST NOT</span> pass it on to the
-group.  A bridge ignores messages that begin with F0 7D 6C 63 and continue in another way.<a href="#section-7-5" class="pilcrow">¶</a></p>
+each start.  It is a fixed value and <span class="bcp14">SHOULD NOT</span> be changed while the source runs.<a href="#section-8-4" class="pilcrow">¶</a></p>
+<p id="section-8-5">This message is between the source, relays, and the bridge only.  It is not a ta-lslt message, and a bridge <span class="bcp14">MUST NOT</span> pass it on to the
+group.  A bridge ignores messages that begin with F0 7D 6C 63 and continue in another way.<a href="#section-8-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sink">
-<section id="section-8">
+<section id="section-9">
       <h2 id="name-following-a-timeline-sinks">
-<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-following-a-timeline-sinks" class="section-name selfRef">Following a Timeline: Sinks</a>
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-following-a-timeline-sinks" class="section-name selfRef">Following a Timeline: Sinks</a>
       </h2>
-<p id="section-8-1">A converter for a sink reads the timeline and tells the other system.  With MIDI Time Code and Open Sound Control, if it is known how long the other system takes until its
+<p id="section-9-1">A converter for a sink reads the timeline and tells the other system.  With MIDI Time Code and Open Sound Control, if it is known how long the other system takes until its
 output is seen or heard, the converter tells everything ahead of time by this latency: it uses the position at the present time plus the
-latency.  Like D, the latency is a fixed value.  MIDI Clock is not sent ahead of time in this version.<a href="#section-8-1" class="pilcrow">¶</a></p>
-<p id="section-8-2">A converter <span class="bcp14">MUST NOT</span> send MIDI Time Code or MIDI Clock to a source that the same timeline follows, because the two would then follow each other.<a href="#section-8-2" class="pilcrow">¶</a></p>
-<p id="section-8-3">A pending next segment is known before it takes effect.  Where the other system can use this, the converter <span class="bcp14">SHOULD</span> announce it, because a system
-that is told only at the moment of the change is always late.<a href="#section-8-3" class="pilcrow">¶</a></p>
-<span class="break"></span><dl class="dlParallel" id="section-8-4">
-        <dt id="section-8-4.1">MIDI Time Code:</dt>
-        <dd style="margin-left: 1.5em" id="section-8-4.2">
-          <p id="section-8-4.2.1">Only for Unit 1.  The type in <a href="#tab-mtc" class="auto internal xref">Table 3</a> is configured.  A position of 24 hours or more is sent as the remainder after division by 24 hours.  While the Rate is positive, the converter sends the Quarter Frame messages, each at the time at which the position reaches
+latency.  Like D, the latency is a fixed value.  MIDI Clock is not sent ahead of time in this version.<a href="#section-9-1" class="pilcrow">¶</a></p>
+<p id="section-9-2">A converter <span class="bcp14">MUST NOT</span> send MIDI Time Code or MIDI Clock to a source that the same timeline follows, because the two would then follow each other.<a href="#section-9-2" class="pilcrow">¶</a></p>
+<p id="section-9-3">A pending next segment is known before it takes effect.  Where the other system can use this, the converter <span class="bcp14">SHOULD</span> announce it, because a system
+that is told only at the moment of the change is always late.<a href="#section-9-3" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-9-4">
+        <dt id="section-9-4.1">MIDI Time Code:</dt>
+        <dd style="margin-left: 1.5em" id="section-9-4.2">
+          <p id="section-9-4.2.1">Only for Unit 1.  The type in <a href="#tab-mtc" class="auto internal xref">Table 3</a> is configured.  A position of 24 hours or more is sent as the remainder after division by 24 hours.  While the Rate is positive, the converter sends the Quarter Frame messages, each at the time at which the position reaches
 it, beginning with piece 0 of a time code with an even frame number.  When the timeline starts, stops, or jumps, it sends one
-Full Message.  Before position 0, nothing is sent.<a href="#section-8-4.2.1" class="pilcrow">¶</a></p>
+Full Message.  Before position 0, nothing is sent.<a href="#section-9-4.2.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-8-4.3">MIDI Clock:</dt>
-        <dd style="margin-left: 1.5em" id="section-8-4.4">
-          <p id="section-8-4.4.1">Only for Unit 2.  While the Rate is positive, the converter sends a Timing Clock (F8) each time the position reaches a multiple of 1000000 / 24, so
+<dt id="section-9-4.3">MIDI Clock:</dt>
+        <dd style="margin-left: 1.5em" id="section-9-4.4">
+          <p id="section-9-4.4.1">Only for Unit 2.  While the Rate is positive, the converter sends a Timing Clock (F8) each time the position reaches a multiple of 1000000 / 24, so
 a change of the tempo needs no message of its own.  When the timeline starts from position 0, Start (FA) comes before the first one.  When it goes on from another position,
 the converter sends Song Position Pointer (F2) with the next sixteenth note, that is, the next multiple of 250000, and Continue (FB), and the Timing Clock messages begin
 at that note.  When the timeline stops or jumps, it sends Stop (FC); after a jump, it goes on as from another position.  Before position 0, nothing is sent.  While the timeline is stopped, no Timing Clock
-is sent, because its state then contains no tempo.  Song Position Pointer counts up to 16383 sixteenth notes and then begins again at 0.<a href="#section-8-4.4.1" class="pilcrow">¶</a></p>
+is sent, because its state then contains no tempo.  Song Position Pointer counts up to 16383 sixteenth notes and then begins again at 0.<a href="#section-9-4.4.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-8-4.5">Open Sound Control <span>[<a href="#OSC" class="cite xref">OSC</a>]</span>:</dt>
-        <dd style="margin-left: 1.5em" id="section-8-4.6">
-          <p id="section-8-4.6.1">The addresses in <a href="#tab-osc" class="auto internal xref">Table 6</a>, where n is the Timeline Number.  Times and positions are in seconds, and all
-numbers are floating-point numbers (f) except where i is given.<a href="#section-8-4.6.1" class="pilcrow">¶</a></p>
+<dt id="section-9-4.5">Open Sound Control <span>[<a href="#OSC" class="cite xref">OSC</a>]</span>:</dt>
+        <dd style="margin-left: 1.5em" id="section-9-4.6">
+          <p id="section-9-4.6.1">The addresses in <a href="#tab-osc" class="auto internal xref">Table 6</a>, where n is the Timeline Number.  Times and positions are in seconds, and all
+numbers are floating-point numbers (f) except where i is given.<a href="#section-9-4.6.1" class="pilcrow">¶</a></p>
 </dd>
       <dd class="break"></dd>
 </dl>
 <span id="name-sending-midi-clock"></span><div id="fig-sink-clock">
 <figure id="figure-2">
-        <div class="alignLeft art-text artwork" id="section-8-5.1">
+        <div class="alignLeft art-text artwork" id="section-9-5.1">
 <pre>
 Timeline                 Converter              Other system
                          |                      |
@@ -1932,8 +2003,8 @@ next sixteenth note      |--- F8 --------------&gt;|
 <a href="#name-sending-midi-clock" class="selfRef">Sending MIDI Clock</a>
         </figcaption></figure>
 </div>
-<p id="section-8-6"><a href="#fig-sink-clock" class="auto internal xref">Figure 2</a> shows the order of the MIDI Clock messages.<a href="#section-8-6" class="pilcrow">¶</a></p>
-<p id="section-8-7">For Open Sound Control, only timelines with Unit 1 are converted.  A rate of 1 is normal speed, that is, the Rate field divided by 65536.<a href="#section-8-7" class="pilcrow">¶</a></p>
+<p id="section-9-6"><a href="#fig-sink-clock" class="auto internal xref">Figure 2</a> shows the order of the MIDI Clock messages.<a href="#section-9-6" class="pilcrow">¶</a></p>
+<p id="section-9-7">For Open Sound Control, only timelines with Unit 1 are converted.  A rate of 1 is normal speed, that is, the Rate field divided by 65536.<a href="#section-9-7" class="pilcrow">¶</a></p>
 <span id="name-open-sound-control"></span><div id="tab-osc">
 <table class="center" id="table-6">
         <caption>
@@ -1991,64 +2062,88 @@ next sixteenth note      |--- F8 --------------&gt;|
         </tbody>
       </table>
 </div>
-<p id="section-8-9">The transport, for example UDP, and the addresses and ports are configured.<a href="#section-8-9" class="pilcrow">¶</a></p>
-<p id="section-8-10">These numbers have 32 bits.  A large position is therefore coarse: in steps of about 0.25 ms after 1 hour and 8 ms after 24 hours.  A timeline that follows an NTP server
-with the origin 0 has a position of more than 1.7 billion seconds, which is sent in steps of 128 seconds.  For Open Sound Control, the origin needs to be set close to the time of use, for example to the beginning of the day.<a href="#section-8-10" class="pilcrow">¶</a></p>
-<p id="section-8-11">An argument of 0 with start, stop, or continue, as sent when a button is released, is ignored.<a href="#section-8-11" class="pilcrow">¶</a></p>
-<p id="section-8-12">Other systems can be connected in the same way.<a href="#section-8-12" class="pilcrow">¶</a></p>
+<p id="section-9-9">The transport, for example UDP, and the addresses and ports are configured.<a href="#section-9-9" class="pilcrow">¶</a></p>
+<p id="section-9-10">These numbers have 32 bits.  A large position is therefore coarse: in steps of about 0.25 ms after 1 hour and 8 ms after 24 hours.  A timeline that follows an NTP server
+with the origin 0 has a position of more than 1.7 billion seconds, which is sent in steps of 128 seconds.  For Open Sound Control, the origin needs to be set close to the time of use, for example to the beginning of the day.<a href="#section-9-10" class="pilcrow">¶</a></p>
+<p id="section-9-11">An argument of 0 with start, stop, or continue, as sent when a button is released, is ignored.<a href="#section-9-11" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-9-12">
+        <dt id="section-9-12.1">Audio output:</dt>
+        <dd style="margin-left: 1.5em" id="section-9-12.2">
+          <p id="section-9-12.2.1">To let a sound be heard at a position, the converter determines the time of the local clock at which the timeline reaches the position, and from the latest pair
+(<a href="#audio-clock" class="auto internal xref">Section 7.1</a>) the audio time at which the sound has to start.  The latency of the output is then included, except for the part that the system does not know.  The sound has to be planned ahead by more than
+this latency; 100 to 300 ms are suitable.  The converter computes the audio time anew for each sound, because the clocks drift apart.
+If the timeline changes, sounds that are planned for a time after the change are planned again.<a href="#section-9-12.2.1" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
+<p id="section-9-13">Other systems can be connected in the same way.<a href="#section-9-13" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="status">
-<section id="section-9">
+<section id="section-10">
       <h2 id="name-implementation-status">
-<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-implementation-status" class="section-name selfRef">Implementation Status</a>
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-implementation-status" class="section-name selfRef">Implementation Status</a>
       </h2>
-<p id="section-9-1">This section is to be removed before publishing as an RFC.<a href="#section-9-1" class="pilcrow">¶</a></p>
-<p id="section-9-2">This section follows <span>[<a href="#RFC7942" class="cite xref">RFC7942</a>]</span>.  There is one experimental implementation, by the author.  It contains all converters of this document and is part of the reference implementation of ta-lslt, available at
-<span>&lt;<a href="https://github.com/tadfmac/ta-lslt">https://github.com/tadfmac/ta-lslt</a>&gt;</span> under the Apache License 2.0.<a href="#section-9-2" class="pilcrow">¶</a></p>
+<p id="section-10-1">This section is to be removed before publishing as an RFC.<a href="#section-10-1" class="pilcrow">¶</a></p>
+<p id="section-10-2">This section follows <span>[<a href="#RFC7942" class="cite xref">RFC7942</a>]</span>.  There is one experimental implementation, by the author.  It contains all converters of this document and is part of the reference implementation of ta-lslt, available at
+<span>&lt;<a href="https://github.com/tadfmac/ta-lslt">https://github.com/tadfmac/ta-lslt</a>&gt;</span> under the Apache License 2.0.<a href="#section-10-2" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-9-3.1">
-          <p id="section-9-3.1.1">A microcontroller that only sends MIDI Clock over USB as the source (<a href="#source" class="auto internal xref">Section 3</a>), and a wireless microcontroller at the
+<li class="normal" id="section-10-3.1">
+          <p id="section-10-3.1.1">A microcontroller that only sends MIDI Clock over USB as the source (<a href="#source" class="auto internal xref">Section 3</a>), and a wireless microcontroller at the
 other end of the group.  With a computer that only passed the messages on to the bridge, the
 timeline was 1.4 ms late in the median.  With that computer as the bridge it was 0.3 ms late,
 of which about 0.25 ms is the resolution of the display.  In another run with the first arrangement, it was
-1.2 ms late without a value for D, and 0.2 ms late after the source had told a delay of 1.15 ms (<a href="#delay-message" class="auto internal xref">Section 7</a>).<a href="#section-9-3.1.1" class="pilcrow">¶</a></p>
+1.2 ms late without a value for D, and 0.2 ms late after the source had told a delay of 1.15 ms (<a href="#delay-message" class="auto internal xref">Section 8</a>).<a href="#section-10-3.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-9-3.2">
-          <p id="section-9-3.2.1">MIDI Clock produced from a timeline was tested with a simulated receiver: the messages were at the positions of the timeline,
+        <li class="normal" id="section-10-3.2">
+          <p id="section-10-3.2.1">MIDI Clock produced from a timeline was tested with a simulated receiver: the messages were at the positions of the timeline,
 also while the tempo was being changed.  With a
 synthesizer connected by USB, the arpeggiator followed changes of the tempo that were made in the group.  At 131 quarter notes per minute, it ran at 131.3 over 25 seconds, while
-a wireless device of the group was at 131.0.  Whether the difference comes from the synthesizer was not determined.<a href="#section-9-3.2.1" class="pilcrow">¶</a></p>
+a wireless device of the group was at 131.0.  Whether the difference comes from the synthesizer was not determined.<a href="#section-10-3.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-10-3.3">
+          <p id="section-10-3.3.1">With the clock of the computer as the source, and without an audio output, the timeline in two devices of a group simulated in a browser was within 0.1 ms of this clock in one browser, and within 0.3 ms in two others, where this clock can only be read in steps of 1 ms.<a href="#section-10-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-10-3.4">
+          <p id="section-10-3.4.1">With the same source, a microcontroller connected by USB-MIDI followed the timeline and sent a Note On every half second.  In one browser, in runs of up to 60 seconds, these messages arrived 0.1 ms after the time of the computer's clock in the median, and at most 0.6 ms after it.<a href="#section-10-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-10-3.5">
+          <p id="section-10-3.5.1">The audio output as the source was first tested in one browser on one computer with its built-in loudspeakers.  The pairs agreed with a straight line within 0.1 ms, while the time up to which sound had been computed differed from
+it by 3 to 11 ms, depending on the size of the blocks.  Two devices of a group simulated in the browser
+were within 0.3 ms of the pairs.  After 30 seconds of complete silence, the pairs stepped by 4 to 20 ms; with a signal of -100 dB they did not.  Whether the pairs
+agree with the sound in the air was not measured.  Wireless loudspeakers were not tested.  In two other browsers on the same computer, the pairs
+differed from a straight line by at most 0.5 and 3.6 ms.  In the latter, with J = 3 ms, the scatter was taken for jumps and the timeline moved within a range of 4.4 ms; when the recorded pairs were
+replayed with J = 6 ms, the range was 0.9 ms.<a href="#section-10-3.5.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
 </div>
 <div id="security">
-<section id="section-10">
+<section id="section-11">
       <h2 id="name-security-considerations">
-<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-10-1">The considerations of <span>[<a href="#TALSLT" class="cite xref">TALSLT</a>]</span> apply.  A converter extends them to the other system: whoever can send to it, for example by Open Sound Control, can change the timelines
-that it serves.  It <span class="bcp14">SHOULD</span> accept messages only from the configured system.<a href="#section-10-1" class="pilcrow">¶</a></p>
+<p id="section-11-1">The considerations of <span>[<a href="#TALSLT" class="cite xref">TALSLT</a>]</span> apply.  A converter extends them to the other system: whoever can send to it, for example by Open Sound Control, can change the timelines
+that it serves.  It <span class="bcp14">SHOULD</span> accept messages only from the configured system.<a href="#section-11-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana">
-<section id="section-11">
+<section id="section-12">
       <h2 id="name-iana-considerations">
-<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+<a href="#section-12" class="section-number selfRef">12. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
-<p id="section-11-1">This document requests no action from IANA.<a href="#section-11-1" class="pilcrow">¶</a></p>
+<p id="section-12-1">This document requests no action from IANA.<a href="#section-12-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-combined-references">
-<section id="section-12">
+<section id="section-13">
       <h2 id="name-references">
-<a href="#section-12" class="section-number selfRef">12. </a><a href="#name-references" class="section-name selfRef">References</a>
+<a href="#section-13" class="section-number selfRef">13. </a><a href="#name-references" class="section-name selfRef">References</a>
       </h2>
 <div id="sec-normative-references">
-<section id="section-12.1">
+<section id="section-13.1">
         <h3 id="name-normative-references">
-<a href="#section-12.1" class="section-number selfRef">12.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<a href="#section-13.1" class="section-number selfRef">13.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
 <dt id="MIDI">[MIDI]</dt>
@@ -2079,14 +2174,18 @@ that it serves.  It <span class="bcp14">SHOULD</span> accept messages only from 
 </section>
 </div>
 <div id="sec-informative-references">
-<section id="section-12.2">
+<section id="section-13.2">
         <h3 id="name-informative-references">
-<a href="#section-12.2" class="section-number selfRef">12.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+<a href="#section-13.2" class="section-number selfRef">13.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
 <dt id="RFC7942">[RFC7942]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Sheffer, Y.</span> and <span class="refAuthor">A. Farrel</span>, <span class="refTitle">"Improving Awareness of Running Code: The Implementation Status Section"</span>, <span class="seriesInfo">BCP 205</span>, <span class="seriesInfo">RFC 7942</span>, <span class="seriesInfo">DOI 10.17487/RFC7942</span>, <time datetime="2016-07" class="refDate">July 2016</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7942">https://www.rfc-editor.org/rfc/rfc7942</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="WEBAUDIO">[WEBAUDIO]</dt>
+      <dd>
+<span class="refAuthor">W3C</span>, <span class="refTitle">"Web Audio API"</span>, <time datetime="2021-06-17" class="refDate">17 June 2021</time>, <span>&lt;<a href="https://www.w3.org/TR/2021/REC-webaudio-20210617/">https://www.w3.org/TR/2021/REC-webaudio-20210617/</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -2105,7 +2204,10 @@ that it serves.  It <span class="bcp14">SHOULD</span> accept messages only from 
 from a timeline.<a href="#appendix-A-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-A-2.2">
-          <p id="appendix-A-2.2.1">0.0.2 (2027-01-01): the implementation is published (<a href="#status" class="auto internal xref">Section 9</a>).  Nothing else changes.<a href="#appendix-A-2.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-2.2.1">0.0.2 (2027-01-01): the implementation is published (<a href="#status" class="auto internal xref">Section 10</a>).  Nothing else changes.<a href="#appendix-A-2.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-2.3">
+          <p id="appendix-A-2.3.1">0.0.3 (2027-01-01): added the clock of a computer and that of an audio output as sources (<a href="#source-audio" class="auto internal xref">Section 7</a>), audio outputs as a sink (<a href="#sink" class="auto internal xref">Section 9</a>), and the use of arrival times told by the operating system.<a href="#appendix-A-2.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>

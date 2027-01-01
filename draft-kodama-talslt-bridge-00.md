@@ -44,13 +44,19 @@ normative:
 
 informative:
   RFC7942:
+  WEBAUDIO:
+    title: "Web Audio API"
+    author:
+      org: W3C
+    date: 2021-06-17
+    target: https://www.w3.org/TR/2021/REC-webaudio-20210617/
 
 --- abstract
 
 ta-lslt lets a group of nearby devices share a time base and timelines.
 This document specifies how a device of such a group connects a timeline to a system that does not
-use ta-lslt: how a timeline follows MIDI Time Code, MIDI Clock, or an NTP
-server, and how MIDI Time Code, MIDI Clock, and Open Sound Control are
+use ta-lslt: how a timeline follows MIDI Time Code, MIDI Clock, an NTP
+server, or the clock of a computer or an audio output, and how MIDI Time Code, MIDI Clock, Open Sound Control, and sounds at given positions are
 produced from a timeline.  The ta-lslt protocol itself is not changed.
 
 --- middle
@@ -61,7 +67,7 @@ ta-lslt {{TALSLT}} defines how the devices of a group share timelines.  It leave
 open how a timeline is connected to other systems.  To the group, a device that makes such a connection is a
 device like any other.  In this document, "bridge" always means a bridge of this kind, not one between two links.
 
-This document describes this connection for some common systems: MIDI Time Code and MIDI Clock {{MIDI}}, NTP {{RFC5905}}, and Open Sound Control {{OSC}}.  A bridge that connects one of them as described here behaves
+This document describes this connection for some common systems: MIDI Time Code and MIDI Clock {{MIDI}}, NTP {{RFC5905}}, the clocks of computers and audio outputs, and Open Sound Control {{OSC}}.  A bridge that connects one of them as described here behaves
 predictably, and bridges, sources, and relays of different makers work together.
 An implementation can support any part of this document.  Other systems, and other ways to connect the same ones, are possible.  They
 only have to meet Section 9 of {{TALSLT}}.
@@ -93,7 +99,9 @@ The timeline that it uses is configured.
 # Following a Source {#source}
 
 A converter for a source turns what arrives into observations.  An observation is a local time t and
-the position p of the source at that time; t is the time at which the first octet of the message arrived.  {{source-mtc}}, {{source-clock}}, and {{source-ntp}} state how they are obtained.  The rest is the
+the position p of the source at that time; t is the time at which the first octet of the message arrived.  If the operating system tells this time, it SHOULD be used instead of the
+time at which the program reads the message.  {{source-mtc}}, {{source-clock}}, {{source-ntp}}, and {{source-audio}} state how observations are obtained.
+Only with an NTP server is the position a time of day; with the other sources it tells how far something has advanced.  The rest is the
 same for all sources.
 
 ## Delay of the Source {#source-delay}
@@ -166,7 +174,7 @@ change, but at least 1 second.  Case 4 is not used while a next segment is waiti
 (Section 6.3 of {{TALSLT}}) and the timeline would not be at X.  The Rate SHOULD NOT differ from that of the source by more than 5 percent.
 If the local clock and the shared time base run at different speeds, v is converted to the shared time base.
 
-MIDI Clock tells when the source starts ({{source-clock}}).  MIDI Time Code and NTP do not: there, the source starts with the first observation that is made while it is not running.
+MIDI Clock tells when the source starts ({{source-clock}}).  The others do not: there, the source starts with the first observation that is made while it is not running.
 When the source starts, all earlier observations are discarded.  Cases 1, 2, 3, and 5 are handled at once, but after a change, case 1, 2, or 3 is used again only 0.25 seconds later.  A start of the source does not wait for this.  X takes a next
 segment into account that is waiting to take effect.  For case 4, the converter makes one change per interval T, even if there is no difference, so that other
 bridges can see that it is working.  After a start or a jump, the first intervals are shorter: 0.25, 0.5, 1, 2, and 4 seconds, and
@@ -176,7 +184,7 @@ then T.  While the source is stopped, no changes are made.
 |---|---|
 | Lead time L | 200 ms |
 | Interval T | 5 s |
-| Limit J | 20 ms; 10 ms for MIDI Clock; 50 ms for NTP |
+| Limit J | 20 ms; 10 ms for MIDI Clock; 50 ms for NTP; 3 ms for the clock of a computer; 6 ms for an audio output |
 | Time used for the line | 10 s; 4 s for MIDI Clock; the last 16 answers for NTP |
 | Shortest time for the speed | 3 s; 1 s for MIDI Clock; 3 answers for NTP |
 {: #tab-source-constants title="Values for converters"}
@@ -301,6 +309,49 @@ not synchronized is not used.
 
 The shared time base does not become the time of day by this; only the position of this timeline does.
 
+# The Clock of a Computer or of an Audio Output as a Source {#source-audio}
+
+A program that plays something by the precise clock of its computer, such as animations or MIDI messages with a time, can let the timeline follow this clock.
+The program is the bridge, and the clock is one that advances evenly and is never set, for example
+performance.now() in a web browser.  Such a clock has no agreed beginning.  It is not converted to the time of day; only how far it has advanced since the start is used.
+
+The timeline has Unit 1, or Unit 2 if the tempo is constant and known.  The usual speed v is 1, or the number of quarter notes per minute divided by 60.
+With t as the present time and t0 as the time at which the position is p0, both in microseconds, the observation is
+
+~~~
+p = p0 + (t - t0) * v
+~~~
+
+This clock is usually also the local clock.  Then the observations are exact, D is 0, and nothing has to be measured.  Without the converter,
+a timeline that was started once would advance with the shared time base, which runs at a slightly different speed.
+
+## Audio Output {#audio-clock}
+
+An audio output has a clock of its own, which runs at a slightly different speed than the clock of the computer.  Music that is being played
+cannot follow another clock without a change of its sound.  Therefore the timeline follows the music.  The bridge is the device that
+plays it.
+
+This is only needed for longer pieces of music, where the difference between the two clocks becomes audible.  The Unit and the usual speed are as above.
+
+Many operating systems and programming interfaces tell which point of the audio clock is heard at which time of the clock of
+the computer, for example getOutputTimestamp() in {{WEBAUDIO}}.  From such a pair, the audio time a and the time t, both in microseconds, the observation is
+
+~~~
+p = p0 + (a - a0) * v
+~~~
+
+where p0 is the position of the music that is played at the audio time a0.  If t is not a time of the local clock, it is converted.
+
+* The pair SHOULD be one that describes what is heard.  The time up to which the sound has been computed is not suitable: it is ahead by the latency of the
+  output, and it advances in blocks.
+* In some implementations the pairs advance in blocks too, and single pairs differ from a straight line by some milliseconds.  J has to be larger than this; otherwise the scatter is taken for jumps.
+* The latency that the system knows is already in the pair, so D is 0.  If the output takes longer than the system knows, as some
+  wireless loudspeakers do, D is negative: minus the additional latency.
+* Observations are also made before the music begins.  Their positions are less than p0.  In this way the whole group knows the beginning in advance.
+* When the output pauses, this is case 5 in {{tab-source}}, with the position of the last observation.  Pairs from before the pause are not used afterwards.
+* Some systems stop the output after a time of complete silence and go on with another clock.  The pairs then step by some
+  milliseconds, without any change of the music.  A bridge SHOULD prevent this, for example with a signal that is too weak to be heard.
+
 # Telling the Delay of a Source {#delay-message}
 
 A bridge often has no screen, while the source knows its own delay or can be told it.  A
@@ -390,6 +441,12 @@ with the origin 0 has a position of more than 1.7 billion seconds, which is sent
 
 An argument of 0 with start, stop, or continue, as sent when a button is released, is ignored.
 
+Audio output:
+: To let a sound be heard at a position, the converter determines the time of the local clock at which the timeline reaches the position, and from the latest pair
+  ({{audio-clock}}) the audio time at which the sound has to start.  The latency of the output is then included, except for the part that the system does not know.  The sound has to be planned ahead by more than
+  this latency; 100 to 300 ms are suitable.  The converter computes the audio time anew for each sound, because the clocks drift apart.
+  If the timeline changes, sounds that are planned for a time after the change are planned again.
+
 Other systems can be connected in the same way.
 
 # Implementation Status {#status}
@@ -407,6 +464,14 @@ This section follows {{RFC7942}}.  There is one experimental implementation, by 
   also while the tempo was being changed.  With a
   synthesizer connected by USB, the arpeggiator followed changes of the tempo that were made in the group.  At 131 quarter notes per minute, it ran at 131.3 over 25 seconds, while
   a wireless device of the group was at 131.0.  Whether the difference comes from the synthesizer was not determined.
+* With the clock of the computer as the source, and without an audio output, the timeline in two devices of a group simulated in a browser was within 0.1 ms of this clock in one browser, and within 0.3 ms in two others, where this clock can only be read in steps of 1 ms.
+* With the same source, a microcontroller connected by USB-MIDI followed the timeline and sent a Note On every half second.  In one browser, in runs of up to 60 seconds, these messages arrived 0.1 ms after the time of the computer's clock in the median, and at most 0.6 ms after it.
+* The audio output as the source was first tested in one browser on one computer with its built-in loudspeakers.  The pairs agreed with a straight line within 0.1 ms, while the time up to which sound had been computed differed from
+  it by 3 to 11 ms, depending on the size of the blocks.  Two devices of a group simulated in the browser
+  were within 0.3 ms of the pairs.  After 30 seconds of complete silence, the pairs stepped by 4 to 20 ms; with a signal of -100 dB they did not.  Whether the pairs
+  agree with the sound in the air was not measured.  Wireless loudspeakers were not tested.  In two other browsers on the same computer, the pairs
+  differed from a straight line by at most 0.5 and 3.6 ms.  In the latter, with J = 3 ms, the scatter was taken for jumps and the timeline moved within a range of 4.4 ms; when the recorded pairs were
+  replayed with J = 6 ms, the range was 0.9 ms.
 
 # Security Considerations {#security}
 
@@ -425,6 +490,7 @@ This document requests no action from IANA.
 * 0.0.1 (2026-12-31): first version.  The text was Section 9 of the ta-lslt draft up to version 0.0.14.  Added the production of MIDI Clock
   from a timeline.
 * 0.0.2 (2027-01-01): the implementation is published ({{status}}).  Nothing else changes.
+* 0.0.3 (2027-01-01): added the clock of a computer and that of an audio output as sources ({{source-audio}}), audio outputs as a sink ({{sink}}), and the use of arrival times told by the operating system.
 
 # Acknowledgments
 {:numbered="false"}
