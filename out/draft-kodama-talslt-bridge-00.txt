@@ -4,8 +4,8 @@
 
 Network Working Group                                          H. Kodama
 Internet-Draft                                            TripArts Music
-Intended status: Experimental                           31 December 2026
-Expires: 4 July 2027
+Intended status: Experimental                             1 January 2027
+Expires: 5 July 2027
 
 
                Bridges Between ta-lslt and Other Systems
@@ -35,11 +35,11 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 4 July 2027.
+   This Internet-Draft will expire on 5 July 2027.
 
 Copyright Notice
 
-   Copyright (c) 2026 IETF Trust and the persons identified as the
+   Copyright (c) 2027 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -53,9 +53,9 @@ Copyright Notice
 
 
 
-Kodama                     Expires 4 July 2027                  [Page 1]
+Kodama                     Expires 5 July 2027                  [Page 1]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
 Table of Contents
@@ -81,8 +81,8 @@ Table of Contents
      12.1.  Normative References . . . . . . . . . . . . . . . . . .  14
      12.2.  Informative References . . . . . . . . . . . . . . . . .  15
    Appendix A.  Change Log . . . . . . . . . . . . . . . . . . . . .  15
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  15
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  15
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  16
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  16
 
 1.  Introduction
 
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Kodama                     Expires 4 July 2027                  [Page 2]
+Kodama                     Expires 5 July 2027                  [Page 2]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
 2.1.  Requirements Language
@@ -165,9 +165,9 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
 
 
-Kodama                     Expires 4 July 2027                  [Page 3]
+Kodama                     Expires 5 July 2027                  [Page 3]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
    *  A converter SHOULD have a setting for the delay D of the source, 0
@@ -221,9 +221,9 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
 
 
-Kodama                     Expires 4 July 2027                  [Page 4]
+Kodama                     Expires 5 July 2027                  [Page 4]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
    observations.
@@ -277,9 +277,9 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
 
 
-Kodama                     Expires 4 July 2027                  [Page 5]
+Kodama                     Expires 5 July 2027                  [Page 5]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
    Case 5 is used when the source stops or is moved while stopped.
@@ -333,9 +333,9 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
 
 
-Kodama                     Expires 4 July 2027                  [Page 6]
+Kodama                     Expires 5 July 2027                  [Page 6]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
    The source has priority: if another device stops or moves the
@@ -389,9 +389,9 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
 
 
-Kodama                     Expires 4 July 2027                  [Page 7]
+Kodama                     Expires 5 July 2027                  [Page 7]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
    Time code that is used with 23.976 or 29.97 frames per second without
@@ -445,9 +445,9 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
 
 
-Kodama                     Expires 4 July 2027                  [Page 8]
+Kodama                     Expires 5 July 2027                  [Page 8]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
       +==================+==========================================+
@@ -501,9 +501,9 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
 
 
-Kodama                     Expires 4 July 2027                  [Page 9]
+Kodama                     Expires 5 July 2027                  [Page 9]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
    Source                 Converter                  Group
@@ -557,9 +557,9 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
 
 
-Kodama                     Expires 4 July 2027                 [Page 10]
+Kodama                     Expires 5 July 2027                 [Page 10]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
 7.  Telling the Delay of a Source
@@ -613,9 +613,9 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
 
 
-Kodama                     Expires 4 July 2027                 [Page 11]
+Kodama                     Expires 5 July 2027                 [Page 11]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
    A converter MUST NOT send MIDI Time Code or MIDI Clock to a source
@@ -669,9 +669,9 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
 
 
-Kodama                     Expires 4 July 2027                 [Page 12]
+Kodama                     Expires 5 July 2027                 [Page 12]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
                         Figure 2: Sending MIDI Clock
@@ -725,9 +725,9 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
 
 
-Kodama                     Expires 4 July 2027                 [Page 13]
+Kodama                     Expires 5 July 2027                 [Page 13]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
    An argument of 0 with start, stop, or continue, as sent when a button
@@ -741,7 +741,9 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
    This section follows [RFC7942].  There is one experimental
    implementation, by the author.  It contains all converters of this
-   document and is not yet public.
+   document and is part of the reference implementation of ta-lslt,
+   available at <https://github.com/tadfmac/ta-lslt> under the Apache
+   License 2.0.
 
    *  A microcontroller that only sends MIDI Clock over USB as the
       source (Section 3), and a wireless microcontroller at the other
@@ -779,11 +781,9 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
 
 
-
-
-Kodama                     Expires 4 July 2027                 [Page 14]
+Kodama                     Expires 5 July 2027                 [Page 14]
 
-Internet-Draft               ta-lslt Bridges               December 2026
+Internet-Draft               ta-lslt Bridges                January 2027
 
 
    [MIDI]     MIDI Association, "MIDI 1.0 Detailed Specification", 1996,
@@ -828,19 +828,25 @@ Appendix A.  Change Log
       ta-lslt draft up to version 0.0.14.  Added the production of MIDI
       Clock from a timeline.
 
+   *  0.0.2 (2027-01-01): the implementation is published (Section 9).
+      Nothing else changes.
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 15]
+
+Internet-Draft               ta-lslt Bridges                January 2027
+
+
 Acknowledgments
 
    This document was written with the help of an AI coding assistant.
 
 Author's Address
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 15]
-
-Internet-Draft               ta-lslt Bridges               December 2026
-
 
    Hideyuki Kodama
    TripArts Music
@@ -887,10 +893,4 @@ Internet-Draft               ta-lslt Bridges               December 2026
 
 
 
-
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 16]
+Kodama                     Expires 5 July 2027                 [Page 16]

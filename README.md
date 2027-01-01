@@ -20,8 +20,8 @@ This repository holds the **editor's copies**, where the next revisions are prep
 
 | | |
 |---|---|
-| Specification version | 0.0.15 |
-| Version of the bridge document | 0.0.1 |
+| Specification version | 0.0.16 (draft of -01, not submitted) |
+| Version of the bridge document | 0.0.2 |
 | Version field in messages | 1 (0x01) |
 | Intended status | Experimental |
 
@@ -29,15 +29,17 @@ Read the main document first; the bridge document is only needed to connect MIDI
 
 The Organization identifier is the Company ID EA:2D:31. The UDP port (57684) is not final: it is for experiments only and must not be used in products. The same applies to the MIDI identifier 0x7D.
 
-There is no published implementation yet.
+Version 0.0.16 corrects an error: when three time bases met one after the other, all devices could agree on wrong positions. It also adds tests for implementations (Appendix B) and clarifies rules. The messages are unchanged, and devices with 0.0.15 and 0.0.16 can work together.
+
+This repository contains the specification only. The reference implementation (C99 core, links over UDP, MIDI, serial lines, ESP-NOW, and ta-link, converters, an Arduino library for ESP32, and a module for web pages; Apache License 2.0) is in [tadfmac/ta-lslt](https://github.com/tadfmac/ta-lslt).
 
 ## Files
 
 | File | Content |
 |---|---|
-| [`draft-kodama-talslt-00.md`](draft-kodama-talslt-00.md) | Source (kramdown-rfc). **The English text is normative.** |
-| [`out/draft-kodama-talslt-00.txt`](out/draft-kodama-talslt-00.txt), [`.html`](out/draft-kodama-talslt-00.html), [`.xml`](out/draft-kodama-talslt-00.xml) | Rendered draft |
-| [`draft-kodama-talslt-00.ja.md`](draft-kodama-talslt-00.ja.md), [`out/draft-kodama-talslt-00.ja.html`](out/draft-kodama-talslt-00.ja.html) | Unofficial Japanese translation |
+| [`draft-kodama-talslt-01.md`](draft-kodama-talslt-01.md) | Source (kramdown-rfc). **The English text is normative.** |
+| [`out/draft-kodama-talslt-01.txt`](out/draft-kodama-talslt-01.txt), [`.html`](out/draft-kodama-talslt-01.html), [`.xml`](out/draft-kodama-talslt-01.xml) | Rendered draft |
+| [`draft-kodama-talslt-01.ja.md`](draft-kodama-talslt-01.ja.md), [`out/draft-kodama-talslt-01.ja.html`](out/draft-kodama-talslt-01.ja.html) | Unofficial Japanese translation |
 | [`draft-kodama-talslt-bridge-00.md`](draft-kodama-talslt-bridge-00.md) | Bridges between ta-lslt and other systems: source. **The English text is normative.** |
 | [`out/draft-kodama-talslt-bridge-00.txt`](out/draft-kodama-talslt-bridge-00.txt), [`.html`](out/draft-kodama-talslt-bridge-00.html), [`.xml`](out/draft-kodama-talslt-bridge-00.xml) | Rendered draft |
 | [`draft-kodama-talslt-bridge-00.ja.md`](draft-kodama-talslt-bridge-00.ja.md), [`out/draft-kodama-talslt-bridge-00.ja.html`](out/draft-kodama-talslt-bridge-00.ja.html) | Unofficial Japanese translation |
@@ -56,15 +58,15 @@ There is no published implementation yet.
 English (needs [kramdown-rfc](https://github.com/cabo/kramdown-rfc) and [xml2rfc](https://pypi.org/project/xml2rfc/)):
 
 ```sh
-kramdown-rfc draft-kodama-talslt-00.md > draft.xml
-xml2rfc --v2v3 draft.xml -o out/draft-kodama-talslt-00.xml
-xml2rfc --text --html out/draft-kodama-talslt-00.xml
+kramdown-rfc draft-kodama-talslt-01.md > draft.xml
+xml2rfc --v2v3 draft.xml -o out/draft-kodama-talslt-01.xml
+xml2rfc --text --html out/draft-kodama-talslt-01.xml
 ```
 
 Japanese (after the English HTML; needs `pip install markdown`):
 
 ```sh
-python3 tools/render_ja.py draft-kodama-talslt-00.ja.md out/draft-kodama-talslt-00.html out/draft-kodama-talslt-00.ja.html
+python3 tools/render_ja.py draft-kodama-talslt-01.ja.md out/draft-kodama-talslt-01.html out/draft-kodama-talslt-01.ja.html
 ```
 
 The bridge document is rendered in the same way.
@@ -81,7 +83,7 @@ The protocol was designed and implemented with the help of an AI coding assistan
 
 ta-lslt は、違う種類のローカルなネットワークの機器が、1 つのタイムベースと、その上の任意の数の「タイムライン」を共有するための、小さなプロトコルです。IP のネットワークのコンピューター、USB のケーブルの先の機器、IP を使わない無線の、電池で動く機器などです。2 つのネットワークにつながった機器は、設定しなくても 2 つをつなぎます。運ぶのは、共有する時間と、それぞれのタイムラインがどこまで進んだかだけです。音声、映像、照明の値、機器の制御は運びません。リーダーもサーバーもありません。タイムベースは実際の時刻ではなく、NTP の代わりではありません。どの機器でもタイムラインを変更でき、変更は効く前に合意できます。離れていた機器は、再び通信できるようになれば、1 つのタイムベースと 1 つの状態に戻ります。インスタレーションの音と照明、テンポを共有する楽器、演目を繰り返す展示など、同時に起きてほしいもののためのプロトコルです。
 
-まず[本体の日本語訳](draft-kodama-talslt-00.ja.md)を読んでください。MIDI、NTP、Open Sound Control とつなぐ方は、続けて[ブリッジの文書の日本語訳](draft-kodama-talslt-bridge-00.ja.md)を読んでください。正は英語版です。
+まず[本体の日本語訳](draft-kodama-talslt-01.ja.md)を読んでください。MIDI、NTP、Open Sound Control とつなぐ方は、続けて[ブリッジの文書の日本語訳](draft-kodama-talslt-bridge-00.ja.md)を読んでください。正は英語版です。
 
 特定の下位層に依存しません。仕様は、UDP、シリアル接続（UART、USB シリアル）、USB-MIDI 接続、ESP-NOW や [ta-link](https://github.com/tadfmac/ta-link-spec-draft) のようなコネクションレス無線の上での使い方を定めます。ta-lslt を使わないシステムとのブリッジは、もう 1 つの文書に書いています。タイムラインを MIDI タイムコード、MIDI Clock、NTP サーバーに従わせる方法と、タイムラインから MIDI タイムコード、MIDI Clock、Open Sound Control を作る方法です。
 
@@ -89,11 +91,13 @@ ta-lslt は、違う種類のローカルなネットワークの機器が、1 �
 
 ### 状態
 
-本体の仕様バージョン 0.0.15 を、個人の Internet-Draft（[draft-kodama-talslt-00](https://datatracker.ietf.org/doc/draft-kodama-talslt/)）として、2026-12-31 に IETF へ提出しました。提出した版には、このリポジトリでタグ `draft-kodama-talslt-00` を付けています。Internet-Draft は作業中の文書であり、標準ではなく、IETF が承認したものでもありません。ブリッジの文書（0.0.1）は、まだ提出していません。
+本体の仕様バージョン 0.0.15 を、個人の Internet-Draft（[draft-kodama-talslt-00](https://datatracker.ietf.org/doc/draft-kodama-talslt/)）として、2026-12-31 に IETF へ提出しました。提出した版には、このリポジトリでタグ `draft-kodama-talslt-00` を付けています。Internet-Draft は作業中の文書であり、標準ではなく、IETF が承認したものでもありません。ブリッジの文書（0.0.2）は、まだ提出していません。
 
-このリポジトリにあるのは**編集中の版**で、次の改訂を準備する場所です。提出した版より先に進んでいることがあります。
+このリポジトリにあるのは**編集中の版**で、次の改訂を準備する場所です。提出した版より先に進んでいることがあります。今は 0.0.16（-01 の下書き。未提出）です。3 つのタイムベースが順に出会うと、全員が誤った位置で一致することがある不具合を直し、実装の試験（付録 B）を足し、あいまいだった規則をはっきりさせました。メッセージは変わらず、0.0.15 の機器とも一緒に動きます。
 
-組織の識別子は、Company ID の EA:2D:31 です。UDP のポート（57684）は、最終のものではありません。実験だけに使い、製品に使ってはいけません。MIDI の識別子 0x7D も同じです。公開している実装は、まだありません。
+組織の識別子は、Company ID の EA:2D:31 です。UDP のポート（57684）は、最終のものではありません。実験だけに使い、製品に使ってはいけません。MIDI の識別子 0x7D も同じです。
+
+このリポジトリにあるのは、仕様だけです。リファレンス実装（C99 のコア、UDP・MIDI・シリアル接続・ESP-NOW・ta-link のつながり、コンバーター、ESP32 用の Arduino ライブラリー、Web ページ用のモジュール。Apache License 2.0）は [tadfmac/ta-lslt](https://github.com/tadfmac/ta-lslt) にあります。
 
 ### 許諾と特許
 

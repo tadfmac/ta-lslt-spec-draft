@@ -4,12 +4,12 @@
 
 Network Working Group                                          H. Kodama
 Internet-Draft                                            TripArts Music
-Intended status: Experimental                           31 December 2026
-Expires: 4 July 2027
+Intended status: Experimental                             1 January 2027
+Expires: 5 July 2027
 
 
            ta-lslt: Loosely Synchronized Leaderless Timelines
-                         draft-kodama-talslt-00
+                         draft-kodama-talslt-01
 
 Abstract
 
@@ -41,11 +41,11 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 4 July 2027.
+   This Internet-Draft will expire on 5 July 2027.
 
 Copyright Notice
 
-   Copyright (c) 2026 IETF Trust and the persons identified as the
+   Copyright (c) 2027 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
 
@@ -53,9 +53,9 @@ Copyright Notice
 
 
 
-Kodama                     Expires 4 July 2027                  [Page 1]
+Kodama                     Expires 5 July 2027                  [Page 1]
 
-Internet-Draft                   ta-lslt                   December 2026
+Internet-Draft                   ta-lslt                    January 2027
 
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -76,54 +76,59 @@ Table of Contents
    3.  Message Format  . . . . . . . . . . . . . . . . . . . . . . .   7
      3.1.  Conventions . . . . . . . . . . . . . . . . . . . . . . .   7
      3.2.  Common Header . . . . . . . . . . . . . . . . . . . . . .   7
-     3.3.  ANNOUNCE  . . . . . . . . . . . . . . . . . . . . . . . .   8
+     3.3.  ANNOUNCE  . . . . . . . . . . . . . . . . . . . . . . . .   9
      3.4.  TIMELINE  . . . . . . . . . . . . . . . . . . . . . . . .  10
-   4.  Groups  . . . . . . . . . . . . . . . . . . . . . . . . . . .  11
+   4.  Groups  . . . . . . . . . . . . . . . . . . . . . . . . . . .  12
    5.  Synchronization Method 1  . . . . . . . . . . . . . . . . . .  12
      5.1.  Sending . . . . . . . . . . . . . . . . . . . . . . . . .  12
-     5.2.  Joining . . . . . . . . . . . . . . . . . . . . . . . . .  12
-     5.3.  Measuring . . . . . . . . . . . . . . . . . . . . . . . .  13
-     5.4.  Small Corrections . . . . . . . . . . . . . . . . . . . .  14
-     5.5.  Large Errors  . . . . . . . . . . . . . . . . . . . . . .  15
-     5.6.  Two Time Bases Meet . . . . . . . . . . . . . . . . . . .  16
-     5.7.  Remembering Other Devices . . . . . . . . . . . . . . . .  17
-   6.  Timelines . . . . . . . . . . . . . . . . . . . . . . . . . .  17
-     6.1.  State and Position  . . . . . . . . . . . . . . . . . . .  17
-     6.2.  Order of States . . . . . . . . . . . . . . . . . . . . .  18
-     6.3.  Changing a Timeline . . . . . . . . . . . . . . . . . . .  18
-     6.4.  Receiving . . . . . . . . . . . . . . . . . . . . . . . .  19
-     6.5.  Following and Keeping . . . . . . . . . . . . . . . . . .  19
-     6.6.  Sending and Passing On  . . . . . . . . . . . . . . . . .  19
-     6.7.  Forgetting  . . . . . . . . . . . . . . . . . . . . . . .  21
-   7.  Interface to the Application  . . . . . . . . . . . . . . . .  21
-   8.  Use over Specific Lower Layers  . . . . . . . . . . . . . . .  22
-     8.1.  UDP . . . . . . . . . . . . . . . . . . . . . . . . . . .  22
-     8.2.  Lines Between Two Devices . . . . . . . . . . . . . . . .  23
-     8.3.  MIDI Connections Between Two Devices  . . . . . . . . . .  23
-     8.4.  Connectionless Radio  . . . . . . . . . . . . . . . . . .  24
-     8.5.  Other Lower Layers  . . . . . . . . . . . . . . . . . . .  25
-   9.  Bridges . . . . . . . . . . . . . . . . . . . . . . . . . . .  25
-   10. Constants . . . . . . . . . . . . . . . . . . . . . . . . . .  25
-   11. Implementation Status . . . . . . . . . . . . . . . . . . . .  27
-   12. Security Considerations . . . . . . . . . . . . . . . . . . .  28
+     5.2.  Joining . . . . . . . . . . . . . . . . . . . . . . . . .  13
+     5.3.  Measuring . . . . . . . . . . . . . . . . . . . . . . . .  14
+     5.4.  Small Corrections . . . . . . . . . . . . . . . . . . . .  15
+     5.5.  Large Errors  . . . . . . . . . . . . . . . . . . . . . .  16
+     5.6.  Two Time Bases Meet . . . . . . . . . . . . . . . . . . .  17
+     5.7.  Remembering Other Devices . . . . . . . . . . . . . . . .  19
+   6.  Timelines . . . . . . . . . . . . . . . . . . . . . . . . . .  19
+     6.1.  State and Position  . . . . . . . . . . . . . . . . . . .  19
+     6.2.  Order of States . . . . . . . . . . . . . . . . . . . . .  20
+     6.3.  Changing a Timeline . . . . . . . . . . . . . . . . . . .  20
+     6.4.  Receiving . . . . . . . . . . . . . . . . . . . . . . . .  21
+     6.5.  Following and Keeping . . . . . . . . . . . . . . . . . .  21
+     6.6.  Sending and Passing On  . . . . . . . . . . . . . . . . .  21
+     6.7.  Forgetting  . . . . . . . . . . . . . . . . . . . . . . .  23
+   7.  Interface to the Application  . . . . . . . . . . . . . . . .  24
+   8.  Use over Specific Lower Layers  . . . . . . . . . . . . . . .  24
+     8.1.  UDP . . . . . . . . . . . . . . . . . . . . . . . . . . .  24
+     8.2.  Lines Between Two Devices . . . . . . . . . . . . . . . .  25
+     8.3.  MIDI Connections Between Two Devices  . . . . . . . . . .  26
+     8.4.  Connectionless Radio  . . . . . . . . . . . . . . . . . .  27
+     8.5.  Other Lower Layers  . . . . . . . . . . . . . . . . . . .  27
+   9.  Bridges . . . . . . . . . . . . . . . . . . . . . . . . . . .  27
+   10. Constants . . . . . . . . . . . . . . . . . . . . . . . . . .  28
+   11. Implementation Status . . . . . . . . . . . . . . . . . . . .  29
+   12. Security Considerations . . . . . . . . . . . . . . . . . . .  31
 
 
 
-Kodama                     Expires 4 July 2027                  [Page 2]
+Kodama                     Expires 5 July 2027                  [Page 2]
 
-Internet-Draft                   ta-lslt                   December 2026
+Internet-Draft                   ta-lslt                    January 2027
 
 
-   13. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  29
-   14. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  29
-   15. References  . . . . . . . . . . . . . . . . . . . . . . . . .  29
-     15.1.  Normative References . . . . . . . . . . . . . . . . . .  29
-     15.2.  Informative References . . . . . . . . . . . . . . . . .  30
-   Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  32
-   Appendix B.  Open Issues  . . . . . . . . . . . . . . . . . . . .  33
-   Appendix C.  Change Log . . . . . . . . . . . . . . . . . . . . .  33
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  35
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  35
+   13. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  31
+   14. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  31
+   15. References  . . . . . . . . . . . . . . . . . . . . . . . . .  31
+     15.1.  Normative References . . . . . . . . . . . . . . . . . .  32
+     15.2.  Informative References . . . . . . . . . . . . . . . . .  32
+   Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  34
+   Appendix B.  Tests of an Implementation . . . . . . . . . . . . .  35
+     B.1.  How to Read the Tests . . . . . . . . . . . . . . . . . .  36
+     B.2.  The Shared Time Base  . . . . . . . . . . . . . . . . . .  36
+     B.3.  Timelines . . . . . . . . . . . . . . . . . . . . . . . .  39
+     B.4.  Checklist . . . . . . . . . . . . . . . . . . . . . . . .  42
+   Appendix C.  Open Issues  . . . . . . . . . . . . . . . . . . . .  44
+   Appendix D.  Change Log . . . . . . . . . . . . . . . . . . . . .  44
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  46
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  46
 
 1.  Introduction
 
@@ -157,18 +162,19 @@ Internet-Draft                   ta-lslt                   December 2026
 
    *  agreeing on a change that will happen at a stated time.
 
+
+
+
+Kodama                     Expires 5 July 2027                  [Page 3]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
    In this document, a position is never a place in space.  It is a
    point on a timeline, for example an elapsed time or a number of
    musical beats.  What a position means, and what a device does when a
    position is reached, is up to the application.  The protocol carries
    no audio, video, lighting levels, or device control.
-
-
-
-Kodama                     Expires 4 July 2027                  [Page 3]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    The shared time base counts microseconds from a start that has no
    meaning.  It is not the time of day: devices do not know what time it
@@ -215,15 +221,9 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-
-
-
-
-
-
-Kodama                     Expires 4 July 2027                  [Page 4]
+Kodama                     Expires 5 July 2027                  [Page 4]
 
-Internet-Draft                   ta-lslt                   December 2026
+Internet-Draft                   ta-lslt                    January 2027
 
 
    This goal has the highest priority, but it is not the only one.  The
@@ -277,9 +277,9 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 4 July 2027                  [Page 5]
+Kodama                     Expires 5 July 2027                  [Page 5]
 
-Internet-Draft                   ta-lslt                   December 2026
+Internet-Draft                   ta-lslt                    January 2027
 
 
    *  [RFC7272] aligns media playout across receivers of RTP streams.  A
@@ -333,9 +333,9 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-Kodama                     Expires 4 July 2027                  [Page 6]
+Kodama                     Expires 5 July 2027                  [Page 6]
 
-Internet-Draft                   ta-lslt                   December 2026
+Internet-Draft                   ta-lslt                    January 2027
 
 
    Following:  A device follows a timeline when its application has
@@ -370,8 +370,10 @@ Internet-Draft                   ta-lslt                   December 2026
 3.1.  Conventions
 
    All integers are sent most significant octet first.  Signed integers
-   use two's complement.  Times are in microseconds.  One lower-layer
-   message carries exactly one ta-lslt message.  Reserved bits and
+   use two's complement.  Times are in microseconds and are signed;
+   times on the shared time base can be negative, for example after
+   Section 5.6.  Additions to times are made modulo 2^64.  One lower-
+   layer message carries exactly one ta-lslt message.  Reserved bits and
    octets are sent as zero and ignored on receipt.
 
 3.2.  Common Header
@@ -384,16 +386,16 @@ Internet-Draft                   ta-lslt                   December 2026
      +--------+------+----------------------------------------------+
      | 3      | 1    | Protocol Number: 0x02                        |
      +--------+------+----------------------------------------------+
+
+
+
+Kodama                     Expires 5 July 2027                  [Page 7]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
      | 4      | 1    | Version: 0x01                                |
      +--------+------+----------------------------------------------+
-
-
-
-Kodama                     Expires 4 July 2027                  [Page 7]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
      | 5      | 1    | Type: 1 = ANNOUNCE, 2 = TIMELINE             |
      +--------+------+----------------------------------------------+
      | 6      | 1    | Flags                                        |
@@ -401,7 +403,8 @@ Internet-Draft                   ta-lslt                   December 2026
      | 7      | 1    | Synchronization Method: 1 = the method of    |
      |        |      | Section 5                                    |
      +--------+------+----------------------------------------------+
-     | 8      | 16   | Group Name, padded with zero octets          |
+     | 8      | 16   | Group Name (Section 4), padded with zero     |
+     |        |      | octets                                       |
      +--------+------+----------------------------------------------+
 
                           Table 1: Common header
@@ -428,51 +431,80 @@ Internet-Draft                   ta-lslt                   December 2026
    A receiver MUST discard a message if the Organization, Protocol
    Number, or Version is not the one given here, if the Type is unknown,
    if the Synchronization Method is not the one it uses, if the Group
-   Name differs from its own, or if the message is too short for its
-   contents.
+   Name differs from its own, if the message is too short for its
+   contents, or if a Device Number of the sender, a Timeline Number, or
+   a Decision Time in it is 0.  Octets after the last segment of a
+   TIMELINE message are ignored.
+
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                  [Page 8]
+
+Internet-Draft                   ta-lslt                    January 2027
+
 
 3.3.  ANNOUNCE
 
-     +========+======+===============================================+
-     | Offset | Size | Field                                         |
-     +========+======+===============================================+
-     | 24     | 8    | Precedence of the shared time base; 0 if the  |
-     |        |      | sender has not joined                         |
-     +--------+------+-----------------------------------------------+
-     | 32     | 8    | Device Number                                 |
-     +--------+------+-----------------------------------------------+
-     | 40     | 4    | Boot Number                                   |
-
-
-
-Kodama                     Expires 4 July 2027                  [Page 8]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
-     +--------+------+-----------------------------------------------+
-     | 44     | 4    | Sequence Number                               |
-     +--------+------+-----------------------------------------------+
-     | 48     | 1    | Record Count n                                |
-     +--------+------+-----------------------------------------------+
-     | 49     | 3    | Reserved                                      |
-     +--------+------+-----------------------------------------------+
-     | 52     | 8    | Send Time: local clock of the sender, see     |
-     |        |      | Section 5.1                                   |
-     +--------+------+-----------------------------------------------+
-     | 60     | 8    | Offset (signed): shared time base minus local |
-     |        |      | clock of the sender; 0 if it has not joined   |
-     +--------+------+-----------------------------------------------+
-     | 68     | 24 n | Records                                       |
-     +--------+------+-----------------------------------------------+
-     | 68 +   |      | Options                                       |
-     | 24 n   |      |                                               |
-     +--------+------+-----------------------------------------------+
+         +========+======+=======================================+
+         | Offset | Size | Field                                 |
+         +========+======+=======================================+
+         | 24     | 8    | Precedence of the shared time base; 0 |
+         |        |      | if the sender has not joined          |
+         +--------+------+---------------------------------------+
+         | 32     | 8    | Device Number                         |
+         +--------+------+---------------------------------------+
+         | 40     | 4    | Boot Number                           |
+         +--------+------+---------------------------------------+
+         | 44     | 4    | Sequence Number                       |
+         +--------+------+---------------------------------------+
+         | 48     | 1    | Record Count n                        |
+         +--------+------+---------------------------------------+
+         | 49     | 3    | Reserved                              |
+         +--------+------+---------------------------------------+
+         | 52     | 8    | Send Time: local clock of the sender, |
+         |        |      | see Section 5.1                       |
+         +--------+------+---------------------------------------+
+         | 60     | 8    | Offset (signed): shared time base     |
+         |        |      | minus local clock of the sender, at   |
+         |        |      | the Send Time; 0 if it has not joined |
+         +--------+------+---------------------------------------+
+         | 68     | 24 n | Records                               |
+         +--------+------+---------------------------------------+
+         | 68 +   |      | Options                               |
+         | 24 n   |      |                                       |
+         +--------+------+---------------------------------------+
 
                              Table 3: ANNOUNCE
 
    Each record describes the last ANNOUNCE message received from another
    device on the same link:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                  [Page 9]
+
+Internet-Draft                   ta-lslt                    January 2027
+
 
             +========+======+=================================+
             | Offset | Size | Field                           |
@@ -498,80 +530,67 @@ Internet-Draft                   ta-lslt                   December 2026
    receiver MUST skip options that it does not know, and MUST discard
    the message if an option extends beyond its end.
 
-
-
-
-Kodama                     Expires 4 July 2027                  [Page 9]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    The Device Number is a random number that the device chooses, at each
-   start or once; it is not an address.  It MUST NOT be 0.  The Boot
-   Number MUST change at each restart of the device and MUST differ
-   between its links.  The Sequence Number starts at 1 and increases by
-   one with each ANNOUNCE message on the link.
+   start or once; it is not an address.  It MUST NOT be 0.  A device
+   ignores ANNOUNCE messages with its own Device Number; it can hear
+   itself, for example if two of its links lead to the same network.
+   The Boot Number MUST change at each restart of the device and MUST
+   differ between its links.  The Sequence Number starts at 1 and
+   increases by one with each ANNOUNCE message on the link.
 
 3.4.  TIMELINE
 
-       +========+======+===========================================+
-       | Offset | Size | Field                                     |
-       +========+======+===========================================+
-       | 24     | 8    | Precedence of the shared time base        |
-       +--------+------+-------------------------------------------+
-       | 32     | 8    | Send Time: shared time base               |
-       +--------+------+-------------------------------------------+
-       | 40     | 4    | Timeline Number, not 0                    |
-       +--------+------+-------------------------------------------+
-       | 44     | 4    | Run                                       |
-       +--------+------+-------------------------------------------+
-       | 48     | 8    | Decision Time: shared time base, not 0    |
-       +--------+------+-------------------------------------------+
-       | 56     | 8    | Decider: Device Number                    |
-       +--------+------+-------------------------------------------+
-       | 64     | 1    | Unit of the position                      |
-       +--------+------+-------------------------------------------+
-       | 65     | 1    | Reserved                                  |
-       +--------+------+-------------------------------------------+
-       | 66     | 2    | Follower Age, in seconds                  |
-       +--------+------+-------------------------------------------+
-       | 68     | 20   | Current segment                           |
-       +--------+------+-------------------------------------------+
-       | 88     | 20   | Next segment; present only if NEXT is set |
-       +--------+------+-------------------------------------------+
+         +========+======+======================================+
+         | Offset | Size | Field                                |
+         +========+======+======================================+
+         | 24     | 8    | Precedence of the shared time base   |
+         +--------+------+--------------------------------------+
+         | 32     | 8    | Send Time (signed): shared time base |
+         |        |      | at the time defined in Section 5.1   |
+         +--------+------+--------------------------------------+
+         | 40     | 4    | Timeline Number, not 0               |
+         +--------+------+--------------------------------------+
+         | 44     | 4    | Run                                  |
+         +--------+------+--------------------------------------+
+         | 48     | 8    | Decision Time (signed): shared time  |
+         |        |      | base, not 0                          |
 
-                             Table 5: TIMELINE
+
+
+Kodama                     Expires 5 July 2027                 [Page 10]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+         +--------+------+--------------------------------------+
+         | 56     | 8    | Decider: Device Number               |
+         +--------+------+--------------------------------------+
+         | 64     | 1    | Unit of the position                 |
+         +--------+------+--------------------------------------+
+         | 65     | 1    | Reserved                             |
+         +--------+------+--------------------------------------+
+         | 66     | 2    | Follower Age, in seconds             |
+         +--------+------+--------------------------------------+
+         | 68     | 20   | Current segment                      |
+         +--------+------+--------------------------------------+
+         | 88     | 20   | Next segment; present only if NEXT   |
+         |        |      | is set                               |
+         +--------+------+--------------------------------------+
+
+                            Table 5: TIMELINE
 
    A segment consists of:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 10]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
-          +========+======+=====================================+
-          | Offset | Size | Field                               |
-          +========+======+=====================================+
-          | 0      | 8    | Start Time: shared time base        |
-          +--------+------+-------------------------------------+
-          | 8      | 8    | Position at the Start Time (signed) |
-          +--------+------+-------------------------------------+
-          | 16     | 4    | Rate (signed): change of position   |
-          |        |      | per microsecond, times 65536        |
-          +--------+------+-------------------------------------+
+         +========+======+=======================================+
+         | Offset | Size | Field                                 |
+         +========+======+=======================================+
+         | 0      | 8    | Start Time (signed): shared time base |
+         +--------+------+---------------------------------------+
+         | 8      | 8    | Position at the Start Time (signed)   |
+         +--------+------+---------------------------------------+
+         | 16     | 4    | Rate (signed): change of position per |
+         |        |      | microsecond, times 65536              |
+         +--------+------+---------------------------------------+
 
                               Table 6: Segment
 
@@ -590,33 +609,37 @@ Internet-Draft                   ta-lslt                   December 2026
    A receiver treats other values of Unit like 0 and passes them on
    unchanged.  Follower Age is explained in Section 6.7.
 
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 11]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
 4.  Groups
 
    Devices act together only if their Group Names are equal in all 16
-   octets.  There is no default name: a device whose name is not
-   configured sends nothing and accepts nothing, unless a person has
-   asked it to take a name as described below.  Two groups can therefore
-   operate in the same place without affecting each other, except that
-   they share the capacity of the lower layer.
+   octets.  A Group Name consists of 1 to 16 octets, in UTF-8 if it is
+   text.  They are compared as they are, without normalization.  A
+   longer name MUST be rejected, not shortened.  There is no default
+   name: a device whose name is not configured sends nothing and accepts
+   nothing, unless a person has asked it to take a name as described
+   below.  Two groups can therefore operate in the same place without
+   affecting each other, except that they share the capacity of the
+   lower layer.
 
    To add a device without typing the name, a person can make a member
-   send messages with INVITE set and make the new device listen.  The
-   new device takes the name from messages with INVITE set.  If it sees
-   two different names with INVITE set, it MUST NOT choose either and
-   SHOULD report this.  A device MUST NOT take a name unless a person
-   has asked it to.
+   send all messages with INVITE set and make the new device listen.
+   The new device takes the name from messages with INVITE set, but not
+   before 3 seconds have passed since the first one.  If it sees two
+   different names with INVITE set, it MUST NOT choose either and SHOULD
+   report this.  A device MUST NOT take a name unless a person has asked
+   it to.
 
    The name separates groups.  It is not a secret and gives no
    protection (Section 12).
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 11]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
 5.  Synchronization Method 1
 
@@ -643,6 +666,14 @@ Internet-Draft                   ta-lslt                   December 2026
    leave.  There is usually a delay between writing a message and its
    actual transmission, and it differs between kinds of devices; half of
    the difference between two devices would remain as an error.  An
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 12]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
    implementation SHOULD therefore add a fixed value for its kind of
    device to the time at which it writes the message.  The value is
    determined once, when the implementation is made for that kind of
@@ -662,17 +693,6 @@ Internet-Draft                   ta-lslt                   December 2026
    *  If it has heard no joined device within the last 3 seconds, it
       creates a shared time base that starts at 0, and chooses a random
       Precedence between 1 and 2^63.
-
-
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 12]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    A (joined, Precedence 7)               B (just started)
    |                                      |
@@ -701,7 +721,21 @@ Internet-Draft                   ta-lslt                   December 2026
    A shared time base of 10^18 or more in magnitude, or a Precedence
    above 2^64 - 2^40, is impossible.  A device that finds itself with
    such a value MUST act as if it had just started, and a device MUST
-   ignore ANNOUNCE messages with such values.
+   ignore ANNOUNCE messages with such values; this includes its records,
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 13]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+   and the sender does not count as a joined device.  The shared time
+   base of the sender is its Send Time plus its Offset.  Acting as if it
+   had just started means that the device has not joined, holds no
+   timelines, and listens again for 3 seconds.  It still follows the
+   same timelines.  It can keep its Boot Number and continue its
+   Sequence Numbers.
 
 5.3.  Measuring
 
@@ -723,12 +757,8 @@ Internet-Draft                   ta-lslt                   December 2026
    diff   = ((t2 - t1) - (t4 - t3)) / 2    local clock of B minus A
    error  = diff + Offset(B) - Offset(A)   shared time base of B minus A
 
-
-
-Kodama                     Expires 4 July 2027                 [Page 13]
-
-Internet-Draft                   ta-lslt                   December 2026
-
+   Offset(B) is the one in B's message, and Offset(A) is the one of A at
+   t4.
 
    A                                      B
    |                                      |
@@ -748,12 +778,24 @@ Internet-Draft                   ta-lslt                   December 2026
    between t2 and t3 does not matter, because it is not part of the
    total.
 
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 14]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
    A MUST ignore the record unless its Boot Number and Sequence Number
    match a message that A sent on this link since its last start and
-   within the last 20 seconds.  A MUST ignore an ANNOUNCE message with
+   within the last 20 seconds.  It can use the same message of its own
+   again if B reports it again, although the error of the oscillators
+   grows with the time since t1.  A MUST ignore an ANNOUNCE message with
    the same Boot Number and a Sequence Number that is not newer than the
-   last one from that device, unless nothing was heard from that device
-   for 3 seconds.
+   last one that it accepted from that device, unless it has accepted
+   none from that device for 3 seconds.  Ignored messages do not count
+   as accepted: otherwise a device whose memory of the Sequence Number
+   is damaged would ignore the other device forever.
 
    A MUST ignore a measurement whose total is negative or is not below
    the limit for that device.  The limit:
@@ -762,10 +804,15 @@ Internet-Draft                   ta-lslt                   December 2026
       is smaller;
 
    *  is doubled if no measurement was accepted from that device for 10
-      seconds although records arrived; and
+      seconds although records of messages from A arrived; the 10
+      seconds begin again each time; and
 
    *  is multiplied by 0.9 after each accepted measurement whose total
-      is below half of the limit, but does not become smaller than 2 ms.
+      is below half of the limit.  If the limit is above 20 ms and the
+      total is below a sixteenth of it, a smaller factor can be used.
+
+   The limit is never smaller than 2 ms, also when it starts.  A smaller
+   value found in memory is raised to 2 ms before it is used.
 
    The usual limit of a link is a moving average, over the accepted
    measurements of that link, of twice the total; how it is averaged is
@@ -774,23 +821,30 @@ Internet-Draft                   ta-lslt                   December 2026
    The limit has to be able to grow, because a fixed limit would keep
    devices apart forever on a slow link.
 
+   A measurement with a device that has not joined, or that sends an
+   impossible value, does not change the shared time base.
+
 5.4.  Small Corrections
 
    When A and B have the same Precedence and the error is small
    (Section 5.5), A moves its shared time base towards that of B by
 
-
-
-Kodama                     Expires 4 July 2027                 [Page 14]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    correction = error / 4 * weight            0.25 <= weight <= 1
 
    and changes its shared time base by no more than 1 ms per second in
-   total.  The same calculation is used for either sign of the error.  A
-   does this for each device separately, when the measurement is made.
+   total.  What was not used can be saved up, but to no more than 1 ms.
+   A correction is applied at once, so the shared time can go back by up
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 15]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+   to 1 ms.  The advance by the rate compensation below is not counted.
+   The same calculation is used for either sign of the error.  A does
+   this for each device separately, when the measurement is made.
 
    The weight is a local choice; 1 is always allowed.  It is RECOMMENDED
    to use a larger weight for a measurement whose total is close to the
@@ -823,8 +877,11 @@ Internet-Draft                   ta-lslt                   December 2026
 
    For this, a device remembers with which devices it was aligned, that
    is, had the same Precedence and a small error, and what their Offset
-   was at that time.  Room for 64 devices is RECOMMENDED.  If A finds a
-   large error with B at the same Precedence:
+   and Boot Number were at that time.  A device with another Boot Number
+   is not remembered, because its local clock has started anew.  As Boot
+   Numbers differ between links, this is remembered for each link.  Room
+   for 64 devices is RECOMMENDED.  If A finds a large error with B at
+   the same Precedence:
 
    *  If A remembers B, and the Offset of B has changed by less than
       half of the error since then, B has not moved, so A has.  A sets
@@ -836,17 +893,17 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-
-Kodama                     Expires 4 July 2027                 [Page 15]
+Kodama                     Expires 5 July 2027                 [Page 16]
 
-Internet-Draft                   ta-lslt                   December 2026
+Internet-Draft                   ta-lslt                    January 2027
 
 
-   *  If A has seen large errors at the same Precedence for more than 5
-      seconds, without a pause of more than 3 seconds, the case is not
-      going to be resolved in this way.  A then adds a random number
-      between 1 and 2^32 to its Precedence.  Its time base is now a
-      different one, and Section 5.6 applies.
+   *  If A has seen large errors at the same Precedence, with any
+      devices taken together, for more than 5 seconds, without a pause
+      of more than 3 seconds between them, the case is not going to be
+      resolved in this way.  A then adds a random number between 1 and
+      2^32 to its Precedence.  Its time base is now a different one, and
+      Section 5.6 applies.
 
    Whenever A sets its time base or raises its Precedence, it forgets
    the rate compensation and what it learned for the weights, because
@@ -871,8 +928,31 @@ Internet-Draft                   ta-lslt                   December 2026
    When A takes over another time base, let d be that time base minus
    its own.  It MUST add d to all times in the timelines it holds,
    Decision Time and Start Times, so that the positions continue
-   unchanged.  The only exception is that A remembers B and finds, as in
-   Section 5.5, that A itself has moved; then it MUST NOT add d.
+   unchanged.  The only exception is that A remembers B, the error is
+   large, and A finds, as in Section 5.5, that A itself has moved; then
+   it MUST NOT add d.  If Decision Time becomes 0, it is set to 1.
+
+   When A adds d, it MUST forget with which devices it was aligned.  Its
+   timelines are now given on the new time base.  If it kept the old
+   Offsets, a device that stayed near the old time base could later make
+   A return to it without adding d, and the positions in the whole group
+   could then be wrong by the difference of the two time bases.
+
+
+
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 17]
+
+Internet-Draft                   ta-lslt                    January 2027
+
 
    A (Precedence 3)                       B (Precedence 9)
    |                                      |
@@ -890,14 +970,6 @@ Internet-Draft                   ta-lslt                   December 2026
    |<------- TIMELINE, Prec. 9 -----------|
    |  used                                |
 
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 16]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
                        Figure 3: Two Time Bases Meet
 
    Figure 3 shows two devices from groups that were separate.  The other
@@ -905,11 +977,50 @@ Internet-Draft                   ta-lslt                   December 2026
    If both groups have a timeline with the same number, the order of
    states (Section 6.2) decides.
 
+            A            D            C            E
+    Prec.   3            3            7            9
+            |<---------->|            |            |   aligned
+            |            |            |            |
+            |<---- ANNOUNCE, 7 -------|            |   A takes over 7,
+            |  adds d1, forgets D     |            |
+            |            |<----- ANNOUNCE, 9 ------|   D takes over 9,
+            |            |  adds d2   |            |   d2 is small
+            |            |            |            |
+            |<-- ANN, 9--|            |            |   A takes over 9:
+            |  adds d3                |            |   D is not known
+
+            Figure 4: Three Time Bases Meet One After the Other
+
+   Figure 4 shows why A has to forget.  A and D were aligned.  A moves
+   to the time base of C, and D to that of E, which happens to be close
+   to the old one.  When A hears D again, the Offset of D has hardly
+   changed.  If A still remembered D, it would conclude that only A
+   itself has moved and would not add d3; its timelines, to which d1 was
+   added, would be wrong by d1.
+
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 18]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+   The measurements of the devices differ slightly, and so does d.  The
+   same state then has slightly different times in each device, and the
+   order of states selects one of them for all.  This causes a few
+   additional messages, and positions can change by the size of the
+   error.
+
 5.7.  Remembering Other Devices
 
-   A device can limit the number of devices it remembers; at least 8 are
-   RECOMMENDED.  Two devices can only measure each other while each
-   remembers the other, so entries need to stay long enough.
+   A device can limit the number of devices it remembers on each link;
+   at least 8 are RECOMMENDED.  Two devices can only measure each other
+   while each remembers the other, so entries need to stay long enough.
 
    If a device that is not remembered is heard and there is no room, the
    first of these rules that applies to an entry decides whether it can
@@ -918,14 +1029,16 @@ Internet-Draft                   ta-lslt                   December 2026
    1.  If nothing was heard from its device for 5 seconds, it can be
        replaced.
 
-   2.  If its limit (Section 5.3) is being raised and it has been kept
-       for less than 60 seconds, it cannot be replaced.
+   2.  If its limit (Section 5.3) is being raised, that is, records
+       arrive but the last one was not accepted because of the limit,
+       and it has been kept for less than 60 seconds, it cannot be
+       replaced.
 
    3.  If it has no recent measurement, and at least one of the
        following is true, it can be replaced after it has been kept for
-       3 seconds: the new device or this device has not joined, their
-       Precedence differs, or the new device has sent a record of this
-       device.
+       3 seconds: the new device or this device has not joined, the
+       Precedence of these two differs, or the new device has sent a
+       record of this device.
 
    4.  Otherwise it can be replaced after it has been kept for 10
        seconds.
@@ -948,10 +1061,9 @@ Internet-Draft                   ta-lslt                   December 2026
 
 
 
-
-Kodama                     Expires 4 July 2027                 [Page 17]
+Kodama                     Expires 5 July 2027                 [Page 19]
 
-Internet-Draft                   ta-lslt                   December 2026
+Internet-Draft                   ta-lslt                    January 2027
 
 
    The segment in effect at shared time t is the next segment if there
@@ -978,9 +1090,9 @@ Internet-Draft                   ta-lslt                   December 2026
    Any joined device can change a timeline that it follows.  It creates
    a new state:
 
-   *  The current segment is the segment in effect now, or, if the
-      device has no state, a segment that starts now at position 0 with
-      Rate 0.
+   *  The current segment is an unchanged copy of the segment in effect
+      now, or, if the device has no state, a segment that starts now at
+      position 0 with Rate 0.
 
    *  The next segment describes the change.  Its Start Time SHOULD be
       far enough in the future for the message to reach all devices; the
@@ -993,22 +1105,26 @@ Internet-Draft                   ta-lslt                   December 2026
    *  The Decider is the Device Number.
 
    *  Run increases by one if the timeline starts anew, and stays the
-      same if a running timeline is adjusted.
+      same if a running timeline is adjusted.  If the device has no
+      state, Run is 1.
+
+   Unit applies to both segments.  To continue in another unit, an
+   application uses another timeline, because otherwise the current
+   segment would be read in the new unit until the next one begins.
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 20]
+
+Internet-Draft                   ta-lslt                    January 2027
+
 
    A pending next segment is replaced by the change.  An application
    that changes a value continuously SHOULD combine changes, so that no
    more than about ten states per second are created.
-
-
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 18]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
 6.4.  Receiving
 
@@ -1031,6 +1147,9 @@ Internet-Draft                   ta-lslt                   December 2026
    held.  A state that is not held yet is stored if the device follows
    the timeline or has room to keep it.
 
+   A message that fails one of these checks is not used for anything
+   else, either.
+
 6.5.  Following and Keeping
 
    The application selects the Timeline Numbers that the device follows
@@ -1051,24 +1170,26 @@ Internet-Draft                   ta-lslt                   December 2026
    TIMELINE messages are scheduled separately for each link.
 
    After creating a state:  The device sends it three times, 30 ms
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 21]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
       apart.
 
-   After receiving a newer state:  The device sends it on twice: at a
-      random time 5 to 50 ms after receipt, and again 60 to 150 ms
-      later.  On its other links it sends the state three times, 30 ms
-      apart.  A still newer state replaces what has not been sent yet.
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 19]
-
-Internet-Draft                   ta-lslt                   December 2026
-
+   After receiving a newer state, or one that it did not hold:  The
+      device sends it on twice: at a random time 5 to 50 ms after
+      receipt, and again 60 to 150 ms after the first time.  On its
+      other links it sends the state three times, 30 ms apart, beginning
+      at once.  A still newer state replaces what has not been sent yet.
 
    After hearing an older state:  The device sends its own state once
-      after a random time of 3 to 100 ms, unless it has sent it within
-      the last 300 ms or is about to.
+      after a random time of 3 to 100 ms, unless it has sent it on this
+      link within the last 300 ms or is going to send it there as
+      described above.
 
    At other times:  The device sends one of the states it holds every
       0.4 to 0.6 seconds.  It chooses at random, and prefers those that
@@ -1088,13 +1209,30 @@ Internet-Draft                   ta-lslt                   December 2026
     500   *                      *                      *
           the next segment takes effect in all devices
 
-                   Figure 4: A Change Reaches All Devices
+                   Figure 5: A Change Reaches All Devices
 
-   Figure 4 shows an example in which A changes a timeline and C cannot
+   Figure 5 shows an example in which A changes a timeline and C cannot
    hear A.  The Start Time of the next segment is 500 ms ahead.  A sends
    the state three times; B and C each pass it on twice, at random
    times.  Copies of a state that a device already holds cause nothing
    further.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 22]
+
+Internet-Draft                   ta-lslt                    January 2027
+
 
    A (holds the newer state S2)           C (still holds S1)
    |                                      |
@@ -1107,20 +1245,12 @@ Internet-Draft                   ta-lslt                   December 2026
    |<------- TIMELINE, S2 ----------------|  and once more
    |                                      |
 
-                         Figure 5: A Device Returns
+                         Figure 6: A Device Returns
 
-   Figure 5 shows a device C that was out of contact while the timeline
+   Figure 6 shows a device C that was out of contact while the timeline
    was changed, and that has the same Precedence as A.  If A sends
    first, C has the newer state even earlier.  From S2, C calculates the
    present position, also when the change has already taken effect.
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 20]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    What a device sends does not depend on how often it has heard the
    same state from others.  The random times keep devices from sending
@@ -1133,12 +1263,15 @@ Internet-Draft                   ta-lslt                   December 2026
    Follower Age tells how long ago a device that follows the timeline
    was heard.  A follower sends 0.  A device that keeps the timeline
    sends the time since the last evidence of a follower, rounded up to
-   the next second, at most 65535.  A receiver takes the smaller of its
-   own age and the received one.
+   the next second, at least 1 and at most 65535.  When a device stops
+   following, the time counts from then.  A receiver takes the smaller
+   of its own age and the received one, also if the message carries a
+   state that it holds already.
 
    A device MUST discard a timeline that it does not follow when its age
    exceeds 600 seconds, and MUST NOT start to keep one whose received
-   Follower Age exceeds 600.
+   Follower Age exceeds 600.  A device that follows the timeline uses
+   the state whatever its age is.
 
    Follower Age is a time.  It does not count how often a state was
    passed on, and it is not used to decide whether two messages carry
@@ -1149,6 +1282,13 @@ Internet-Draft                   ta-lslt                   December 2026
 
    A state that only one device holds is lost when that device restarts.
    If all devices restart, all states are lost.
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 23]
+
+Internet-Draft                   ta-lslt                    January 2027
+
 
 7.  Interface to the Application
 
@@ -1169,14 +1309,6 @@ Internet-Draft                   ta-lslt                   December 2026
 
    *  Report the size of recent errors and the time since the last
       measurement.
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 21]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    The protocol determines the correct position.  Whether an output
    jumps to it, approaches it gradually, or stops, how long it continues
@@ -1205,6 +1337,15 @@ Internet-Draft                   ta-lslt                   December 2026
       products MUST NOT rely on it.  An implementation SHOULD allow the
       port to be configured; all devices of a group use the same one.
 
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 24]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
    *  An implementation MUST support IPv4 and MAY support IPv6.  IPv4
       and IPv6 are separate links, as are different network interfaces.
       A device that uses both connects devices that use only one of
@@ -1222,17 +1363,6 @@ Internet-Draft                   ta-lslt                   December 2026
       on that link within the last 10 seconds, for up to 32 devices.  It
       MUST NOT be sent to an address outside the network of the
       interface.  These copies are accepted on the second socket.
-
-
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 22]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    The additional copies are needed because wireless access points
    commonly hold multicast traffic until a beacon [RFC9119]; in
@@ -1262,11 +1392,20 @@ Internet-Draft                   ta-lslt                   December 2026
    *  one zero octet is sent before and one after it.
 
    A receiver discards everything between two zero octets that is not a
-   valid frame.  The line can therefore also carry other data, such as
-   text, as long as it contains no zero octet.  The Receive Time is the
-   arrival of the first octet of the frame, not of the last one, because
-   the transmission of a message can take several milliseconds on a slow
-   line.
+   valid frame.  One zero octet can end a frame and begin the next.
+   Appendix A contains an example.  The line can therefore also carry
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 25]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+   other data, such as text, as long as it contains no zero octet.  The
+   Receive Time is the arrival of the first octet of the frame, not of
+   the last one, because the transmission of a message can take several
+   milliseconds on a slow line.
 
    A device with several lines has one link for each.
 
@@ -1282,14 +1421,6 @@ Internet-Draft                   ta-lslt                   December 2026
 
    *  the octet 0xF0, the identifier 0x7D, and the octets 0x6C and 0x74;
 
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 23]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    *  the message followed by its CRC-16, computed and appended as in
       Section 8.2, in a form that uses only seven bits of each octet;
       and
@@ -1302,7 +1433,7 @@ Internet-Draft                   ta-lslt                   December 2026
    members with their most significant bit set to 0.  In the first
    octet, bit 0 (the least significant one) belongs to the first member,
    bit 1 to the second, and so on.  Bits without a member, and bit 7,
-   are 0.
+   are 0; a receiver ignores the bits without a member.
 
    A receiver ignores System Exclusive messages that do not begin in
    this way, and those with a wrong CRC.  The connection can also carry
@@ -1315,7 +1446,17 @@ Internet-Draft                   ta-lslt                   December 2026
    TIMELINE message with 131 octets takes about 42 ms, and other
    messages have to wait for it.  Such a connection is better not shared
    with a performance.  The identifier 0x7D is for non-commercial use
-   and is not suitable for products (Appendix B).
+   and is not suitable for products (Appendix C).
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 26]
+
+Internet-Draft                   ta-lslt                    January 2027
+
 
    This use has no relation to MIDI Clock or MIDI Time Code.  Those tell
    a receiver a tempo or a position, but not when they were sent, and
@@ -1336,15 +1477,6 @@ Internet-Draft                   ta-lslt                   December 2026
 
    If other protocols use the same radio system, ta-lslt messages are
    told apart by the first four octets.
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 24]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
 8.5.  Other Lower Layers
 
@@ -1375,6 +1507,13 @@ Internet-Draft                   ta-lslt                   December 2026
       system.  Several bridges can let it follow the same one if they
       convert it in the same way.
 
+
+
+Kodama                     Expires 5 July 2027                 [Page 27]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
    Which systems these are, and how they are converted, is outside the
    scope of this document.  [BRIDGE] describes it for some common
    systems.
@@ -1383,24 +1522,6 @@ Internet-Draft                   ta-lslt                   December 2026
 
    The values were chosen by simulation and by tests with few devices.
    They may change.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 25]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
     +======================================+=========================+
     | Name                                 | Value                   |
@@ -1441,33 +1562,51 @@ Internet-Draft                   ta-lslt                   December 2026
     | Acceptance of Send Time              | 3 ms ahead to 1 s       |
     |                                      | behind                  |
     +--------------------------------------+-------------------------+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 28]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
     | Acceptance of Decision Time          | up to 5 s ahead         |
     +--------------------------------------+-------------------------+
     | Forgetting                           | 600 s                   |
     +--------------------------------------+-------------------------+
+    | Waiting for a second name with       | 3 s                     |
+    | INVITE                               |                         |
+    +--------------------------------------+-------------------------+
 
                             Table 8: Constants
-
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 26]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
 11.  Implementation Status
 
    This section is to be removed before publishing as an RFC.
 
-   This section follows [RFC7942].  There is one experimental
-   implementation by the author, a C core used unchanged in a
-   simulation, on microcontrollers over ta-link, and on two operating
-   systems over UDP.  It is not published yet.  It can additionally use
-   an option of ANNOUNCE that this document does not define; the results
-   marked with an asterisk were obtained with it.
+   This section follows [RFC7942].  There are two implementations by the
+   author.  The second one, in Python, was written from version 0.0.15
+   of this document alone, without access to the first, to find out
+   where the text is not clear enough; its questions led to version
+   0.0.16.  In a simulation, groups of 2 to 12 devices in which both
+   implementations are mixed, on one or several networks, came together
+   in each of 35 runs, and the two gave the same results for 300 random
+   sequences of valid and damaged messages.  Both pass the tests in
+   Appendix B.
+
+   The simulation of Figure 4 with the C core as of version 0.0.15 ended
+   with wrong positions in 25 of 300 runs.  With the rule added in
+   version 0.0.16, this did not happen in 300 runs.
+
+   The first implementation is experimental.  It is a C core used
+   unchanged in a simulation, on microcontrollers over ta-link, and on
+   two operating systems over UDP.  It is the reference implementation,
+   available at <https://github.com/tadfmac/ta-lslt> under the Apache
+   License 2.0; release 0.0.4 implements this version.  Earlier
+   versions, which were not published, could additionally use an option
+   of ANNOUNCE that this document does not define; the results marked
+   with an asterisk were obtained with them.  Release 0.0.4 does not
+   have this option.
 
    *  Simulation with 3 to 40 devices, 10 percent loss, disconnection,
       restart, and damaged memory: all of 1100 runs returned to one time
@@ -1476,6 +1615,16 @@ Internet-Draft                   ta-lslt                   December 2026
       devices and 1.7 ms with 12 and with 40 devices, because the
       simulated lower layer sends a message 1 ms after the recorded time
       on average.
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 29]
+
+Internet-Draft                   ta-lslt                    January 2027
+
 
    *  Simulation of a time base step of 3 seconds in one device, with 2
       to 12 devices: in all of 3800 runs the positions were correct
@@ -1499,20 +1648,6 @@ Internet-Draft                   ta-lslt                   December 2026
    *  Three microcontrollers over ta-link, close together, without the
       option: 0.03 ms in the median and 0.3 ms at most.  Without the
       fixed value of Section 5.1, 0.05 to 0.1 ms in the median.
-
-
-
-
-
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 27]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    *  Three networks as one: two programs on one computer and a single-
       board computer over UDP and Wi-Fi, a microcontroller on a USB port
@@ -1539,6 +1674,14 @@ Internet-Draft                   ta-lslt                   December 2026
    Not implemented: taking a Group Name by INVITE, and random Device
    Numbers (the microcontrollers use a hardware address).
 
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 30]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
    Not tested: more than four devices on radio, larger distances,
    congested channels, and MIDI connections other than USB.
 
@@ -1557,18 +1700,6 @@ Internet-Draft                   ta-lslt                   December 2026
 
    A bridge to another system (Section 9) can extend this to everyone
    who can send to that system.
-
-
-
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 28]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    Over UDP, forged source addresses can cause a device to send copies
    to another host for 10 seconds.  The hop limit of 1 keeps these on
@@ -1599,6 +1730,14 @@ Internet-Draft                   ta-lslt                   December 2026
 
 15.  References
 
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 31]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
 15.1.  Normative References
 
    [COBS]     Cheshire, S. and M. Baker, "Consistent Overhead Byte
@@ -1617,15 +1756,6 @@ Internet-Draft                   ta-lslt                   December 2026
               DOI 10.17487/RFC2119, March 1997,
               <https://www.rfc-editor.org/rfc/rfc2119>.
 
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 29]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
    [RFC768]   Postel, J., "User Datagram Protocol", STD 6, RFC 768,
               DOI 10.17487/RFC768, August 1980,
               <https://www.rfc-editor.org/rfc/rfc768>.
@@ -1637,7 +1767,7 @@ Internet-Draft                   ta-lslt                   December 2026
 15.2.  Informative References
 
    [BRIDGE]   Kodama, H., "Bridges Between ta-lslt and Other Systems",
-              December 2026,
+              January 2027,
               <https://tadfmac.github.io/ta-lslt-spec-draft/>.
 
    [DVB-CSS]  ETSI, "Digital Video Broadcasting (DVB); Companion Screens
@@ -1656,6 +1786,14 @@ Internet-Draft                   ta-lslt                   December 2026
               Synchronization in Wireless Sensor Networks", ACM/
               IEEE IPSN 2009, pp. 37-48, 2009.
 
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 32]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
    [IEEE1588] IEEE, "IEEE Standard for a Precision Clock Synchronization
               Protocol for Networked Measurement and Control Systems",
               IEEE Std 1588-2019, 2020.
@@ -1672,15 +1810,6 @@ Internet-Draft                   ta-lslt                   December 2026
    [PISYNC]   Yildirim, K. S., Carli, R., and L. Schenato,
               "Proportional-Integral Clock Synchronization in Wireless
               Sensor Networks", arXiv 1410.8176, 2014.
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 30]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    [RFC2365]  Meyer, D., "Administratively Scoped IP Multicast", BCP 23,
               RFC 2365, DOI 10.17487/RFC2365, July 1998,
@@ -1711,6 +1840,16 @@ Internet-Draft                   ta-lslt                   December 2026
               RFC 6335, DOI 10.17487/RFC6335, August 2011,
               <https://www.rfc-editor.org/rfc/rfc6335>.
 
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 33]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
    [RFC6973]  Cooper, A., Tschofenig, H., Aboba, B., Peterson, J.,
               Morris, J., Hansen, M., and R. Smith, "Privacy
               Considerations for Internet Protocols", RFC 6973,
@@ -1726,17 +1865,6 @@ Internet-Draft                   ta-lslt                   December 2026
    [RFC7787]  Stenberg, M. and S. Barth, "Distributed Node Consensus
               Protocol", RFC 7787, DOI 10.17487/RFC7787, April 2016,
               <https://www.rfc-editor.org/rfc/rfc7787>.
-
-
-
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 31]
-
-Internet-Draft                   ta-lslt                   December 2026
-
 
    [RFC7942]  Sheffer, Y. and A. Farrel, "Improving Awareness of Running
               Code: The Implementation Status Section", BCP 205,
@@ -1768,6 +1896,16 @@ Appendix A.  Example Messages
    ANNOUNCE with one record, sent one second after its sender created
    the shared time base (92 octets):
 
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 34]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
    ea 2d 31 02 01 01 00 01  62 65 6e 63 68 2d 30 31
    00 00 00 00 00 00 00 00  08 91 19 a2 2a b3 3b 81
    00 00 00 00 00 00 00 a1  55 66 77 01 00 00 00 02
@@ -1786,15 +1924,18 @@ Appendix A.  Example Messages
    00 00 00 00 00 00 00 00  00 00 00 00 00 1e 84 80
    00 00 00 00 00 00 00 00  00 01 00 00
 
+   The ANNOUNCE message above as a frame on a serial line, as defined in
+   Section 8.2 (97 octets):
 
+   00 07 ea 2d 31 02 01 01  0a 01 62 65 6e 63 68 2d
+   30 31 01 01 01 01 01 01  01 09 08 91 19 a2 2a b3
+   3b 81 01 01 01 01 01 01  06 a1 55 66 77 01 01 01
+   03 02 01 01 01 01 01 01  01 01 0b 4c 4b 40 ff ff
+   ff ff ff c2 f7 01 01 01  01 01 01 01 06 b2 55 66
+   77 01 01 01 02 01 01 01  01 01 06 16 e3 60 ff bf
+   00
 
-
-Kodama                     Expires 4 July 2027                 [Page 32]
-
-Internet-Draft                   ta-lslt                   December 2026
-
-
-   The same TIMELINE message as a System Exclusive message, as defined
+   The TIMELINE message above as a System Exclusive message, as defined
    in Section 8.3 (131 octets):
 
    f0 7d 6c 74 01 6a 2d 31  02 01 02 02 00 01 62 65
@@ -1807,7 +1948,473 @@ Internet-Draft                   ta-lslt                   December 2026
    04 00 00 00 00 00 00 00  00 00 00 00 08 01 00 00
    1f 2b f7
 
-Appendix B.  Open Issues
+Appendix B.  Tests of an Implementation
+
+   These tests are derived from the rules in this document and add no
+   new ones.  If a test and the text differ, the text is correct.
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 35]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+B.1.  How to Read the Tests
+
+   Each test begins with the start of the device under test, A, whose
+   local clock then shows 0.  A follows the timelines T1 and T2.  The
+   Device Numbers of A, B, C, D, and E are 0xA1, 0xB2, 0xC3, 0xD4, and
+   0xE5.  Except in the last test, A has one link.
+
+   Each line begins with the local clock of A, in seconds.  A line
+   without a time belongs to the same time as the one before.  What
+   follows is one of these:
+
+   *  "B: Prec. 5, base +100": A receives an ANNOUNCE message from B.
+      "base" is the shared time base of B minus the local clock of A, in
+      seconds.  The local clocks of the other devices can have any fixed
+      difference from that of A.  The message contains a record of the
+      last ANNOUNCE message of A.  The delay is 0.5 ms in each
+      direction, so that the total is 1 ms, unless another total is
+      given.
+
+   *  "B: T1 ...": A receives a TIMELINE message from B.  The values are
+      the Precedence, Decision Time, and Run, and then the segments as
+      (Start Time, Position, Rate).  Times are seconds of the shared
+      time base, positions are seconds, and a Rate of 1 stands for
+      65536.  The Decider is the sender, the Unit is 1, Follower Age is
+      0, and Send Time is the present shared time, unless given.
+
+   *  "do": an action of the application.
+
+   *  "=": what is true for A afterwards.  "sends T1 n to m times within
+      x" counts TIMELINE messages with this state from this time on.
+      One message more than Section 6.6 requires is allowed, because the
+      regular sending can fall in the same period.  "records: B 1 at
+      1.5" is a record of B with Sequence Number 1 and Receive Time 1.5.
+
+   *  "1.5 to 10.5, every 1 s:" means that the next line is repeated at
+      these times.
+
+   "base" is checked with a tolerance of 0.1 ms, and times with 1 ms.
+
+B.2.  The Shared Time Base
+
+   C1: Nobody is heard: A creates a time base
+      2.9  = not joined
+      4.2  = joined, shared time between 0 and 1.3, Prec. from 1 to 2^63
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 36]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+   C2: Joining; TIMELINE messages are discarded before
+      1.5  B: Prec. 0, base +0
+           = not joined
+        2  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1)
+      2.1  B: Prec. 5, base +100
+           = joined, Prec. 5, base +100
+           = T1 none
+
+   C3: A joined device is heard, but no record arrives: A waits
+        1  B: Prec. 5, base +100, no record
+        3  B: Prec. 5, base +100, no record
+        5  B: Prec. 5, base +100, no record
+      5.5  = not joined
+        6  B: Prec. 5, base +100
+           = joined, Prec. 5, base +100
+
+   C4: Not used: a record of another start, a number that A did not
+             send, a negative total, an impossible Precedence or time
+             base, an option beyond the end, the Device Number of A
+      1.5  B: Prec. 5, base +100
+      2.5  C: Prec. 9, base +50, record with Boot Number + 64
+      3.5  C: Prec. 9, base +50, record with Sequence Number + 5
+      4.5  C: Prec. 9, base +50, total -1 ms
+      5.5  C: Prec. 2^64 - 1, base +50
+      6.5  C: Prec. 9, base +2000000000000
+      7.5  C: Prec. 9, base +50, followed by 01 09 00
+      8.5  C: Prec. 9, base +50, Device Number 0xA1
+           = joined, Prec. 5, base +100
+      9.5  C: Prec. 9, base +50, followed by 63 01 00
+           = joined, Prec. 9, base +50
+
+   C5: The total is above the limit of 20 ms: accepted when the limit
+             has grown
+    1.5 to 10.5, every 1 s:
+           B: Prec. 5, base +100, total 30 ms
+           = not joined
+    11.5 to 14.5, every 1 s:
+           B: Prec. 5, base +100, total 30 ms
+           = joined, Prec. 5, base +100
+
+   C6: Older Sequence Numbers are ignored, but not for more than 3
+             seconds
+      1.5  B: Prec. 5, base +100, Sequence Number 1000
+      2.5  B: Prec. 9, base +50, Sequence Number 1000
+      3.5  B: Prec. 9, base +50, Sequence Number 7
+           = joined, Prec. 5, base +100
+      4.6  B: Prec. 9, base +50, Sequence Number 8
+           = joined, Prec. 9, base +50
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 37]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+   C7: Small errors: a quarter of the error at most, and 1 ms per second
+             at most
+      1.5  B: Prec. 5, base +100
+      3.5  B: Prec. 5, base +100.002
+           = joined, Prec. 5, base between +100.0001 and +100.0006
+    5.5 to 6.1, every 0.02 s:
+           C: Prec. 5, base +100.003
+           = joined, Prec. 5, base between +100.0007 and +100.0022
+
+   C8: The time base of B moves: A stays, and raises its Precedence
+             after 5 seconds
+    1.5 to 4.5, every 1 s:
+           B: Prec. 5, base +100
+    5.5 to 10.4, every 0.7 s:
+           B: Prec. 5, base +107
+           = joined, Prec. 5, base +100
+    11.1 to 12.5, every 0.7 s:
+           B: Prec. 5, base +107
+           = joined, Prec. from 6 to 5 + 2^32, base +100
+
+   C9: Large errors with several devices are counted together
+    1.5 to 4.5, every 1 s:
+           B: Prec. 5, base +100
+      5.5  C: Prec. 5, base +107
+      7.5  D: Prec. 5, base +107
+      9.5  E: Prec. 5, base +107
+           = joined, Prec. 5, base +100
+     11.5  C: Prec. 5, base +107
+           = joined, Prec. from 6 to 5 + 2^32, base +100
+
+   C10: Another time base: the lower Precedence is ignored, the higher
+             one is taken over, and the position continues
+      1.5  B: Prec. 5, base +100
+        2  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1)
+      3.5  C: Prec. 4, base +500
+           = joined, Prec. 5, base +100
+      4.5  C: Prec. 9, base +50
+           = joined, Prec. 9, base +50
+           = T1 decided 52, run 1, (52, 0, 1)
+           = T1 at 2.5
+
+
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 38]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+   C11: Three time bases meet one after the other (Section 5.6)
+    1.5 to 3.5, every 1 s:
+           B: Prec. 3, base +100
+        4  B: T1 Prec. 3, decided 104, run 1, (104, 0, 1)
+      5.5  C: Prec. 7, base +130
+           = T1 at 1.5
+      7.5  B: Prec. 9, base +100
+           = joined, Prec. 9, base +100
+           = T1 decided 104, run 1, (104, 0, 1)
+           = T1 at 3.5
+
+   C12: B starts anew and joins another time base; its Offset is the
+             same as before by chance
+    1.5 to 3.5, every 1 s:
+           B: Prec. 5, base +100
+        4  B: T1 Prec. 5, decided 104, run 1, (104, 0, 1)
+      5.5  B: Prec. 9, base +40, new Boot Number, same Offset
+           = joined, Prec. 9, base +40
+           = T1 at 1.5
+
+   C13: What A sends: a record of each device heard within 20 seconds
+      1.5  B: Prec. 5, base +100
+        2  C: Prec. 5, base +100, no record, Sequence Number 40
+           = sends ANNOUNCE 1 to 2 times within 1.06, Prec. 5, base
+             +100, records: B 1 at 1.5, C 40 at 2
+       24  = sends ANNOUNCE 1 to 2 times within 1.06, Prec. 5, base
+             +100, records: none
+
+B.3.  Timelines
+
+   T1: A new state is used and passed on twice; the same state again
+             causes nothing
+      1.5  B: Prec. 5, base +100
+        2  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1), next (104,
+             10, 0.5)
+           = T1 decided 102, run 1, (102, 0, 1), next (104, 10, 0.5)
+           = sends T1 2 to 3 times within 0.25
+        3  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1), next (104,
+             10, 0.5)
+           = T1 at 1
+           = sends T1 0 to 1 times within 0.35
+        6  = T1 at 11
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 39]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+   T2: The order of states
+      1.5  B: Prec. 5, base +100
+        2  B: T1 Prec. 5, decided 102, run 3, (102, 0, 1)
+      2.1  C: T1 Prec. 5, decided 101.9, run 9, (102, 1, 1)
+           = T1 decided 102, run 3, (102, 0, 1)
+      2.2  C: T1 Prec. 5, decided 102, run 1, (102, 2, 1)
+           = T1 decided 102, run 1, (102, 2, 1)
+      2.3  B: T1 Prec. 5, decided 102, run 9, (102, 3, 1)
+           = T1 decided 102, run 1, (102, 2, 1)
+      2.4  C: T1 Prec. 5, decided 102, run 2, (102, -4, 1)
+           = T1 decided 102, run 2, (102, -4, 1)
+      2.5  C: T1 Prec. 5, decided 102, run 2, (102, -5, 1)
+           = T1 decided 102, run 2, (102, -4, 1)
+      2.6  C: T1 Prec. 5, decided 102, run 2, (102, -4, -1)
+           = T1 decided 102, run 2, (102, -4, 1)
+      2.7  C: T1 Prec. 5, decided 102, run 2, (102, -4, 1), next (103,
+             0, 0)
+           = T1 decided 102, run 2, (102, -4, 1), next (103, 0, 0)
+      2.8  C: T1 Prec. 5, decided 102.001, run 0, (102, 0, -1)
+           = T1 decided 102.001, run 0, (102, 0, -1)
+
+   T3: Negative times
+      1.5  B: Prec. 5, base -5000
+        2  B: T1 Prec. 5, decided -4998, run 1, (-4998, 0, 1)
+           = T1 decided -4998, run 1, (-4998, 0, 1)
+      2.5  B: T1 Prec. 5, decided -4999, run 2, (-4999, 7, 1)
+           = T1 at 0.5
+
+   T4: Not used: another Precedence, Send Time 5 ms ahead and 1.1 s
+             behind, Decision Time 6 s ahead, the value 0
+      1.5  B: Prec. 5, base +100
+        2  B: T1 Prec. 6, decided 101, run 1, (101, 0, 1)
+      2.1  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1), Send Time
+             102.105
+      2.2  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1), Send Time
+             101.1
+      2.3  B: T1 Prec. 5, decided 108.3, run 1, (101, 0, 1)
+      2.4  B: T1 Prec. 5, decided 0, run 1, (101, 0, 1)
+           = T1 none
+      2.5  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1), Send Time
+             102.502
+           = T1 decided 101, run 1, (101, 0, 1)
+      2.6  B: T1 Prec. 5, decided 107, run 2, (101, 5, 1), Send Time
+             101.7
+           = T1 decided 107, run 2, (101, 5, 1)
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 40]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+   T5: A changes a timeline twice, and sends each state three times
+      1.5  B: Prec. 5, base +100
+        2  do change T1 in 0.5 to (7, 1), new run
+           = T1 decided 102, run 1, (102, 0, 0), next (102.5, 7, 1)
+           = sends T1 3 to 4 times within 0.1
+        3  = T1 at 7.5
+           do change T1 in 0.2 to (0, 0), same run
+           = T1 decided 103, run 1, (102.5, 7, 1), next (103.2, 0, 0)
+           = sends T1 3 to 4 times within 0.1
+        4  do change T1 in 0 to (1, 1), new run
+           = T1 decided 104, run 2, (103.2, 0, 0), next (104, 1, 1)
+
+   T6: The state to be changed has a later Decision Time
+      1.5  B: Prec. 5, base +100
+        2  B: T1 Prec. 5, decided 105, run 4, (102, 0, 1)
+      2.1  do change T1 in 0.5 to (7, 1), new run
+           = T1 decided 105.000001 by A, run 5, (102, 0, 1), next
+             (102.6, 7, 1)
+
+   T7: An older state is heard: A sends its own, unless it has just done
+             so
+      1.5  B: Prec. 5, base +100
+        2  B: T1 Prec. 5, decided 102, run 2, (102, 0, 1)
+      3.2  = sends T1 1 to 3 times within 0.41
+      3.5  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1)
+           = T1 decided 102, run 2, (102, 0, 1)
+      4.2  = sends T1 1 to 3 times within 0.41
+      4.5  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1)
+
+   T8: A timeline that A does not follow: kept and passed on with an
+             age, but not with a received age above 600
+      1.5  B: Prec. 5, base +100
+        2  B: T7 Prec. 5, decided 102, run 1, (102, 0, 1), age 0
+           = sends T7 2 to 3 times within 0.25, with age 1
+      2.5  B: T8 Prec. 5, decided 102, run 1, (102, 0, 1), age 601
+           = T8 none
+      2.6  B: T2 Prec. 5, decided 102, run 1, (102, 0, 1), age 700
+           = T2 decided 102, run 1, (102, 0, 1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 41]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+   T9: The smaller age counts; the timeline is discarded after 600 s
+      1.5  B: Prec. 5, base +100
+        2  B: T7 Prec. 5, decided 102, run 1, (102, 0, 1), age 590
+        3  B: T7 Prec. 5, decided 102, run 1, (102, 0, 1), age 300
+       13  B: Prec. 5, base +100
+      100  B: Prec. 5, base +100
+      301  B: Prec. 5, base +100
+           = T7 decided 102, run 1, (102, 0, 1)
+      306  B: Prec. 5, base +100
+           = T7 none
+
+   T10: Two links: A passes the state on twice on the first link and
+             three times on the second
+        0  do start with two links
+      1.5  B: Prec. 5, base +100
+        2  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1)
+           = sends T1 2 to 3 times within 0.25
+           = sends T1 3 to 4 times within 0.1 on the second link
+
+B.4.  Checklist
+
+     +=======================+==========+===========================+
+     | To check              | Section  | Test                      |
+     +=======================+==========+===========================+
+     | The example messages  | Appendix | compare the octets        |
+     | are produced and read | A        |                           |
+     | correctly             |          |                           |
+     +-----------------------+----------+---------------------------+
+     | Messages that have to | Section  | C4, T4; also change       |
+     | be discarded change   | 3.2      | single octets of the      |
+     | nothing               |          | common header             |
+     +-----------------------+----------+---------------------------+
+     | The Boot Number       | Section  | record the messages of    |
+     | changes at each start | 3.3      | several starts            |
+     | and differs between   |          |                           |
+     | links; the Sequence   |          |                           |
+     | Number starts at 1    |          |                           |
+     +-----------------------+----------+---------------------------+
+     | ANNOUNCE messages are | Section  | record the messages for a |
+     | sent every 0.95 to    | 5.1      | minute, with other        |
+     | 1.05 seconds, and     |          | devices sending           |
+     | none as a response    |          |                           |
+     +-----------------------+----------+---------------------------+
+     | The contents of the   | Section  | C13                       |
+     | ANNOUNCE messages     | 3.3      |                           |
+     | that are sent         |          |                           |
+     +-----------------------+----------+---------------------------+
+     | Joining, and creating | Section  | C1 to C3                  |
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 42]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+     | a time base           | 5.2      |                           |
+     +-----------------------+----------+---------------------------+
+     | A measurement is used | Section  | C4, C5                    |
+     | only if it is valid   | 5.3      |                           |
+     +-----------------------+----------+---------------------------+
+     | The limit grows, and  | Section  | C5, C6                    |
+     | old Sequence Numbers  | 5.3      |                           |
+     | are accepted again    |          |                           |
+     +-----------------------+----------+---------------------------+
+     | Small corrections are | Section  | C7                        |
+     | limited               | 5.4      |                           |
+     +-----------------------+----------+---------------------------+
+     | Large errors do not   | Section  | C8, C9                    |
+     | move a device that is | 5.5      |                           |
+     | not at fault          |          |                           |
+     +-----------------------+----------+---------------------------+
+     | A device whose own    | Section  | change the time base of A |
+     | time base has moved   | 5.5      | by some seconds with a    |
+     | returns without       |          | debugger or a test        |
+     | changing its          |          | function while it is      |
+     | timelines             |          | aligned with others       |
+     +-----------------------+----------+---------------------------+
+     | The time base with    | Section  | C10 to C12                |
+     | the higher Precedence | 5.6      |                           |
+     | is kept, and          |          |                           |
+     | positions continue    |          |                           |
+     +-----------------------+----------+---------------------------+
+     | The order of states   | Section  | T2                        |
+     |                       | 6.2      |                           |
+     +-----------------------+----------+---------------------------+
+     | Times can be negative | Section  | T3                        |
+     |                       | 3        |                           |
+     +-----------------------+----------+---------------------------+
+     | Changing a timeline   | Section  | T5, T6                    |
+     |                       | 6.3      |                           |
+     +-----------------------+----------+---------------------------+
+     | Passing on, and       | Section  | T1, T7, T10               |
+     | answering an older    | 6.6      |                           |
+     | state                 |          |                           |
+     +-----------------------+----------+---------------------------+
+     | Follower Age          | Section  | T8, T9                    |
+     |                       | 6.7      |                           |
+     +-----------------------+----------+---------------------------+
+     | Recovery from any     | Section  | fill parts of the memory  |
+     | state of the memory   | 1.2      | of one device with random |
+     |                       |          | values in a simulation,   |
+     |                       |          | and check that all        |
+     |                       |          | devices agree again       |
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 43]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
+     +-----------------------+----------+---------------------------+
+
+                            Table 9: Checklist
+
+Appendix C.  Open Issues
 
    This section is to be removed before publishing as an RFC.
 
@@ -1833,36 +2440,61 @@ Appendix B.  Open Issues
       returns, create a state that is off by the same amount.  All
       devices agree on it until the next change.
 
-Appendix C.  Change Log
+Appendix D.  Change Log
 
    This section is to be removed before publishing as an RFC.
 
+   0.0.1 (2026-12-29):  first draft.  Not submitted.
+
+   0.0.2 (2026-12-29):  new message format.  Removed the Clock Number,
+      the Stage, and the Hops.  Passing on no longer depends on what
+      others have sent.  Regular TIMELINE messages are sent at a fixed
+      rate per device.  Corrected and extended the comparison with
+      existing work.
+
+   0.0.3 (2026-12-29):  stated that accuracy is also a goal.
+
+   0.0.4 (2026-12-29):  new message format.  Added the Precedence.
+      Which clock is ahead no longer matters.  A device whose own clock
+      has moved returns to the others, and the others do not follow it.
 
 
 
 
-
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 33]
+Kodama                     Expires 5 July 2027                 [Page 44]
 
-Internet-Draft                   ta-lslt                   December 2026
+Internet-Draft                   ta-lslt                    January 2027
 
 
-   *  0.0.15 (2026-12-31): moved the connection to systems that do not
-      use ta-lslt to a separate document.  Section 9 now only states
-      what such a bridge is to the group.  The messages are unchanged.
-      Corrected the System Exclusive message in Appendix A, which still
-      had the old Organization.  Stated the sign of the difference when
-      a time base is taken over, and that the regular interval applies
-      to each link.  Added figures that show the order of messages.
+   0.0.5 (2026-12-29):  Send Time includes the usual delay of the
+      sender.
 
-   *  0.0.14 (2026-12-30): the Organization is now the Company ID
-      EA:2D:31 instead of the provisional 32:22:E5, so messages do not
-      interoperate with 0.0.13 and earlier.  Nothing else changes.
+   0.0.6 (2026-12-29):  the delay added to Send Time is a fixed value.
 
-   *  0.0.13 (2026-12-30): clarified the text after a review.  The
+   0.0.7 (2026-12-29):  multicast addresses, IPv6, and rules for the UDP
+      port.
+
+   0.0.8 (2026-12-30):  rewrote the introduction around different kinds
+      of networks; added the scope.
+
+   0.0.9 (2026-12-30):  clarified the scope for serial lines and
+      synchronous buses.  Defined the use over lines between two devices
+      and over connectionless radio.
+
+   0.0.10 (2026-12-30):  what was called "shared clock" is now called
+      "shared time base", and the text says that it is not the time of
+      day.  The messages are unchanged.
+
+   0.0.11 (2026-12-30):  defined the use over MIDI connections between
+      two devices.  The messages are unchanged.
+
+   0.0.12 (2026-12-30):  added bridges to systems that do not use ta-
+      lslt: how timelines follow MIDI Time Code, MIDI Clock, and NTP
+      servers, relays, a MIDI message for the delay of a source, and the
+      use of MIDI Time Code and Open Sound Control for sinks.  The ta-
+      lslt messages are unchanged.
+
+   0.0.13 (2026-12-30):  clarified the text after a review.  The
       learning of the oscillator's rate is given as a formula, the
       replacement of remembered devices as ordered rules, and the
       changes by a converter as numbered cases.  Clarified how a
@@ -1872,56 +2504,43 @@ Internet-Draft                   ta-lslt                   December 2026
       application for a UDP port is described as being considered.  The
       messages are unchanged.
 
-   *  0.0.12 (2026-12-30): added bridges to systems that do not use ta-
-      lslt: how timelines follow MIDI Time Code, MIDI Clock, and NTP
-      servers, relays, a MIDI message for the delay of a source, and the
-      use of MIDI Time Code and Open Sound Control for sinks.  The ta-
-      lslt messages are unchanged.
+   0.0.14 (2026-12-30):  the Organization is now the Company ID EA:2D:31
+      instead of the provisional 32:22:E5, so messages do not
+      interoperate with 0.0.13 and earlier.  Nothing else changes.
 
-   *  0.0.11 (2026-12-30): defined the use over MIDI connections between
-      two devices.  The messages are unchanged.
-
-   *  0.0.10 (2026-12-30): what was called "shared clock" is now called
-      "shared time base", and the text says that it is not the time of
-      day.  The messages are unchanged.
-
-   *  0.0.9 (2026-12-30): clarified the scope for serial lines and
-      synchronous buses.  Defined the use over lines between two devices
-      and over connectionless radio.
-
-   *  0.0.8 (2026-12-30): rewrote the introduction around different
-      kinds of networks; added the scope.
-
-   *  0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the
-      UDP port.
-
-   *  0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.
+   0.0.15 (2026-12-31):  moved the connection to systems that do not use
 
 
 
 
 
-Kodama                     Expires 4 July 2027                 [Page 34]
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 45]
 
-Internet-Draft                   ta-lslt                   December 2026
+Internet-Draft                   ta-lslt                    January 2027
 
 
-   *  0.0.5 (2026-12-29): Send Time includes the usual delay of the
-      sender.
+      ta-lslt to a separate document.  Section 9 now only states what
+      such a bridge is to the group.  The messages are unchanged.
+      Corrected the System Exclusive message in Appendix A, which still
+      had the old Organization.  Stated the sign of the difference when
+      a time base is taken over, and that the regular interval applies
+      to each link.  Added figures that show the order of messages.
 
-   *  0.0.4 (2026-12-29): new message format.  Added the Precedence.
-      Which clock is ahead no longer matters.  A device whose own clock
-      has moved returns to the others, and the others do not follow it.
-
-   *  0.0.3 (2026-12-29): stated that accuracy is also a goal.
-
-   *  0.0.2 (2026-12-29): new message format.  Removed the Clock Number,
-      the Stage, and the Hops.  Passing on no longer depends on what
-      others have sent.  Regular TIMELINE messages are sent at a fixed
-      rate per device.  Corrected and extended the comparison with
-      existing work.
-
-   *  0.0.1 (2026-12-29): first draft.  Not submitted.
+   0.0.16 (2027-01-01, draft-01):  a device that takes over another time
+      base and moves its timelines now has to forget with which devices
+      it was aligned (Section 5.6).  Without this rule, all devices
+      could agree on wrong positions when three time bases met one after
+      the other.  Added tests of an implementation, a figure, and an
+      example of a frame on a serial line.  Clarified: times are signed;
+      the encoding and length of the Group Name; values that must not be
+      0; which Sequence Numbers count as heard; the limit of the total;
+      that large errors are counted over all devices; the meaning of
+      acting as if just started; how states are passed on; and the
+      Follower Age.  The messages are unchanged, and devices with this
+      version and 0.0.15 can work together.
 
 Acknowledgments
 
@@ -1954,7 +2573,4 @@ Author's Address
 
 
 
-
-
-
-Kodama                     Expires 4 July 2027                 [Page 35]
+Kodama                     Expires 5 July 2027                 [Page 46]

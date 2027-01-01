@@ -27,8 +27,8 @@
 <span lang="ja">違う種類のローカルなネットワークにある機器が、リーダーもサーバーもなしに、1 つのタイムベースとタイムラインを共有するための、小さなプロトコルです。</span></p>
 
 <table>
-<tr><th>Specification version</th><td>0.0.15</td></tr>
-<tr><th>Version of the bridge document</th><td>0.0.1</td></tr>
+<tr><th>Specification version</th><td>0.0.16 (draft of -01, not submitted)</td></tr>
+<tr><th>Version of the bridge document</th><td>0.0.2</td></tr>
 <tr><th>Version field in messages</th><td>1 (0x01)</td></tr>
 <tr><th>Intended status</th><td>Experimental</td></tr>
 </table>
@@ -36,8 +36,8 @@
 <h2>Read</h2>
 <h3>1. ta-lslt <span lang="ja">（本体）</span></h3>
 <ul>
-<li><a href="out/draft-kodama-talslt-00.html">draft-kodama-talslt (HTML)</a> &middot; <a href="out/draft-kodama-talslt-00.txt">text</a> &middot; <a href="out/draft-kodama-talslt-00.xml">XML</a> &mdash; English, normative</li>
-<li lang="ja"><a href="out/draft-kodama-talslt-00.ja.html">日本語訳（非公式）</a></li>
+<li><a href="out/draft-kodama-talslt-01.html">draft-kodama-talslt (HTML)</a> &middot; <a href="out/draft-kodama-talslt-01.txt">text</a> &middot; <a href="out/draft-kodama-talslt-01.xml">XML</a> &mdash; English, normative</li>
+<li lang="ja"><a href="out/draft-kodama-talslt-01.ja.html">日本語訳（非公式）</a></li>
 </ul>
 <h3>2. Bridges Between ta-lslt and Other Systems <span lang="ja">（ブリッジ）</span></h3>
 <p>Only needed to connect MIDI, NTP, or Open Sound Control.<br>
@@ -53,7 +53,7 @@
 <h2>Source, issues, license</h2>
 <ul>
 <li>Source and issue tracker: <a href="https://github.com/tadfmac/ta-lslt-spec-draft">github.com/tadfmac/ta-lslt-spec-draft</a></li>
-<li>There is no published implementation yet. <span lang="ja">公開している実装は、まだありません。</span></li>
+<li>Reference implementation (C99 core, converters, Arduino library for ESP32, module for web pages; Apache License 2.0): <a href="https://github.com/tadfmac/ta-lslt">github.com/tadfmac/ta-lslt</a> <span lang="ja">（リファレンス実装）</span></li>
 <li>The specification text is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
 <li>The author does not assert any patent rights against implementations of this specification. Anyone may implement it without fee or membership.</li>
 </ul>

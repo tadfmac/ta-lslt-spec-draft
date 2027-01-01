@@ -24,7 +24,7 @@ serial lines and MIDI connections between two devices, and over simple radio sys
 <meta content="leaderless" name="keyword">
 <meta content="show control" name="keyword">
 <meta content="tempo" name="keyword">
-<meta content="draft-kodama-talslt-00" name="ietf.draft">
+<meta content="draft-kodama-talslt-01" name="ietf.draft">
 <!-- Generator version information:
   xml2rfc 3.31.0
     Python 3.9.6
@@ -39,7 +39,7 @@ serial lines and MIDI connections between two devices, and over simple radio sys
     requests 2.32.5
     wcwidth 0.9.6
 -->
-<link href="draft-kodama-talslt-00.xml" rel="alternate" type="application/rfc+xml">
+<link href="draft-kodama-talslt-01.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
 <style type="text/css">/*
 
@@ -1228,11 +1228,11 @@ li > p:last-of-type:only-child {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">ta-lslt</td>
-<td class="right">December 2026</td>
+<td class="right">January 2027</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Kodama</td>
-<td class="center">Expires 4 July 2027</td>
+<td class="center">Expires 5 July 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1242,15 +1242,15 @@ li > p:last-of-type:only-child {
 <dt class="label-workgroup">Workgroup:</dt>
 <dd class="workgroup">Network Working Group</dd>
 <dt class="label-internet-draft">Internet-Draft:</dt>
-<dd class="internet-draft">draft-kodama-talslt-00</dd>
+<dd class="internet-draft">draft-kodama-talslt-01</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-31" class="published">31 December 2026</time>
+<time datetime="2027-01-01" class="published">1 January 2027</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Experimental</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-07-04">4 July 2027</time></dd>
+<dd class="expires"><time datetime="2027-07-05">5 July 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1293,7 +1293,7 @@ serial lines and MIDI connections between two devices, and over simple radio sys
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 4 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 5 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1302,7 +1302,7 @@ serial lines and MIDI connections between two devices, and over simple radio sys
 <a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
         </h2>
 <p id="section-boilerplate.2-1">
-            Copyright (c) 2026 IETF Trust and the persons identified as the
+            Copyright (c) 2027 IETF Trust and the persons identified as the
             document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.2-2">
             This document is subject to BCP 78 and the IETF Trust's Legal
@@ -1470,16 +1470,33 @@ serial lines and MIDI connections between two devices, and over simple radio sys
             <p id="section-toc.1-1.16.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-example-messages" class="internal xref">Example Messages</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17">
-            <p id="section-toc.1-1.17.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-open-issues" class="internal xref">Open Issues</a></p>
+            <p id="section-toc.1-1.17.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-tests-of-an-implementation" class="internal xref">Tests of an Implementation</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17.2.1">
+                <p id="section-toc.1-1.17.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-how-to-read-the-tests" class="internal xref">How to Read the Tests</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17.2.2">
+                <p id="section-toc.1-1.17.2.2.1"><a href="#appendix-B.2" class="auto internal xref">B.2</a>.  <a href="#name-the-shared-time-base" class="internal xref">The Shared Time Base</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17.2.3">
+                <p id="section-toc.1-1.17.2.3.1"><a href="#appendix-B.3" class="auto internal xref">B.3</a>.  <a href="#name-timelines-2" class="internal xref">Timelines</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17.2.4">
+                <p id="section-toc.1-1.17.2.4.1"><a href="#appendix-B.4" class="auto internal xref">B.4</a>.  <a href="#name-checklist" class="internal xref">Checklist</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.18">
-            <p id="section-toc.1-1.18.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-change-log" class="internal xref">Change Log</a></p>
+            <p id="section-toc.1-1.18.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-open-issues" class="internal xref">Open Issues</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19">
-            <p id="section-toc.1-1.19.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.19.1"><a href="#appendix-D" class="auto internal xref">Appendix D</a>.  <a href="#name-change-log" class="internal xref">Change Log</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20">
-            <p id="section-toc.1-1.20.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.20.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.21">
+            <p id="section-toc.1-1.21.1"><a href="#appendix-F" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1763,7 +1780,8 @@ pairs of devices.<a href="#section-2-2.3.1" class="pilcrow">¶</a></p>
 <a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-conventions" class="section-name selfRef">Conventions</a>
         </h3>
 <p id="section-3.1-1">All integers are sent most significant octet first.  Signed integers
-use two's complement.  Times are in microseconds.  One lower-layer
+use two's complement.  Times are in microseconds and are signed; times on the shared time base can be
+negative, for example after <a href="#merge" class="auto internal xref">Section 5.6</a>.  Additions to times are made modulo 2^64.  One lower-layer
 message carries exactly one ta-lslt message.  Reserved bits and octets
 are sent as zero and ignored on receipt.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
 </section>
@@ -1821,7 +1839,7 @@ are sent as zero and ignored on receipt.<a href="#section-3.1-1" class="pilcrow"
             <tr>
               <td class="text-left" rowspan="1" colspan="1">8</td>
               <td class="text-left" rowspan="1" colspan="1">16</td>
-              <td class="text-left" rowspan="1" colspan="1">Group Name, padded with zero octets</td>
+              <td class="text-left" rowspan="1" colspan="1">Group Name (<a href="#group" class="auto internal xref">Section 4</a>), padded with zero octets</td>
             </tr>
           </tbody>
         </table>
@@ -1861,7 +1879,8 @@ wherever they appear.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
 <p id="section-3.2-5">A receiver <span class="bcp14">MUST</span> discard a message if the Organization, Protocol Number,
 or Version is not the one given here, if the Type is unknown, if the
 Synchronization Method is not the one it uses, if the Group Name differs from its
-own, or if the message is too short for its contents.<a href="#section-3.2-5" class="pilcrow">¶</a></p>
+own, if the message is too short for its contents, or if a Device Number of the sender, a
+Timeline Number, or a Decision Time in it is 0.  Octets after the last segment of a TIMELINE message are ignored.<a href="#section-3.2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="announce">
@@ -1922,7 +1941,7 @@ own, or if the message is too short for its contents.<a href="#section-3.2-5" cl
             <tr>
               <td class="text-left" rowspan="1" colspan="1">60</td>
               <td class="text-left" rowspan="1" colspan="1">8</td>
-              <td class="text-left" rowspan="1" colspan="1">Offset (signed): shared time base minus local clock of the sender; 0 if it has not joined</td>
+              <td class="text-left" rowspan="1" colspan="1">Offset (signed): shared time base minus local clock of the sender, at the Send Time; 0 if it has not joined</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">68</td>
@@ -1984,7 +2003,8 @@ contents.  This version defines no options.  Type 1 is reserved.  A
 receiver <span class="bcp14">MUST</span> skip options that it does not know, and <span class="bcp14">MUST</span> discard the
 message if an option extends beyond its end.<a href="#section-3.3-5" class="pilcrow">¶</a></p>
 <p id="section-3.3-6">The Device Number is a random number that the device chooses, at each
-start or once; it is not an address.  It <span class="bcp14">MUST NOT</span> be 0.  The Boot
+start or once; it is not an address.  It <span class="bcp14">MUST NOT</span> be 0.  A device ignores ANNOUNCE messages with its own
+Device Number; it can hear itself, for example if two of its links lead to the same network.  The Boot
 Number <span class="bcp14">MUST</span> change at each restart of the device and <span class="bcp14">MUST</span> differ between its links.
 The Sequence Number starts at 1 and increases by one with each ANNOUNCE
 message on the link.<a href="#section-3.3-6" class="pilcrow">¶</a></p>
@@ -2017,7 +2037,8 @@ message on the link.<a href="#section-3.3-6" class="pilcrow">¶</a></p>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">32</td>
               <td class="text-left" rowspan="1" colspan="1">8</td>
-              <td class="text-left" rowspan="1" colspan="1">Send Time: shared time base</td>
+              <td class="text-left" rowspan="1" colspan="1">Send Time (signed): shared time base at the time defined in <a href="#sending" class="auto internal xref">Section 5.1</a>
+</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">40</td>
@@ -2032,7 +2053,7 @@ message on the link.<a href="#section-3.3-6" class="pilcrow">¶</a></p>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">48</td>
               <td class="text-left" rowspan="1" colspan="1">8</td>
-              <td class="text-left" rowspan="1" colspan="1">Decision Time: shared time base, not 0</td>
+              <td class="text-left" rowspan="1" colspan="1">Decision Time (signed): shared time base, not 0</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">56</td>
@@ -2085,7 +2106,7 @@ message on the link.<a href="#section-3.3-6" class="pilcrow">¶</a></p>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0</td>
               <td class="text-left" rowspan="1" colspan="1">8</td>
-              <td class="text-left" rowspan="1" colspan="1">Start Time: shared time base</td>
+              <td class="text-left" rowspan="1" colspan="1">Start Time (signed): shared time base</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">8</td>
@@ -2140,13 +2161,14 @@ unchanged.  Follower Age is explained in <a href="#forget" class="auto internal 
 <a href="#section-4" class="section-number selfRef">4. </a><a href="#name-groups" class="section-name selfRef">Groups</a>
       </h2>
 <p id="section-4-1">Devices act together only if their Group Names are equal in all 16
-octets.  There is no default name: a device whose name is not
+octets.  A Group Name consists of 1 to 16 octets, in UTF-8 if it is text.  They are compared as they are,
+without normalization.  A longer name <span class="bcp14">MUST</span> be rejected, not shortened.  There is no default name: a device whose name is not
 configured sends nothing and accepts nothing, unless a person has asked it to take a name as described below.  Two groups can therefore
 operate in the same place without affecting each other, except that
 they share the capacity of the lower layer.<a href="#section-4-1" class="pilcrow">¶</a></p>
 <p id="section-4-2">To add a device without typing the name, a person can make a member
-send messages with INVITE set and make the new device listen.  The new
-device takes the name from messages with INVITE set.  If it sees two
+send all messages with INVITE set and make the new device listen.  The new
+device takes the name from messages with INVITE set, but not before 3 seconds have passed since the first one.  If it sees two
 different names with INVITE set, it <span class="bcp14">MUST NOT</span> choose either and <span class="bcp14">SHOULD</span>
 report this.  A device <span class="bcp14">MUST NOT</span> take a name unless a person has
 asked it to.<a href="#section-4-2" class="pilcrow">¶</a></p>
@@ -2235,7 +2257,9 @@ anything.<a href="#section-5.2-5" class="pilcrow">¶</a></p>
 <p id="section-5.2-6">A shared time base of 10^18 or more in magnitude, or a Precedence above
 2^64 - 2^40, is impossible.  A device that finds itself with such a value <span class="bcp14">MUST</span> act as if it had
 just started, and a device <span class="bcp14">MUST</span> ignore ANNOUNCE messages with such
-values.<a href="#section-5.2-6" class="pilcrow">¶</a></p>
+values; this includes its records, and the sender does not count as a joined device.  The shared time base of the sender is its Send Time plus its Offset.
+Acting as if it had just started means that the device has not joined, holds no timelines, and listens again for 3 seconds.  It
+still follows the same timelines.  It can keep its Boot Number and continue its Sequence Numbers.<a href="#section-5.2-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="measure">
@@ -2268,9 +2292,10 @@ diff   = ((t2 - t1) - (t4 - t3)) / 2    local clock of B minus A
 error  = diff + Offset(B) - Offset(A)   shared time base of B minus A
 </pre><a href="#section-5.3-4" class="pilcrow">¶</a>
 </div>
+<p id="section-5.3-5">Offset(B) is the one in B's message, and Offset(A) is the one of A at t4.<a href="#section-5.3-5" class="pilcrow">¶</a></p>
 <span id="name-a-measurement"></span><div id="fig-measure">
 <figure id="figure-2">
-          <div class="alignLeft art-text artwork" id="section-5.3-5.1">
+          <div class="alignLeft art-text artwork" id="section-5.3-6.1">
 <pre>
 A                                      B
 |                                      |
@@ -2288,33 +2313,37 @@ A computes total, diff, and error      |
 <a href="#name-a-measurement" class="selfRef">A Measurement</a>
           </figcaption></figure>
 </div>
-<p id="section-5.3-6"><a href="#fig-measure" class="auto internal xref">Figure 2</a> shows where the four times are taken.  The message from B is not a reply; it is the next one that B sends anyway.  The time between t2 and t3 does not matter, because it is not part of the total.<a href="#section-5.3-6" class="pilcrow">¶</a></p>
-<p id="section-5.3-7">A <span class="bcp14">MUST</span> ignore the record unless its Boot Number and Sequence Number
+<p id="section-5.3-7"><a href="#fig-measure" class="auto internal xref">Figure 2</a> shows where the four times are taken.  The message from B is not a reply; it is the next one that B sends anyway.  The time between t2 and t3 does not matter, because it is not part of the total.<a href="#section-5.3-7" class="pilcrow">¶</a></p>
+<p id="section-5.3-8">A <span class="bcp14">MUST</span> ignore the record unless its Boot Number and Sequence Number
 match a message that A sent on this link since its last start and
-within the last 20 seconds.  A <span class="bcp14">MUST</span> ignore an ANNOUNCE message with the
+within the last 20 seconds.  It can use the same message of its own again if B reports it again, although the
+error of the oscillators grows with the time since t1.  A <span class="bcp14">MUST</span> ignore an ANNOUNCE message with the
 same Boot Number and a Sequence Number that is not newer than the last
-one from that device, unless nothing was heard from that device for 3
-seconds.<a href="#section-5.3-7" class="pilcrow">¶</a></p>
-<p id="section-5.3-8">A <span class="bcp14">MUST</span> ignore a measurement whose total is negative or is not below the
-limit for that device.  The limit:<a href="#section-5.3-8" class="pilcrow">¶</a></p>
+one that it accepted from that device, unless it has accepted none from that device for 3
+seconds.  Ignored messages do not count as accepted: otherwise a device whose memory of the
+Sequence Number is damaged would ignore the other device forever.<a href="#section-5.3-8" class="pilcrow">¶</a></p>
+<p id="section-5.3-9">A <span class="bcp14">MUST</span> ignore a measurement whose total is negative or is not below the
+limit for that device.  The limit:<a href="#section-5.3-9" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-5.3-9.1">
-            <p id="section-5.3-9.1.1">starts at 20 ms, or at twice the usual limit of the link if that is
-smaller;<a href="#section-5.3-9.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-5.3-10.1">
+            <p id="section-5.3-10.1.1">starts at 20 ms, or at twice the usual limit of the link if that is
+smaller;<a href="#section-5.3-10.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.3-9.2">
-            <p id="section-5.3-9.2.1">is doubled if no measurement was accepted from that device for 10
-seconds although records arrived; and<a href="#section-5.3-9.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-5.3-10.2">
+            <p id="section-5.3-10.2.1">is doubled if no measurement was accepted from that device for 10
+seconds although records of messages from A arrived; the 10 seconds begin again each time; and<a href="#section-5.3-10.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.3-9.3">
-            <p id="section-5.3-9.3.1">is multiplied by 0.9 after each accepted measurement whose total is below half
-of the limit, but does not become smaller than 2 ms.<a href="#section-5.3-9.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-5.3-10.3">
+            <p id="section-5.3-10.3.1">is multiplied by 0.9 after each accepted measurement whose total is below half
+of the limit.  If the limit is above 20 ms and the total is below a sixteenth of it, a smaller factor can be used.<a href="#section-5.3-10.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-5.3-10">The usual limit of a link is a moving average, over the accepted measurements of
-that link, of twice the total; how it is averaged is a local choice.<a href="#section-5.3-10" class="pilcrow">¶</a></p>
-<p id="section-5.3-11">The limit has to be able to grow, because a fixed limit would keep
-devices apart forever on a slow link.<a href="#section-5.3-11" class="pilcrow">¶</a></p>
+<p id="section-5.3-11">The limit is never smaller than 2 ms, also when it starts.  A smaller value found in memory is raised to 2 ms before it is used.<a href="#section-5.3-11" class="pilcrow">¶</a></p>
+<p id="section-5.3-12">The usual limit of a link is a moving average, over the accepted measurements of
+that link, of twice the total; how it is averaged is a local choice.<a href="#section-5.3-12" class="pilcrow">¶</a></p>
+<p id="section-5.3-13">The limit has to be able to grow, because a fixed limit would keep
+devices apart forever on a slow link.<a href="#section-5.3-13" class="pilcrow">¶</a></p>
+<p id="section-5.3-14">A measurement with a device that has not joined, or that sends an impossible value, does not change the shared time base.<a href="#section-5.3-14" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="small">
@@ -2328,7 +2357,9 @@ devices apart forever on a slow link.<a href="#section-5.3-11" class="pilcrow">�
 correction = error / 4 * weight            0.25 &lt;= weight &lt;= 1
 </pre><a href="#section-5.4-2" class="pilcrow">¶</a>
 </div>
-<p id="section-5.4-3">and changes its shared time base by no more than 1 ms per second in total.
+<p id="section-5.4-3">and changes its shared time base by no more than 1 ms per second in total.  What was not used can be saved up, but to no more than 1 ms.  A
+correction is applied at once, so the shared time can go back by up to 1 ms.  The advance by the rate compensation below is
+not counted.
 The same calculation is used for either sign of the error.
 A does this for each device separately, when the measurement is made.<a href="#section-5.4-3" class="pilcrow">¶</a></p>
 <p id="section-5.4-4">The weight is a local choice; 1 is always allowed.  It is <span class="bcp14">RECOMMENDED</span> to
@@ -2361,7 +2392,9 @@ some time, so a large error between them means that the time base of at least on
 has moved.  Which one is found by looking at what has changed, not at
 the values of the time bases.<a href="#section-5.5-1" class="pilcrow">¶</a></p>
 <p id="section-5.5-2">For this, a device remembers with which devices it was aligned, that is, had the same
-Precedence and a small error, and what their Offset was at that time.  Room for 64 devices is
+Precedence and a small error, and what their Offset and Boot Number were at that time.  A device with another
+Boot Number is not remembered, because its local clock has started anew.  As Boot Numbers differ between links, this is
+remembered for each link.  Room for 64 devices is
 <span class="bcp14">RECOMMENDED</span>.  If A finds a large error with B at the same Precedence:<a href="#section-5.5-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-5.5-3.1">
@@ -2374,8 +2407,8 @@ their times were given on the time base to which it returns.<a href="#section-5.
             <p id="section-5.5-3.2.1">Otherwise A does nothing and leaves the correction to B.<a href="#section-5.5-3.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.5-3.3">
-            <p id="section-5.5-3.3.1">If A has seen large errors at the same Precedence for more than 5
-seconds, without a pause of more than 3 seconds, the case is not going to be
+            <p id="section-5.5-3.3.1">If A has seen large errors at the same Precedence, with any devices taken together, for more than 5
+seconds, without a pause of more than 3 seconds between them, the case is not going to be
 resolved in this way.  A then adds a random number between 1 and 2^32 to its
 Precedence.  Its time base is now a different one, and <a href="#merge" class="auto internal xref">Section 5.6</a> applies.<a href="#section-5.5-3.3.1" class="pilcrow">¶</a></p>
 </li>
@@ -2407,11 +2440,15 @@ their Precedence is.  TIMELINE messages are used only at the same Precedence (<a
 <p id="section-5.6-4">When A takes over another time base, let d be that time base minus its own.  It <span class="bcp14">MUST</span> add d to
 all times in the timelines it holds, Decision Time and Start Times, so that
 the positions continue unchanged.  The only exception is that A
-remembers B and finds, as in <a href="#step" class="auto internal xref">Section 5.5</a>, that A itself has moved; then it
-<span class="bcp14">MUST NOT</span> add d.<a href="#section-5.6-4" class="pilcrow">¶</a></p>
+remembers B, the error is large, and A finds, as in <a href="#step" class="auto internal xref">Section 5.5</a>, that A itself has moved; then it
+<span class="bcp14">MUST NOT</span> add d.  If Decision Time becomes 0, it is set to 1.<a href="#section-5.6-4" class="pilcrow">¶</a></p>
+<p id="section-5.6-5">When A adds d, it <span class="bcp14">MUST</span> forget with which devices it was aligned.  Its timelines are now given on the new
+time base.  If it kept the old Offsets, a device that stayed near the old time base could later
+make A return to it without adding d, and the positions in the whole group could then be wrong by the
+difference of the two time bases.<a href="#section-5.6-5" class="pilcrow">¶</a></p>
 <span id="name-two-time-bases-meet-2"></span><div id="fig-merge">
 <figure id="figure-3">
-          <div class="alignLeft art-text artwork" id="section-5.6-5.1">
+          <div class="alignLeft art-text artwork" id="section-5.6-6.1">
 <pre>
 A (Precedence 3)                       B (Precedence 9)
 |                                      |
@@ -2434,8 +2471,35 @@ A (Precedence 3)                       B (Precedence 9)
 <a href="#name-two-time-bases-meet-2" class="selfRef">Two Time Bases Meet</a>
           </figcaption></figure>
 </div>
-<p id="section-5.6-6"><a href="#fig-merge" class="auto internal xref">Figure 3</a> shows two devices from groups that were separate.  The other devices of the group of A follow in the same way, one after another.  If both groups have
-a timeline with the same number, the order of states (<a href="#order" class="auto internal xref">Section 6.2</a>) decides.<a href="#section-5.6-6" class="pilcrow">¶</a></p>
+<p id="section-5.6-7"><a href="#fig-merge" class="auto internal xref">Figure 3</a> shows two devices from groups that were separate.  The other devices of the group of A follow in the same way, one after another.  If both groups have
+a timeline with the same number, the order of states (<a href="#order" class="auto internal xref">Section 6.2</a>) decides.<a href="#section-5.6-7" class="pilcrow">¶</a></p>
+<span id="name-three-time-bases-meet-one-a"></span><div id="fig-three">
+<figure id="figure-4">
+          <div class="alignLeft art-text artwork" id="section-5.6-8.1">
+<pre>
+         A            D            C            E
+ Prec.   3            3            7            9
+         |&lt;----------&gt;|            |            |   aligned
+         |            |            |            |
+         |&lt;---- ANNOUNCE, 7 -------|            |   A takes over 7,
+         |  adds d1, forgets D     |            |
+         |            |&lt;----- ANNOUNCE, 9 ------|   D takes over 9,
+         |            |  adds d2   |            |   d2 is small
+         |            |            |            |
+         |&lt;-- ANN, 9--|            |            |   A takes over 9:
+         |  adds d3                |            |   D is not known
+</pre>
+</div>
+<figcaption><a href="#figure-4" class="selfRef">Figure 4</a>:
+<a href="#name-three-time-bases-meet-one-a" class="selfRef">Three Time Bases Meet One After the Other</a>
+          </figcaption></figure>
+</div>
+<p id="section-5.6-9"><a href="#fig-three" class="auto internal xref">Figure 4</a> shows why A has to forget.  A and D were aligned.  A moves to the time base of C, and D to that of E, which happens to
+be close to the old one.  When A hears D again, the Offset of D has hardly changed.  If A still remembered D, it would
+conclude that only A itself has moved and would not add d3; its timelines, to which d1 was added, would be wrong by d1.<a href="#section-5.6-9" class="pilcrow">¶</a></p>
+<p id="section-5.6-10">The measurements of the devices differ slightly, and so does d.  The same state then has slightly different times in each
+device, and the order of states selects one of them for all.  This causes a few additional messages, and positions can change by
+the size of the error.<a href="#section-5.6-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="peers">
@@ -2443,7 +2507,7 @@ a timeline with the same number, the order of states (<a href="#order" class="au
         <h3 id="name-remembering-other-devices">
 <a href="#section-5.7" class="section-number selfRef">5.7. </a><a href="#name-remembering-other-devices" class="section-name selfRef">Remembering Other Devices</a>
         </h3>
-<p id="section-5.7-1">A device can limit the number of devices it remembers; at least 8 are
+<p id="section-5.7-1">A device can limit the number of devices it remembers on each link; at least 8 are
 <span class="bcp14">RECOMMENDED</span>.  Two devices can only measure each other while each
 remembers the other, so entries need to stay long enough.<a href="#section-5.7-1" class="pilcrow">¶</a></p>
 <p id="section-5.7-2">If a device that is not remembered is heard and there is no room, the first of these rules that applies to an entry
@@ -2453,11 +2517,11 @@ decides whether it can be replaced:<a href="#section-5.7-2" class="pilcrow">¶</
             <p id="section-5.7-3.1.1">If nothing was heard from its device for 5 seconds, it can be replaced.<a href="#section-5.7-3.1.1" class="pilcrow">¶</a></p>
 </li>
           <li id="section-5.7-3.2">
-            <p id="section-5.7-3.2.1">If its limit (<a href="#measure" class="auto internal xref">Section 5.3</a>) is being raised and it has been kept for less than 60 seconds, it cannot be replaced.<a href="#section-5.7-3.2.1" class="pilcrow">¶</a></p>
+            <p id="section-5.7-3.2.1">If its limit (<a href="#measure" class="auto internal xref">Section 5.3</a>) is being raised, that is, records arrive but the last one was not accepted because of the limit, and it has been kept for less than 60 seconds, it cannot be replaced.<a href="#section-5.7-3.2.1" class="pilcrow">¶</a></p>
 </li>
           <li id="section-5.7-3.3">
             <p id="section-5.7-3.3.1">If it has no recent measurement, and at least one of the following is true, it can be replaced after it has been kept for 3 seconds:
-the new device or this device has not joined, their Precedence differs, or the new device has sent a record of this device.<a href="#section-5.7-3.3.1" class="pilcrow">¶</a></p>
+the new device or this device has not joined, the Precedence of these two differs, or the new device has sent a record of this device.<a href="#section-5.7-3.3.1" class="pilcrow">¶</a></p>
 </li>
           <li id="section-5.7-3.4">
             <p id="section-5.7-3.4.1">Otherwise it can be replaced after it has been kept for 10 seconds.<a href="#section-5.7-3.4.1" class="pilcrow">¶</a></p>
@@ -2516,7 +2580,7 @@ value is used.  All devices therefore select the same state.<a href="#section-6.
 <p id="section-6.3-1">Any joined device can change a timeline that it follows.  It creates a new state:<a href="#section-6.3-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6.3-2.1">
-            <p id="section-6.3-2.1.1">The current segment is the segment in effect now, or, if the device
+            <p id="section-6.3-2.1.1">The current segment is an unchanged copy of the segment in effect now, or, if the device
 has no state, a segment that starts now at position 0 with Rate 0.<a href="#section-6.3-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-6.3-2.2">
@@ -2533,12 +2597,14 @@ replaced has a Decision Time that is not earlier, that value plus one.<a href="#
 </li>
           <li class="normal" id="section-6.3-2.5">
             <p id="section-6.3-2.5.1">Run increases by one if the timeline starts anew, and stays the same
-if a running timeline is adjusted.<a href="#section-6.3-2.5.1" class="pilcrow">¶</a></p>
+if a running timeline is adjusted.  If the device has no state, Run is 1.<a href="#section-6.3-2.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.3-3">A pending next segment is replaced by the change.  An application that
+<p id="section-6.3-3">Unit applies to both segments.  To continue in another unit, an application uses another timeline, because
+otherwise the current segment would be read in the new unit until the next one begins.<a href="#section-6.3-3" class="pilcrow">¶</a></p>
+<p id="section-6.3-4">A pending next segment is replaced by the change.  An application that
 changes a value continuously <span class="bcp14">SHOULD</span> combine changes, so that no more
-than about ten states per second are created.<a href="#section-6.3-3" class="pilcrow">¶</a></p>
+than about ten states per second are created.<a href="#section-6.3-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="tl-rx">
@@ -2567,6 +2633,7 @@ state could remain in one device forever.<a href="#section-6.4-3" class="pilcrow
 <p id="section-6.4-4">A state that is newer in the order of <a href="#order" class="auto internal xref">Section 6.2</a> replaces the one
 held.  A state that is not held yet is stored if the device follows the
 timeline or has room to keep it.<a href="#section-6.4-4" class="pilcrow">¶</a></p>
+<p id="section-6.4-5">A message that fails one of these checks is not used for anything else, either.<a href="#section-6.4-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="keep">
@@ -2597,18 +2664,18 @@ hear each other, changes do not pass between them.<a href="#section-6.5-3" class
             <p id="section-6.6-2.2.1">The device sends it three times, 30 ms apart.<a href="#section-6.6-2.2.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-6.6-2.3">After receiving a newer state:</dt>
+<dt id="section-6.6-2.3">After receiving a newer state, or one that it did not hold:</dt>
           <dd style="margin-left: 1.5em" id="section-6.6-2.4">
             <p id="section-6.6-2.4.1">The device sends it on twice: at a random time 5 to 50 ms after receipt,
-and again 60 to 150 ms later.  On its other links it sends the state
-three times, 30 ms apart.  A still newer state replaces what has not been
+and again 60 to 150 ms after the first time.  On its other links it sends the state
+three times, 30 ms apart, beginning at once.  A still newer state replaces what has not been
 sent yet.<a href="#section-6.6-2.4.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-6.6-2.5">After hearing an older state:</dt>
           <dd style="margin-left: 1.5em" id="section-6.6-2.6">
             <p id="section-6.6-2.6.1">The device sends its own state once after a random time of 3 to 100
-ms, unless it has sent it within the last 300 ms or is about to.<a href="#section-6.6-2.6.1" class="pilcrow">¶</a></p>
+ms, unless it has sent it on this link within the last 300 ms or is going to send it there as described above.<a href="#section-6.6-2.6.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-6.6-2.7">At other times:</dt>
@@ -2620,7 +2687,7 @@ long.  The choice of one device is independent of that of others.<a href="#secti
         <dd class="break"></dd>
 </dl>
 <span id="name-a-change-reaches-all-device"></span><div id="fig-change">
-<figure id="figure-4">
+<figure id="figure-5">
           <div class="alignLeft art-text artwork" id="section-6.6-3.1">
 <pre>
   ms   A                      B                      C
@@ -2637,14 +2704,14 @@ long.  The choice of one device is independent of that of others.<a href="#secti
        the next segment takes effect in all devices
 </pre>
 </div>
-<figcaption><a href="#figure-4" class="selfRef">Figure 4</a>:
+<figcaption><a href="#figure-5" class="selfRef">Figure 5</a>:
 <a href="#name-a-change-reaches-all-device" class="selfRef">A Change Reaches All Devices</a>
           </figcaption></figure>
 </div>
-<p id="section-6.6-4"><a href="#fig-change" class="auto internal xref">Figure 4</a> shows an example in which A changes a timeline and C cannot hear A.  The Start Time of the next segment is 500 ms ahead.  A sends the state three times; B and C each pass it on twice, at random times.
+<p id="section-6.6-4"><a href="#fig-change" class="auto internal xref">Figure 5</a> shows an example in which A changes a timeline and C cannot hear A.  The Start Time of the next segment is 500 ms ahead.  A sends the state three times; B and C each pass it on twice, at random times.
 Copies of a state that a device already holds cause nothing further.<a href="#section-6.6-4" class="pilcrow">¶</a></p>
 <span id="name-a-device-returns"></span><div id="fig-return">
-<figure id="figure-5">
+<figure id="figure-6">
           <div class="alignLeft art-text artwork" id="section-6.6-5.1">
 <pre>
 A (holds the newer state S2)           C (still holds S1)
@@ -2659,11 +2726,11 @@ A (holds the newer state S2)           C (still holds S1)
 |                                      |
 </pre>
 </div>
-<figcaption><a href="#figure-5" class="selfRef">Figure 5</a>:
+<figcaption><a href="#figure-6" class="selfRef">Figure 6</a>:
 <a href="#name-a-device-returns" class="selfRef">A Device Returns</a>
           </figcaption></figure>
 </div>
-<p id="section-6.6-6"><a href="#fig-return" class="auto internal xref">Figure 5</a> shows a device C that was out of contact while the timeline was changed, and that has the same Precedence as A.  If A sends first, C has the newer state even earlier.  From S2, C calculates the present position,
+<p id="section-6.6-6"><a href="#fig-return" class="auto internal xref">Figure 6</a> shows a device C that was out of contact while the timeline was changed, and that has the same Precedence as A.  If A sends first, C has the newer state even earlier.  From S2, C calculates the present position,
 also when the change has already taken effect.<a href="#section-6.6-6" class="pilcrow">¶</a></p>
 <p id="section-6.6-7">What a device sends does not depend on how often it has heard the same
 state from others.  The random times keep devices from sending together, as in
@@ -2679,11 +2746,11 @@ however many timelines there are.<a href="#section-6.6-7" class="pilcrow">¶</a>
 <p id="section-6.7-1">Follower Age tells how long ago a device that follows the timeline was
 heard.  A follower sends 0.  A device that keeps the timeline sends the time
 since the last evidence of a follower, rounded up to the next
-second, at most 65535.  A receiver takes the smaller of its own age and
-the received one.<a href="#section-6.7-1" class="pilcrow">¶</a></p>
+second, at least 1 and at most 65535.  When a device stops following, the time counts from then.  A receiver takes the smaller of its own age and
+the received one, also if the message carries a state that it holds already.<a href="#section-6.7-1" class="pilcrow">¶</a></p>
 <p id="section-6.7-2">A device <span class="bcp14">MUST</span> discard a timeline that it does not follow when its age
 exceeds 600 seconds, and <span class="bcp14">MUST NOT</span> start to keep one whose received
-Follower Age exceeds 600.<a href="#section-6.7-2" class="pilcrow">¶</a></p>
+Follower Age exceeds 600.  A device that follows the timeline uses the state whatever its age is.<a href="#section-6.7-2" class="pilcrow">¶</a></p>
 <p id="section-6.7-3">Follower Age is a time.  It does not count how often a state was passed on, and
 it is not used to decide whether two messages carry the same state or
 whether to send a message.  Without the age, devices would hand a timeline that nobody
@@ -2807,7 +2874,7 @@ reflected, no final exclusive-or);<a href="#section-8.2-3.1.1" class="pilcrow">�
 </li>
         </ul>
 <p id="section-8.2-4">A receiver discards everything between two zero octets that is not a valid
-frame.  The line can therefore also carry other data, such as text, as long as it contains no zero octet.
+frame.  One zero octet can end a frame and begin the next.  <a href="#examples" class="auto internal xref">Appendix A</a> contains an example.  The line can therefore also carry other data, such as text, as long as it contains no zero octet.
 The Receive Time is the arrival of the first octet of the frame, not of the last one,
 because the transmission of a message can take several milliseconds on a slow line.<a href="#section-8.2-4" class="pilcrow">¶</a></p>
 <p id="section-8.2-5">A device with several lines has one link for each.<a href="#section-8.2-5" class="pilcrow">¶</a></p>
@@ -2837,14 +2904,14 @@ uses only seven bits of each octet; and<a href="#section-8.3-3.2.1" class="pilcr
 <p id="section-8.3-4">For the seven-bit form, the octets are divided into groups of seven; the last group can be shorter.  For
 each group, one octet with the most significant bits of its members is sent first, and then the members with
 their most significant bit set to 0.  In the first octet, bit 0 (the least significant one) belongs to the first member, bit 1 to the
-second, and so on.  Bits without a member, and bit 7, are 0.<a href="#section-8.3-4" class="pilcrow">¶</a></p>
+second, and so on.  Bits without a member, and bit 7, are 0; a receiver ignores the bits without a member.<a href="#section-8.3-4" class="pilcrow">¶</a></p>
 <p id="section-8.3-5">A receiver ignores System Exclusive messages that do not begin in this way, and those with a wrong
 CRC.  The connection can also carry any other MIDI messages.  System Real-Time messages can appear
 within a System Exclusive message and do not end it.
 The Receive Time is the arrival of the first octet.  If the
 operating system states the time of arrival, a device uses that time.<a href="#section-8.3-5" class="pilcrow">¶</a></p>
 <p id="section-8.3-6">At 31250 bits per second, as on MIDI cables with 5-pin connectors, a TIMELINE message with 131 octets takes about 42 ms, and other messages have to wait for it.
-Such a connection is better not shared with a performance.  The identifier 0x7D is for non-commercial use and is not suitable for products (<a href="#open" class="auto internal xref">Appendix B</a>).<a href="#section-8.3-6" class="pilcrow">¶</a></p>
+Such a connection is better not shared with a performance.  The identifier 0x7D is for non-commercial use and is not suitable for products (<a href="#open" class="auto internal xref">Appendix C</a>).<a href="#section-8.3-6" class="pilcrow">¶</a></p>
 <p id="section-8.3-7">This use has no relation to MIDI Clock or MIDI Time Code.  Those tell a
 receiver a tempo or a position, but not when they were sent, and they work in one direction.  A
 bridge can convert them (<a href="#bridges" class="auto internal xref">Section 9</a>).<a href="#section-8.3-7" class="pilcrow">¶</a></p>
@@ -2994,6 +3061,10 @@ change.<a href="#section-10-1" class="pilcrow">¶</a></p>
             <td class="text-left" rowspan="1" colspan="1">Forgetting</td>
             <td class="text-left" rowspan="1" colspan="1">600 s</td>
           </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">Waiting for a second name with INVITE</td>
+            <td class="text-left" rowspan="1" colspan="1">3 s</td>
+          </tr>
         </tbody>
       </table>
 </div>
@@ -3005,70 +3076,77 @@ change.<a href="#section-10-1" class="pilcrow">¶</a></p>
 <a href="#section-11" class="section-number selfRef">11. </a><a href="#name-implementation-status" class="section-name selfRef">Implementation Status</a>
       </h2>
 <p id="section-11-1">This section is to be removed before publishing as an RFC.<a href="#section-11-1" class="pilcrow">¶</a></p>
-<p id="section-11-2">This section follows <span>[<a href="#RFC7942" class="cite xref">RFC7942</a>]</span>.  There is one experimental
-implementation by the author, a C core used unchanged in a
+<p id="section-11-2">This section follows <span>[<a href="#RFC7942" class="cite xref">RFC7942</a>]</span>.  There are two implementations by the author.  The second one, in Python, was
+written from version 0.0.15 of this document alone, without access to the first, to find out where the text is not clear enough; its questions led to
+version 0.0.16.  In a simulation, groups of 2 to 12 devices in which both implementations are mixed, on one or several networks, came together in
+each of 35 runs, and the two gave the same results for 300 random sequences of valid and damaged messages.  Both pass the tests in <a href="#tests" class="auto internal xref">Appendix B</a>.<a href="#section-11-2" class="pilcrow">¶</a></p>
+<p id="section-11-3">The simulation of <a href="#fig-three" class="auto internal xref">Figure 4</a> with the C core as of version 0.0.15 ended with wrong positions in 25 of 300 runs.  With the rule
+added in version 0.0.16, this did not happen in 300 runs.<a href="#section-11-3" class="pilcrow">¶</a></p>
+<p id="section-11-4">The first implementation is experimental.  It is a C core used unchanged in a
 simulation, on microcontrollers over ta-link, and on two operating
-systems over UDP.  It is not published yet.  It can additionally use an option of ANNOUNCE
+systems over UDP.  It is the reference implementation, available at
+<span>&lt;<a href="https://github.com/tadfmac/ta-lslt">https://github.com/tadfmac/ta-lslt</a>&gt;</span> under the Apache
+License 2.0; release 0.0.4 implements this version.  Earlier versions, which were not published, could additionally use an option of ANNOUNCE
 that this document does not define; the results marked with an asterisk
-were obtained with it.<a href="#section-11-2" class="pilcrow">¶</a></p>
+were obtained with them.  Release 0.0.4 does not have this option.<a href="#section-11-4" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-11-3.1">
-          <p id="section-11-3.1.1">Simulation with 3 to 40 devices, 10 percent loss, disconnection,
+<li class="normal" id="section-11-5.1">
+          <p id="section-11-5.1.1">Simulation with 3 to 40 devices, 10 percent loss, disconnection,
 restart, and damaged memory: all of 1100 runs returned to one time base and one state(*), after at
 most 27 seconds.  Without the option, the
 difference between devices was at most 0.4 ms with 5 devices and 1.7
 ms with 12 and with 40 devices, because the simulated lower layer sends a message 1
-ms after the recorded time on average.<a href="#section-11-3.1.1" class="pilcrow">¶</a></p>
+ms after the recorded time on average.<a href="#section-11-5.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-11-3.2">
-          <p id="section-11-3.2.1">Simulation of a time base step of 3 seconds in one device, with 2 to 12
-devices: in all of 3800 runs the positions were correct afterwards(*).<a href="#section-11-3.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="section-11-5.2">
+          <p id="section-11-5.2.1">Simulation of a time base step of 3 seconds in one device, with 2 to 12
+devices: in all of 3800 runs the positions were correct afterwards(*).<a href="#section-11-5.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-11-3.3">
-          <p id="section-11-3.3.1">Simulation of two groups that meet, 1 to 20 devices each: in all of 480
+        <li class="normal" id="section-11-5.3">
+          <p id="section-11-5.3.1">Simulation of two groups that meet, 1 to 20 devices each: in all of 480
 runs one time base remained, after at most 10 seconds, and the timelines of both groups kept their
-positions within 1 ms(*).<a href="#section-11-3.3.1" class="pilcrow">¶</a></p>
+positions within 1 ms(*).<a href="#section-11-5.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-11-3.4">
-          <p id="section-11-3.4.1">Simulation of 40 devices that hear only 6 neighbours on each side, with 30
+        <li class="normal" id="section-11-5.4">
+          <p id="section-11-5.4.1">Simulation of 40 devices that hear only 6 neighbours on each side, with 30
 timelines and no disconnection: changes reached all followers in 40 ms in the median and
-0.2 seconds at worst; about 180 TIMELINE messages per second in total.<a href="#section-11-3.4.1" class="pilcrow">¶</a></p>
+0.2 seconds at worst; about 180 TIMELINE messages per second in total.<a href="#section-11-5.4.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-11-3.5">
-          <p id="section-11-3.5.1">Three microcontrollers and a computer over ta-link, close together:
+        <li class="normal" id="section-11-5.5">
+          <p id="section-11-5.5.1">Three microcontrollers and a computer over ta-link, close together:
 changes arrived in 1.7 ms in the median.  After a time base step or damaged memory in one
 device, that device returned within 0.5 seconds and the time bases of the others did
-not move.  Differences were at most 0.25 ms(*).<a href="#section-11-3.5.1" class="pilcrow">¶</a></p>
+not move.  Differences were at most 0.25 ms(*).<a href="#section-11-5.5.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-11-3.6">
-          <p id="section-11-3.6.1">Three microcontrollers over ta-link, close together, without the
+        <li class="normal" id="section-11-5.6">
+          <p id="section-11-5.6.1">Three microcontrollers over ta-link, close together, without the
 option: 0.03 ms in the median and 0.3 ms at most.  Without the fixed value
-of <a href="#sending" class="auto internal xref">Section 5.1</a>, 0.05 to 0.1 ms in the median.<a href="#section-11-3.6.1" class="pilcrow">¶</a></p>
+of <a href="#sending" class="auto internal xref">Section 5.1</a>, 0.05 to 0.1 ms in the median.<a href="#section-11-5.6.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-11-3.7">
-          <p id="section-11-3.7.1">Three networks as one: two programs on one computer and a single-board computer over UDP and Wi-Fi, a microcontroller on
+        <li class="normal" id="section-11-5.7">
+          <p id="section-11-5.7.1">Three networks as one: two programs on one computer and a single-board computer over UDP and Wi-Fi, a microcontroller on
 a USB port of the computer, and two more microcontrollers behind it over ESP-NOW, with the
 implementation without the option.  Differences between the wireless microcontrollers and a
 computer were 0.3 to 0.6 ms in the median and at most 0.9 ms.  When the time base of one microcontroller was moved and the memory
-of another was damaged, the time bases of the computers did not move.<a href="#section-11-3.7.1" class="pilcrow">¶</a></p>
+of another was damaged, the time bases of the computers did not move.<a href="#section-11-5.7.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-11-3.8">
-          <p id="section-11-3.8.1">A computer connected by USB-MIDI to a microcontroller, from there over ESP-NOW to a second microcontroller, and from
+        <li class="normal" id="section-11-5.8">
+          <p id="section-11-5.8.1">A computer connected by USB-MIDI to a microcontroller, from there over ESP-NOW to a second microcontroller, and from
 there by a serial line to another program on the same computer: the time bases of the two programs differed by 0.4 ms in the median and at
 most 0.6 ms.  After a restart of the first microcontroller the connection was
-used again without any action.<a href="#section-11-3.8.1" class="pilcrow">¶</a></p>
+used again without any action.<a href="#section-11-5.8.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-11-3.9">
-          <p id="section-11-3.9.1">Two computers through a wireless access point, two instances on
+        <li class="normal" id="section-11-5.9">
+          <p id="section-11-5.9.1">Two computers through a wireless access point, two instances on
 each: differences of 0.3 to 0.8 ms in the median and at most 1.4 ms(*).
 Changes arrived in 3 to 8 ms.  With an earlier version and multicast
-only, the instances did not come together within 74 seconds.<a href="#section-11-3.9.1" class="pilcrow">¶</a></p>
+only, the instances did not come together within 74 seconds.<a href="#section-11-5.9.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-11-4">Not implemented: taking a Group Name by INVITE, and random Device
-Numbers (the microcontrollers use a hardware address).<a href="#section-11-4" class="pilcrow">¶</a></p>
-<p id="section-11-5">Not tested: more than four devices on radio, larger distances,
-congested channels, and MIDI connections other than USB.<a href="#section-11-5" class="pilcrow">¶</a></p>
+<p id="section-11-6">Not implemented: taking a Group Name by INVITE, and random Device
+Numbers (the microcontrollers use a hardware address).<a href="#section-11-6" class="pilcrow">¶</a></p>
+<p id="section-11-7">Not tested: more than four devices on radio, larger distances,
+congested channels, and MIDI connections other than USB.<a href="#section-11-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="security">
@@ -3164,7 +3242,7 @@ the Organization identifier, not by IANA.<a href="#section-14-1" class="pilcrow"
 <dl class="references">
 <dt id="BRIDGE">[BRIDGE]</dt>
         <dd>
-<span class="refAuthor">Kodama, H.</span>, <span class="refTitle">"Bridges Between ta-lslt and Other Systems"</span>, <time datetime="2026-12" class="refDate">December 2026</time>, <span>&lt;<a href="https://tadfmac.github.io/ta-lslt-spec-draft/">https://tadfmac.github.io/ta-lslt-spec-draft/</a>&gt;</span>. </dd>
+<span class="refAuthor">Kodama, H.</span>, <span class="refTitle">"Bridges Between ta-lslt and Other Systems"</span>, <time datetime="2027-01" class="refDate">January 2027</time>, <span>&lt;<a href="https://tadfmac.github.io/ta-lslt-spec-draft/">https://tadfmac.github.io/ta-lslt-spec-draft/</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="DVB-CSS">[DVB-CSS]</dt>
         <dd>
@@ -3287,8 +3365,20 @@ ea 2d 31 02 01 02 02 01  62 65 6e 63 68 2d 30 31
 00 00 00 00 00 00 00 00  00 01 00 00
 </pre><a href="#appendix-A-4" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A-5">The same TIMELINE message as a System Exclusive message, as defined in <a href="#over-midi" class="auto internal xref">Section 8.3</a> (131 octets):<a href="#appendix-A-5" class="pilcrow">¶</a></p>
+<p id="appendix-A-5">The ANNOUNCE message above as a frame on a serial line, as defined in <a href="#over-line" class="auto internal xref">Section 8.2</a> (97 octets):<a href="#appendix-A-5" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="appendix-A-6">
+<pre>
+00 07 ea 2d 31 02 01 01  0a 01 62 65 6e 63 68 2d
+30 31 01 01 01 01 01 01  01 09 08 91 19 a2 2a b3
+3b 81 01 01 01 01 01 01  06 a1 55 66 77 01 01 01
+03 02 01 01 01 01 01 01  01 01 0b 4c 4b 40 ff ff
+ff ff ff c2 f7 01 01 01  01 01 01 01 06 b2 55 66
+77 01 01 01 02 01 01 01  01 01 06 16 e3 60 ff bf
+00
+</pre><a href="#appendix-A-6" class="pilcrow">¶</a>
+</div>
+<p id="appendix-A-7">The TIMELINE message above as a System Exclusive message, as defined in <a href="#over-midi" class="auto internal xref">Section 8.3</a> (131 octets):<a href="#appendix-A-7" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A-8">
 <pre>
 f0 7d 6c 74 01 6a 2d 31  02 01 02 02 00 01 62 65
 6e 63 68 2d 00 30 31 00  00 00 00 00 50 00 00 00
@@ -3299,129 +3389,681 @@ f0 7d 6c 74 01 6a 2d 31  02 01 02 02 00 01 62 65
 00 00 00 00 00 00 00 00  00 00 00 00 18 00 00 1e
 04 00 00 00 00 00 00 00  00 00 00 00 08 01 00 00
 1f 2b f7
-</pre><a href="#appendix-A-6" class="pilcrow">¶</a>
+</pre><a href="#appendix-A-8" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="tests">
+<section id="appendix-B">
+      <h2 id="name-tests-of-an-implementation">
+<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-tests-of-an-implementation" class="section-name selfRef">Tests of an Implementation</a>
+      </h2>
+<p id="appendix-B-1">These tests are derived from the rules in this document and add no new ones.  If a test and the text differ, the text is correct.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<div id="tests-read">
+<section id="appendix-B.1">
+        <h3 id="name-how-to-read-the-tests">
+<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-how-to-read-the-tests" class="section-name selfRef">How to Read the Tests</a>
+        </h3>
+<p id="appendix-B.1-1">Each test begins with the start of the device under test, A, whose local clock then shows 0.  A follows the timelines T1 and T2.  The Device Numbers of A, B, C, D, and E are
+0xA1, 0xB2, 0xC3, 0xD4, and 0xE5.  Except in the last test, A has one link.<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-2">Each line begins with the local clock of A, in seconds.  A line without a time belongs to the same time as the one before.  What follows is one of these:<a href="#appendix-B.1-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-B.1-3.1">
+            <p id="appendix-B.1-3.1.1">"B: Prec. 5, base +100": A receives an ANNOUNCE message from B.  "base" is the shared time base of B minus the local clock of A, in seconds.  The local clocks of the
+other devices can have any fixed difference from that of A.  The message contains a record of the last ANNOUNCE message of A.
+The delay is 0.5 ms in each direction, so that the total is 1 ms, unless another total is given.<a href="#appendix-B.1-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-3.2">
+            <p id="appendix-B.1-3.2.1">"B: T1 ...": A receives a TIMELINE message from B.  The values are the Precedence, Decision Time, and Run, and then the segments as (Start Time, Position, Rate).  Times are seconds of
+the shared time base, positions are seconds, and a Rate of 1 stands for 65536.  The Decider is the sender, the Unit is 1, Follower Age is 0, and Send Time is the present shared time, unless given.<a href="#appendix-B.1-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-3.3">
+            <p id="appendix-B.1-3.3.1">"do": an action of the application.<a href="#appendix-B.1-3.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-3.4">
+            <p id="appendix-B.1-3.4.1">"=": what is true for A afterwards.  "sends T1 n to m times within x" counts TIMELINE messages with this state from this time on.  One
+message more than <a href="#relay" class="auto internal xref">Section 6.6</a> requires is allowed, because the regular sending can fall in the same period.  "records: B 1 at 1.5" is a
+record of B with Sequence Number 1 and Receive Time 1.5.<a href="#appendix-B.1-3.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-3.5">
+            <p id="appendix-B.1-3.5.1">"1.5 to 10.5, every 1 s:" means that the next line is repeated at these times.<a href="#appendix-B.1-3.5.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="appendix-B.1-4">"base" is checked with a tolerance of 0.1 ms, and times with 1 ms.<a href="#appendix-B.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="tests-clock">
+<section id="appendix-B.2">
+        <h3 id="name-the-shared-time-base">
+<a href="#appendix-B.2" class="section-number selfRef">B.2. </a><a href="#name-the-shared-time-base" class="section-name selfRef">The Shared Time Base</a>
+        </h3>
+<div class="alignLeft art-text artwork" id="appendix-B.2-1">
+<pre>
+C1: Nobody is heard: A creates a time base
+   2.9  = not joined
+   4.2  = joined, shared time between 0 and 1.3, Prec. from 1 to 2^63
+</pre><a href="#appendix-B.2-1" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.2-2">
+<pre>
+C2: Joining; TIMELINE messages are discarded before
+   1.5  B: Prec. 0, base +0
+        = not joined
+     2  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1)
+   2.1  B: Prec. 5, base +100
+        = joined, Prec. 5, base +100
+        = T1 none
+</pre><a href="#appendix-B.2-2" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.2-3">
+<pre>
+C3: A joined device is heard, but no record arrives: A waits
+     1  B: Prec. 5, base +100, no record
+     3  B: Prec. 5, base +100, no record
+     5  B: Prec. 5, base +100, no record
+   5.5  = not joined
+     6  B: Prec. 5, base +100
+        = joined, Prec. 5, base +100
+</pre><a href="#appendix-B.2-3" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.2-4">
+<pre>
+C4: Not used: a record of another start, a number that A did not
+          send, a negative total, an impossible Precedence or time
+          base, an option beyond the end, the Device Number of A
+   1.5  B: Prec. 5, base +100
+   2.5  C: Prec. 9, base +50, record with Boot Number + 64
+   3.5  C: Prec. 9, base +50, record with Sequence Number + 5
+   4.5  C: Prec. 9, base +50, total -1 ms
+   5.5  C: Prec. 2^64 - 1, base +50
+   6.5  C: Prec. 9, base +2000000000000
+   7.5  C: Prec. 9, base +50, followed by 01 09 00
+   8.5  C: Prec. 9, base +50, Device Number 0xA1
+        = joined, Prec. 5, base +100
+   9.5  C: Prec. 9, base +50, followed by 63 01 00
+        = joined, Prec. 9, base +50
+</pre><a href="#appendix-B.2-4" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.2-5">
+<pre>
+C5: The total is above the limit of 20 ms: accepted when the limit
+          has grown
+ 1.5 to 10.5, every 1 s:
+        B: Prec. 5, base +100, total 30 ms
+        = not joined
+ 11.5 to 14.5, every 1 s:
+        B: Prec. 5, base +100, total 30 ms
+        = joined, Prec. 5, base +100
+</pre><a href="#appendix-B.2-5" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.2-6">
+<pre>
+C6: Older Sequence Numbers are ignored, but not for more than 3
+          seconds
+   1.5  B: Prec. 5, base +100, Sequence Number 1000
+   2.5  B: Prec. 9, base +50, Sequence Number 1000
+   3.5  B: Prec. 9, base +50, Sequence Number 7
+        = joined, Prec. 5, base +100
+   4.6  B: Prec. 9, base +50, Sequence Number 8
+        = joined, Prec. 9, base +50
+</pre><a href="#appendix-B.2-6" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.2-7">
+<pre>
+C7: Small errors: a quarter of the error at most, and 1 ms per second
+          at most
+   1.5  B: Prec. 5, base +100
+   3.5  B: Prec. 5, base +100.002
+        = joined, Prec. 5, base between +100.0001 and +100.0006
+ 5.5 to 6.1, every 0.02 s:
+        C: Prec. 5, base +100.003
+        = joined, Prec. 5, base between +100.0007 and +100.0022
+</pre><a href="#appendix-B.2-7" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.2-8">
+<pre>
+C8: The time base of B moves: A stays, and raises its Precedence
+          after 5 seconds
+ 1.5 to 4.5, every 1 s:
+        B: Prec. 5, base +100
+ 5.5 to 10.4, every 0.7 s:
+        B: Prec. 5, base +107
+        = joined, Prec. 5, base +100
+ 11.1 to 12.5, every 0.7 s:
+        B: Prec. 5, base +107
+        = joined, Prec. from 6 to 5 + 2^32, base +100
+</pre><a href="#appendix-B.2-8" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.2-9">
+<pre>
+C9: Large errors with several devices are counted together
+ 1.5 to 4.5, every 1 s:
+        B: Prec. 5, base +100
+   5.5  C: Prec. 5, base +107
+   7.5  D: Prec. 5, base +107
+   9.5  E: Prec. 5, base +107
+        = joined, Prec. 5, base +100
+  11.5  C: Prec. 5, base +107
+        = joined, Prec. from 6 to 5 + 2^32, base +100
+</pre><a href="#appendix-B.2-9" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.2-10">
+<pre>
+C10: Another time base: the lower Precedence is ignored, the higher
+          one is taken over, and the position continues
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1)
+   3.5  C: Prec. 4, base +500
+        = joined, Prec. 5, base +100
+   4.5  C: Prec. 9, base +50
+        = joined, Prec. 9, base +50
+        = T1 decided 52, run 1, (52, 0, 1)
+        = T1 at 2.5
+</pre><a href="#appendix-B.2-10" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.2-11">
+<pre>
+C11: Three time bases meet one after the other (Section 5.6)
+ 1.5 to 3.5, every 1 s:
+        B: Prec. 3, base +100
+     4  B: T1 Prec. 3, decided 104, run 1, (104, 0, 1)
+   5.5  C: Prec. 7, base +130
+        = T1 at 1.5
+   7.5  B: Prec. 9, base +100
+        = joined, Prec. 9, base +100
+        = T1 decided 104, run 1, (104, 0, 1)
+        = T1 at 3.5
+</pre><a href="#appendix-B.2-11" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.2-12">
+<pre>
+C12: B starts anew and joins another time base; its Offset is the
+          same as before by chance
+ 1.5 to 3.5, every 1 s:
+        B: Prec. 5, base +100
+     4  B: T1 Prec. 5, decided 104, run 1, (104, 0, 1)
+   5.5  B: Prec. 9, base +40, new Boot Number, same Offset
+        = joined, Prec. 9, base +40
+        = T1 at 1.5
+</pre><a href="#appendix-B.2-12" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.2-13">
+<pre>
+C13: What A sends: a record of each device heard within 20 seconds
+   1.5  B: Prec. 5, base +100
+     2  C: Prec. 5, base +100, no record, Sequence Number 40
+        = sends ANNOUNCE 1 to 2 times within 1.06, Prec. 5, base
+          +100, records: B 1 at 1.5, C 40 at 2
+    24  = sends ANNOUNCE 1 to 2 times within 1.06, Prec. 5, base
+          +100, records: none
+</pre><a href="#appendix-B.2-13" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="tests-timelines">
+<section id="appendix-B.3">
+        <h3 id="name-timelines-2">
+<a href="#appendix-B.3" class="section-number selfRef">B.3. </a><a href="#name-timelines-2" class="section-name selfRef">Timelines</a>
+        </h3>
+<div class="alignLeft art-text artwork" id="appendix-B.3-1">
+<pre>
+T1: A new state is used and passed on twice; the same state again
+          causes nothing
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1), next (104,
+          10, 0.5)
+        = T1 decided 102, run 1, (102, 0, 1), next (104, 10, 0.5)
+        = sends T1 2 to 3 times within 0.25
+     3  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1), next (104,
+          10, 0.5)
+        = T1 at 1
+        = sends T1 0 to 1 times within 0.35
+     6  = T1 at 11
+</pre><a href="#appendix-B.3-1" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.3-2">
+<pre>
+T2: The order of states
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 5, decided 102, run 3, (102, 0, 1)
+   2.1  C: T1 Prec. 5, decided 101.9, run 9, (102, 1, 1)
+        = T1 decided 102, run 3, (102, 0, 1)
+   2.2  C: T1 Prec. 5, decided 102, run 1, (102, 2, 1)
+        = T1 decided 102, run 1, (102, 2, 1)
+   2.3  B: T1 Prec. 5, decided 102, run 9, (102, 3, 1)
+        = T1 decided 102, run 1, (102, 2, 1)
+   2.4  C: T1 Prec. 5, decided 102, run 2, (102, -4, 1)
+        = T1 decided 102, run 2, (102, -4, 1)
+   2.5  C: T1 Prec. 5, decided 102, run 2, (102, -5, 1)
+        = T1 decided 102, run 2, (102, -4, 1)
+   2.6  C: T1 Prec. 5, decided 102, run 2, (102, -4, -1)
+        = T1 decided 102, run 2, (102, -4, 1)
+   2.7  C: T1 Prec. 5, decided 102, run 2, (102, -4, 1), next (103,
+          0, 0)
+        = T1 decided 102, run 2, (102, -4, 1), next (103, 0, 0)
+   2.8  C: T1 Prec. 5, decided 102.001, run 0, (102, 0, -1)
+        = T1 decided 102.001, run 0, (102, 0, -1)
+</pre><a href="#appendix-B.3-2" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.3-3">
+<pre>
+T3: Negative times
+   1.5  B: Prec. 5, base -5000
+     2  B: T1 Prec. 5, decided -4998, run 1, (-4998, 0, 1)
+        = T1 decided -4998, run 1, (-4998, 0, 1)
+   2.5  B: T1 Prec. 5, decided -4999, run 2, (-4999, 7, 1)
+        = T1 at 0.5
+</pre><a href="#appendix-B.3-3" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.3-4">
+<pre>
+T4: Not used: another Precedence, Send Time 5 ms ahead and 1.1 s
+          behind, Decision Time 6 s ahead, the value 0
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 6, decided 101, run 1, (101, 0, 1)
+   2.1  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1), Send Time
+          102.105
+   2.2  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1), Send Time
+          101.1
+   2.3  B: T1 Prec. 5, decided 108.3, run 1, (101, 0, 1)
+   2.4  B: T1 Prec. 5, decided 0, run 1, (101, 0, 1)
+        = T1 none
+   2.5  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1), Send Time
+          102.502
+        = T1 decided 101, run 1, (101, 0, 1)
+   2.6  B: T1 Prec. 5, decided 107, run 2, (101, 5, 1), Send Time
+          101.7
+        = T1 decided 107, run 2, (101, 5, 1)
+</pre><a href="#appendix-B.3-4" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.3-5">
+<pre>
+T5: A changes a timeline twice, and sends each state three times
+   1.5  B: Prec. 5, base +100
+     2  do change T1 in 0.5 to (7, 1), new run
+        = T1 decided 102, run 1, (102, 0, 0), next (102.5, 7, 1)
+        = sends T1 3 to 4 times within 0.1
+     3  = T1 at 7.5
+        do change T1 in 0.2 to (0, 0), same run
+        = T1 decided 103, run 1, (102.5, 7, 1), next (103.2, 0, 0)
+        = sends T1 3 to 4 times within 0.1
+     4  do change T1 in 0 to (1, 1), new run
+        = T1 decided 104, run 2, (103.2, 0, 0), next (104, 1, 1)
+</pre><a href="#appendix-B.3-5" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.3-6">
+<pre>
+T6: The state to be changed has a later Decision Time
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 5, decided 105, run 4, (102, 0, 1)
+   2.1  do change T1 in 0.5 to (7, 1), new run
+        = T1 decided 105.000001 by A, run 5, (102, 0, 1), next
+          (102.6, 7, 1)
+</pre><a href="#appendix-B.3-6" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.3-7">
+<pre>
+T7: An older state is heard: A sends its own, unless it has just done
+          so
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 5, decided 102, run 2, (102, 0, 1)
+   3.2  = sends T1 1 to 3 times within 0.41
+   3.5  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1)
+        = T1 decided 102, run 2, (102, 0, 1)
+   4.2  = sends T1 1 to 3 times within 0.41
+   4.5  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1)
+</pre><a href="#appendix-B.3-7" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.3-8">
+<pre>
+T8: A timeline that A does not follow: kept and passed on with an
+          age, but not with a received age above 600
+   1.5  B: Prec. 5, base +100
+     2  B: T7 Prec. 5, decided 102, run 1, (102, 0, 1), age 0
+        = sends T7 2 to 3 times within 0.25, with age 1
+   2.5  B: T8 Prec. 5, decided 102, run 1, (102, 0, 1), age 601
+        = T8 none
+   2.6  B: T2 Prec. 5, decided 102, run 1, (102, 0, 1), age 700
+        = T2 decided 102, run 1, (102, 0, 1)
+</pre><a href="#appendix-B.3-8" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.3-9">
+<pre>
+T9: The smaller age counts; the timeline is discarded after 600 s
+   1.5  B: Prec. 5, base +100
+     2  B: T7 Prec. 5, decided 102, run 1, (102, 0, 1), age 590
+     3  B: T7 Prec. 5, decided 102, run 1, (102, 0, 1), age 300
+    13  B: Prec. 5, base +100
+   100  B: Prec. 5, base +100
+   301  B: Prec. 5, base +100
+        = T7 decided 102, run 1, (102, 0, 1)
+   306  B: Prec. 5, base +100
+        = T7 none
+</pre><a href="#appendix-B.3-9" class="pilcrow">¶</a>
+</div>
+<div class="alignLeft art-text artwork" id="appendix-B.3-10">
+<pre>
+T10: Two links: A passes the state on twice on the first link and
+          three times on the second
+     0  do start with two links
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1)
+        = sends T1 2 to 3 times within 0.25
+        = sends T1 3 to 4 times within 0.1 on the second link
+</pre><a href="#appendix-B.3-10" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="tests-list">
+<section id="appendix-B.4">
+        <h3 id="name-checklist">
+<a href="#appendix-B.4" class="section-number selfRef">B.4. </a><a href="#name-checklist" class="section-name selfRef">Checklist</a>
+        </h3>
+<span id="name-checklist-2"></span><div id="tab-tests">
+<table class="center" id="table-9">
+          <caption>
+<a href="#table-9" class="selfRef">Table 9</a>:
+<a href="#name-checklist-2" class="selfRef">Checklist</a>
+          </caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">To check</th>
+              <th class="text-left" rowspan="1" colspan="1">Section</th>
+              <th class="text-left" rowspan="1" colspan="1">Test</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">The example messages are produced and read correctly</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#examples" class="auto internal xref">Appendix A</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">compare the octets</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Messages that have to be discarded change nothing</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#header" class="auto internal xref">Section 3.2</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">C4, T4; also change single octets of the common header</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">The Boot Number changes at each start and differs between links; the Sequence Number starts at 1</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#announce" class="auto internal xref">Section 3.3</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">record the messages of several starts</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">ANNOUNCE messages are sent every 0.95 to 1.05 seconds, and none as a response</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#sending" class="auto internal xref">Section 5.1</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">record the messages for a minute, with other devices sending</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">The contents of the ANNOUNCE messages that are sent</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#announce" class="auto internal xref">Section 3.3</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">C13</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Joining, and creating a time base</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#join" class="auto internal xref">Section 5.2</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">C1 to C3</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">A measurement is used only if it is valid</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#measure" class="auto internal xref">Section 5.3</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">C4, C5</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">The limit grows, and old Sequence Numbers are accepted again</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#measure" class="auto internal xref">Section 5.3</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">C5, C6</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Small corrections are limited</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#small" class="auto internal xref">Section 5.4</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">C7</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Large errors do not move a device that is not at fault</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#step" class="auto internal xref">Section 5.5</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">C8, C9</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">A device whose own time base has moved returns without changing its timelines</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#step" class="auto internal xref">Section 5.5</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">change the time base of A by some seconds with a debugger or a test function while it is aligned with others</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">The time base with the higher Precedence is kept, and positions continue</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#merge" class="auto internal xref">Section 5.6</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">C10 to C12</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">The order of states</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#order" class="auto internal xref">Section 6.2</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">T2</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Times can be negative</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#format" class="auto internal xref">Section 3</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">T3</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Changing a timeline</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#change" class="auto internal xref">Section 6.3</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">T5, T6</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Passing on, and answering an older state</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#relay" class="auto internal xref">Section 6.6</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">T1, T7, T10</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Follower Age</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#forget" class="auto internal xref">Section 6.7</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">T8, T9</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Recovery from any state of the memory</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <a href="#recovery" class="auto internal xref">Section 1.2</a>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">fill parts of the memory of one device with random values in a simulation, and check that all devices agree again</td>
+            </tr>
+          </tbody>
+        </table>
+</div>
+</section>
 </div>
 </section>
 </div>
 <div id="open">
-<section id="appendix-B">
+<section id="appendix-C">
       <h2 id="name-open-issues">
-<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-open-issues" class="section-name selfRef">Open Issues</a>
+<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-open-issues" class="section-name selfRef">Open Issues</a>
       </h2>
-<p id="appendix-B-1">This section is to be removed before publishing as an RFC.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-1">This section is to be removed before publishing as an RFC.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-B-2.1">
-          <p id="appendix-B-2.1.1">The UDP port number.  IPv6 has been tested only within one computer.<a href="#appendix-B-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-C-2.1">
+          <p id="appendix-C-2.1.1">The UDP port number.  IPv6 has been tested only within one computer.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-2.2">
-          <p id="appendix-B-2.2.1">The identifier 0x7D in <a href="#over-midi" class="auto internal xref">Section 8.3</a>.  It is meant for non-commercial use and has to be replaced before the
-protocol is used in products.<a href="#appendix-B-2.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.2">
+          <p id="appendix-C-2.2.1">The identifier 0x7D in <a href="#over-midi" class="auto internal xref">Section 8.3</a>.  It is meant for non-commercial use and has to be replaced before the
+protocol is used in products.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-2.3">
-          <p id="appendix-B-2.3.1">The values of <a href="#constants" class="auto internal xref">Section 10</a>, in particular with many devices.<a href="#appendix-B-2.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.3">
+          <p id="appendix-C-2.3.1">The values of <a href="#constants" class="auto internal xref">Section 10</a>, in particular with many devices.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-2.4">
-          <p id="appendix-B-2.4.1">The cost of additional copies over UDP with many devices.<a href="#appendix-B-2.4.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.4">
+          <p id="appendix-C-2.4.1">The cost of additional copies over UDP with many devices.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-2.5">
-          <p id="appendix-B-2.5.1">When all devices start at the same time, several time bases are created
+        <li class="normal" id="appendix-C-2.5">
+          <p id="appendix-C-2.5.1">When all devices start at the same time, several time bases are created
 first and then come together.  With an earlier version and 20 devices this took 7
-to 15 seconds.<a href="#appendix-B-2.5.1" class="pilcrow">¶</a></p>
+to 15 seconds.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-2.6">
-          <p id="appendix-B-2.6.1">If one device has a much longer delay than all others, it can take
-more than a minute until it is aligned.<a href="#appendix-B-2.6.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-2.6">
+          <p id="appendix-C-2.6.1">If one device has a much longer delay than all others, it can take
+more than a minute until it is aligned.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-2.7">
-          <p id="appendix-B-2.7.1">A device whose time base has just gone wrong can, until it returns, create a state that is
+        <li class="normal" id="appendix-C-2.7">
+          <p id="appendix-C-2.7.1">A device whose time base has just gone wrong can, until it returns, create a state that is
 off by the same amount.  All devices agree on it until the next
-change.<a href="#appendix-B-2.7.1" class="pilcrow">¶</a></p>
+change.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
 </div>
 <div id="change-log">
-<section id="appendix-C">
+<section id="appendix-D">
       <h2 id="name-change-log">
-<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-change-log" class="section-name selfRef">Change Log</a>
+<a href="#appendix-D" class="section-number selfRef">Appendix D. </a><a href="#name-change-log" class="section-name selfRef">Change Log</a>
       </h2>
-<p id="appendix-C-1">This section is to be removed before publishing as an RFC.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-C-2.1">
-          <p id="appendix-C-2.1.1">0.0.15 (2026-12-31): moved the connection to systems that do not use ta-lslt to a separate document.  <a href="#bridges" class="auto internal xref">Section 9</a> now only
-states what such a bridge is to the group.  The messages are unchanged.
-Corrected the System Exclusive message in <a href="#examples" class="auto internal xref">Appendix A</a>, which still had the old Organization.  Stated the sign of the difference when a time base is taken over,
-and that the regular interval applies to each link.  Added figures that show the order of messages.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.2">
-          <p id="appendix-C-2.2.1">0.0.14 (2026-12-30): the Organization is now the Company ID EA:2D:31 instead of the provisional 32:22:E5, so
-messages do not interoperate with 0.0.13 and earlier.  Nothing else changes.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.3">
-          <p id="appendix-C-2.3.1">0.0.13 (2026-12-30): clarified the text after a review.  The learning of the oscillator's rate is given as a formula, the
-replacement of remembered devices as ordered rules, and the changes by a converter as numbered cases.  Clarified how a converter
-counts MIDI Clock while the source is stopped and after an interruption, and which timelines are converted to Open Sound Control.  Corrected the description of a test setup.  An
-application for a UDP port is described as being considered.  The messages are unchanged.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.4">
-          <p id="appendix-C-2.4.1">0.0.12 (2026-12-30): added bridges to systems that do not use ta-lslt: how timelines follow MIDI Time Code, MIDI Clock, and NTP servers, relays, a MIDI message for the delay of a source,
-and the use of MIDI Time Code and Open Sound Control for sinks.  The ta-lslt messages are unchanged.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.5">
-          <p id="appendix-C-2.5.1">0.0.11 (2026-12-30): defined the use over MIDI connections between two devices.  The messages are unchanged.<a href="#appendix-C-2.5.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.6">
-          <p id="appendix-C-2.6.1">0.0.10 (2026-12-30): what was called "shared clock" is now called "shared time base", and the text says that it is
-not the time of day.  The messages are unchanged.<a href="#appendix-C-2.6.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.7">
-          <p id="appendix-C-2.7.1">0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.
-Defined the use over lines between two devices and over connectionless radio.<a href="#appendix-C-2.7.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.8">
-          <p id="appendix-C-2.8.1">0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.<a href="#appendix-C-2.8.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.9">
-          <p id="appendix-C-2.9.1">0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-C-2.9.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.10">
-          <p id="appendix-C-2.10.1">0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.<a href="#appendix-C-2.10.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.11">
-          <p id="appendix-C-2.11.1">0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.<a href="#appendix-C-2.11.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.12">
-          <p id="appendix-C-2.12.1">0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
-longer matters.  A device whose own clock has moved returns to the others, and the
-others do not follow it.<a href="#appendix-C-2.12.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.13">
-          <p id="appendix-C-2.13.1">0.0.3 (2026-12-29): stated that accuracy is also a goal.<a href="#appendix-C-2.13.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.14">
-          <p id="appendix-C-2.14.1">0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
+<p id="appendix-D-1">This section is to be removed before publishing as an RFC.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="appendix-D-2">
+        <dt id="appendix-D-2.1">0.0.1 (2026-12-29):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.2">
+          <p id="appendix-D-2.2.1">first draft.  Not submitted.<a href="#appendix-D-2.2.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.3">0.0.2 (2026-12-29):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.4">
+          <p id="appendix-D-2.4.1">new message format.  Removed the Clock Number, the
 Stage, and the Hops.
 Passing on no longer depends on what others have sent.  Regular
 TIMELINE messages are sent at a fixed rate per device.  Corrected and
-extended the comparison with existing work.<a href="#appendix-C-2.14.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.15">
-          <p id="appendix-C-2.15.1">0.0.1 (2026-12-29): first draft.  Not submitted.<a href="#appendix-C-2.15.1" class="pilcrow">¶</a></p>
-</li>
-      </ul>
+extended the comparison with existing work.<a href="#appendix-D-2.4.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.5">0.0.3 (2026-12-29):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.6">
+          <p id="appendix-D-2.6.1">stated that accuracy is also a goal.<a href="#appendix-D-2.6.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.7">0.0.4 (2026-12-29):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.8">
+          <p id="appendix-D-2.8.1">new message format.  Added the Precedence.  Which clock is ahead no
+longer matters.  A device whose own clock has moved returns to the others, and the
+others do not follow it.<a href="#appendix-D-2.8.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.9">0.0.5 (2026-12-29):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.10">
+          <p id="appendix-D-2.10.1">Send Time includes the usual delay of the sender.<a href="#appendix-D-2.10.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.11">0.0.6 (2026-12-29):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.12">
+          <p id="appendix-D-2.12.1">the delay added to Send Time is a fixed value.<a href="#appendix-D-2.12.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.13">0.0.7 (2026-12-29):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.14">
+          <p id="appendix-D-2.14.1">multicast addresses, IPv6, and rules for the UDP port.<a href="#appendix-D-2.14.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.15">0.0.8 (2026-12-30):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.16">
+          <p id="appendix-D-2.16.1">rewrote the introduction around different kinds of networks; added the scope.<a href="#appendix-D-2.16.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.17">0.0.9 (2026-12-30):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.18">
+          <p id="appendix-D-2.18.1">clarified the scope for serial lines and synchronous buses.
+Defined the use over lines between two devices and over connectionless radio.<a href="#appendix-D-2.18.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.19">0.0.10 (2026-12-30):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.20">
+          <p id="appendix-D-2.20.1">what was called "shared clock" is now called "shared time base", and the text says that it is
+not the time of day.  The messages are unchanged.<a href="#appendix-D-2.20.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.21">0.0.11 (2026-12-30):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.22">
+          <p id="appendix-D-2.22.1">defined the use over MIDI connections between two devices.  The messages are unchanged.<a href="#appendix-D-2.22.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.23">0.0.12 (2026-12-30):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.24">
+          <p id="appendix-D-2.24.1">added bridges to systems that do not use ta-lslt: how timelines follow MIDI Time Code, MIDI Clock, and NTP servers, relays, a MIDI message for the delay of a source,
+and the use of MIDI Time Code and Open Sound Control for sinks.  The ta-lslt messages are unchanged.<a href="#appendix-D-2.24.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.25">0.0.13 (2026-12-30):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.26">
+          <p id="appendix-D-2.26.1">clarified the text after a review.  The learning of the oscillator's rate is given as a formula, the
+replacement of remembered devices as ordered rules, and the changes by a converter as numbered cases.  Clarified how a converter
+counts MIDI Clock while the source is stopped and after an interruption, and which timelines are converted to Open Sound Control.  Corrected the description of a test setup.  An
+application for a UDP port is described as being considered.  The messages are unchanged.<a href="#appendix-D-2.26.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.27">0.0.14 (2026-12-30):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.28">
+          <p id="appendix-D-2.28.1">the Organization is now the Company ID EA:2D:31 instead of the provisional 32:22:E5, so
+messages do not interoperate with 0.0.13 and earlier.  Nothing else changes.<a href="#appendix-D-2.28.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.29">0.0.15 (2026-12-31):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.30">
+          <p id="appendix-D-2.30.1">moved the connection to systems that do not use ta-lslt to a separate document.  <a href="#bridges" class="auto internal xref">Section 9</a> now only
+states what such a bridge is to the group.  The messages are unchanged.
+Corrected the System Exclusive message in <a href="#examples" class="auto internal xref">Appendix A</a>, which still had the old Organization.  Stated the sign of the difference when a time base is taken over,
+and that the regular interval applies to each link.  Added figures that show the order of messages.<a href="#appendix-D-2.30.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-2.31">0.0.16 (2027-01-01, draft-01):</dt>
+        <dd style="margin-left: 1.5em" id="appendix-D-2.32">
+          <p id="appendix-D-2.32.1">a device that takes over another time base and moves its timelines now has to forget with which devices it was
+aligned (<a href="#merge" class="auto internal xref">Section 5.6</a>).  Without this rule, all devices could agree on wrong positions when three time bases met one after the other.  Added tests of an
+implementation, a figure, and an example of a frame on a serial line.  Clarified: times are signed; the encoding and length of the Group Name; values that must not be 0; which
+Sequence Numbers count as heard; the limit of the total; that large errors are counted over all devices; the meaning of acting as if just started;
+how states are passed on; and the Follower Age.  The messages are unchanged, and devices with this version and 0.0.15 can work together.<a href="#appendix-D-2.32.1" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
 </section>
 </div>
 <div id="acknowledgments">
-<section id="appendix-D">
+<section id="appendix-E">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-D-1">This protocol was designed and implemented with the help of an AI
-coding assistant.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
+<p id="appendix-E-1">This protocol was designed and implemented with the help of an AI
+coding assistant.<a href="#appendix-E-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-E">
+<section id="appendix-F">
       <h2 id="name-authors-address">
 <a href="#name-authors-address" class="section-name selfRef">Author's Address</a>
       </h2>

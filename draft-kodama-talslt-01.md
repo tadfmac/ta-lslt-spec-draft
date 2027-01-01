@@ -2,11 +2,11 @@
 title: "ta-lslt: Loosely Synchronized Leaderless Timelines"
 abbrev: "ta-lslt"
 category: exp
-docname: draft-kodama-talslt-00
+docname: draft-kodama-talslt-01
 submissiontype: independent
 ipr: trust200902
 v: 3
-date: 2026-12-31
+date: 2027-01-01
 keyword:
   - timeline
   - clock synchronization
@@ -62,7 +62,7 @@ informative:
     title: "Bridges Between ta-lslt and Other Systems"
     author:
       - name: Hideyuki Kodama
-    date: 2026-12
+    date: 2027-01
     target: https://tadfmac.github.io/ta-lslt-spec-draft/
   IEEE1588:
     title: "IEEE Standard for a Precision Clock Synchronization Protocol for Networked Measurement and Control Systems"
@@ -335,7 +335,8 @@ repeated, or reordered.
 ## Conventions
 
 All integers are sent most significant octet first.  Signed integers
-use two's complement.  Times are in microseconds.  One lower-layer
+use two's complement.  Times are in microseconds and are signed; times on the shared time base can be
+negative, for example after {{merge}}.  Additions to times are made modulo 2^64.  One lower-layer
 message carries exactly one ta-lslt message.  Reserved bits and octets
 are sent as zero and ignored on receipt.
 
@@ -349,7 +350,7 @@ are sent as zero and ignored on receipt.
 | 5 | 1 | Type: 1 = ANNOUNCE, 2 = TIMELINE |
 | 6 | 1 | Flags |
 | 7 | 1 | Synchronization Method: 1 = the method of {{clock}} |
-| 8 | 16 | Group Name, padded with zero octets |
+| 8 | 16 | Group Name ({{group}}), padded with zero octets |
 {: #tab-header title="Common header"}
 
 Organization is EA:2D:31, a Company ID assigned by the IEEE Registration
@@ -368,7 +369,8 @@ Flags:
 A receiver MUST discard a message if the Organization, Protocol Number,
 or Version is not the one given here, if the Type is unknown, if the
 Synchronization Method is not the one it uses, if the Group Name differs from its
-own, or if the message is too short for its contents.
+own, if the message is too short for its contents, or if a Device Number of the sender, a
+Timeline Number, or a Decision Time in it is 0.  Octets after the last segment of a TIMELINE message are ignored.
 
 ## ANNOUNCE {#announce}
 
@@ -381,7 +383,7 @@ own, or if the message is too short for its contents.
 | 48 | 1 | Record Count n |
 | 49 | 3 | Reserved |
 | 52 | 8 | Send Time: local clock of the sender, see {{sending}} |
-| 60 | 8 | Offset (signed): shared time base minus local clock of the sender; 0 if it has not joined |
+| 60 | 8 | Offset (signed): shared time base minus local clock of the sender, at the Send Time; 0 if it has not joined |
 | 68 | 24 n | Records |
 | 68 + 24 n | | Options |
 {: #tab-announce title="ANNOUNCE"}
@@ -407,7 +409,8 @@ receiver MUST skip options that it does not know, and MUST discard the
 message if an option extends beyond its end.
 
 The Device Number is a random number that the device chooses, at each
-start or once; it is not an address.  It MUST NOT be 0.  The Boot
+start or once; it is not an address.  It MUST NOT be 0.  A device ignores ANNOUNCE messages with its own
+Device Number; it can hear itself, for example if two of its links lead to the same network.  The Boot
 Number MUST change at each restart of the device and MUST differ between its links.
 The Sequence Number starts at 1 and increases by one with each ANNOUNCE
 message on the link.
@@ -417,10 +420,10 @@ message on the link.
 | Offset | Size | Field |
 |---|---|---|
 | 24 | 8 | Precedence of the shared time base |
-| 32 | 8 | Send Time: shared time base |
+| 32 | 8 | Send Time (signed): shared time base at the time defined in {{sending}} |
 | 40 | 4 | Timeline Number, not 0 |
 | 44 | 4 | Run |
-| 48 | 8 | Decision Time: shared time base, not 0 |
+| 48 | 8 | Decision Time (signed): shared time base, not 0 |
 | 56 | 8 | Decider: Device Number |
 | 64 | 1 | Unit of the position |
 | 65 | 1 | Reserved |
@@ -433,7 +436,7 @@ A segment consists of:
 
 | Offset | Size | Field |
 |---|---|---|
-| 0 | 8 | Start Time: shared time base |
+| 0 | 8 | Start Time (signed): shared time base |
 | 8 | 8 | Position at the Start Time (signed) |
 | 16 | 4 | Rate (signed): change of position per microsecond, times 65536 |
 {: #tab-segment title="Segment"}
@@ -451,14 +454,15 @@ unchanged.  Follower Age is explained in {{forget}}.
 # Groups {#group}
 
 Devices act together only if their Group Names are equal in all 16
-octets.  There is no default name: a device whose name is not
+octets.  A Group Name consists of 1 to 16 octets, in UTF-8 if it is text.  They are compared as they are,
+without normalization.  A longer name MUST be rejected, not shortened.  There is no default name: a device whose name is not
 configured sends nothing and accepts nothing, unless a person has asked it to take a name as described below.  Two groups can therefore
 operate in the same place without affecting each other, except that
 they share the capacity of the lower layer.
 
 To add a device without typing the name, a person can make a member
-send messages with INVITE set and make the new device listen.  The new
-device takes the name from messages with INVITE set.  If it sees two
+send all messages with INVITE set and make the new device listen.  The new
+device takes the name from messages with INVITE set, but not before 3 seconds have passed since the first one.  If it sees two
 different names with INVITE set, it MUST NOT choose either and SHOULD
 report this.  A device MUST NOT take a name unless a person has
 asked it to.
@@ -533,7 +537,9 @@ anything.
 A shared time base of 10^18 or more in magnitude, or a Precedence above
 2^64 - 2^40, is impossible.  A device that finds itself with such a value MUST act as if it had
 just started, and a device MUST ignore ANNOUNCE messages with such
-values.
+values; this includes its records, and the sender does not count as a joined device.  The shared time base of the sender is its Send Time plus its Offset.
+Acting as if it had just started means that the device has not joined, holds no timelines, and listens again for 3 seconds.  It
+still follows the same timelines.  It can keep its Boot Number and continue its Sequence Numbers.
 
 ## Measuring {#measure}
 
@@ -554,6 +560,8 @@ diff   = ((t2 - t1) - (t4 - t3)) / 2    local clock of B minus A
 error  = diff + Offset(B) - Offset(A)   shared time base of B minus A
 ~~~
 
+Offset(B) is the one in B's message, and Offset(A) is the one of A at t4.
+
 ~~~
 A                                      B
 |                                      |
@@ -572,10 +580,12 @@ A computes total, diff, and error      |
 
 A MUST ignore the record unless its Boot Number and Sequence Number
 match a message that A sent on this link since its last start and
-within the last 20 seconds.  A MUST ignore an ANNOUNCE message with the
+within the last 20 seconds.  It can use the same message of its own again if B reports it again, although the
+error of the oscillators grows with the time since t1.  A MUST ignore an ANNOUNCE message with the
 same Boot Number and a Sequence Number that is not newer than the last
-one from that device, unless nothing was heard from that device for 3
-seconds.
+one that it accepted from that device, unless it has accepted none from that device for 3
+seconds.  Ignored messages do not count as accepted: otherwise a device whose memory of the
+Sequence Number is damaged would ignore the other device forever.
 
 A MUST ignore a measurement whose total is negative or is not below the
 limit for that device.  The limit:
@@ -583,15 +593,19 @@ limit for that device.  The limit:
 * starts at 20 ms, or at twice the usual limit of the link if that is
   smaller;
 * is doubled if no measurement was accepted from that device for 10
-  seconds although records arrived; and
+  seconds although records of messages from A arrived; the 10 seconds begin again each time; and
 * is multiplied by 0.9 after each accepted measurement whose total is below half
-  of the limit, but does not become smaller than 2 ms.
+  of the limit.  If the limit is above 20 ms and the total is below a sixteenth of it, a smaller factor can be used.
+
+The limit is never smaller than 2 ms, also when it starts.  A smaller value found in memory is raised to 2 ms before it is used.
 
 The usual limit of a link is a moving average, over the accepted measurements of
 that link, of twice the total; how it is averaged is a local choice.
 
 The limit has to be able to grow, because a fixed limit would keep
 devices apart forever on a slow link.
+
+A measurement with a device that has not joined, or that sends an impossible value, does not change the shared time base.
 
 ## Small Corrections {#small}
 
@@ -601,7 +615,9 @@ When A and B have the same Precedence and the error is small ({{step}}), A moves
 correction = error / 4 * weight            0.25 <= weight <= 1
 ~~~
 
-and changes its shared time base by no more than 1 ms per second in total.
+and changes its shared time base by no more than 1 ms per second in total.  What was not used can be saved up, but to no more than 1 ms.  A
+correction is applied at once, so the shared time can go back by up to 1 ms.  The advance by the rate compensation below is
+not counted.
 The same calculation is used for either sign of the error.
 A does this for each device separately, when the measurement is made.
 
@@ -634,7 +650,9 @@ has moved.  Which one is found by looking at what has changed, not at
 the values of the time bases.
 
 For this, a device remembers with which devices it was aligned, that is, had the same
-Precedence and a small error, and what their Offset was at that time.  Room for 64 devices is
+Precedence and a small error, and what their Offset and Boot Number were at that time.  A device with another
+Boot Number is not remembered, because its local clock has started anew.  As Boot Numbers differ between links, this is
+remembered for each link.  Room for 64 devices is
 RECOMMENDED.  If A finds a large error with B at the same Precedence:
 
 * If A remembers B, and the Offset of B has changed by less than half of
@@ -642,8 +660,8 @@ RECOMMENDED.  If A finds a large error with B at the same Precedence:
   time base to that of B.  It keeps its timelines as they are, because
   their times were given on the time base to which it returns.
 * Otherwise A does nothing and leaves the correction to B.
-* If A has seen large errors at the same Precedence for more than 5
-  seconds, without a pause of more than 3 seconds, the case is not going to be
+* If A has seen large errors at the same Precedence, with any devices taken together, for more than 5
+  seconds, without a pause of more than 3 seconds between them, the case is not going to be
   resolved in this way.  A then adds a random number between 1 and 2^32 to its
   Precedence.  Its time base is now a different one, and {{merge}} applies.
 
@@ -667,8 +685,13 @@ their Precedence is.  TIMELINE messages are used only at the same Precedence ({{
 When A takes over another time base, let d be that time base minus its own.  It MUST add d to
 all times in the timelines it holds, Decision Time and Start Times, so that
 the positions continue unchanged.  The only exception is that A
-remembers B and finds, as in {{step}}, that A itself has moved; then it
-MUST NOT add d.
+remembers B, the error is large, and A finds, as in {{step}}, that A itself has moved; then it
+MUST NOT add d.  If Decision Time becomes 0, it is set to 1.
+
+When A adds d, it MUST forget with which devices it was aligned.  Its timelines are now given on the new
+time base.  If it kept the old Offsets, a device that stayed near the old time base could later
+make A return to it without adding d, and the positions in the whole group could then be wrong by the
+difference of the two time bases.
 
 ~~~
 A (Precedence 3)                       B (Precedence 9)
@@ -692,9 +715,32 @@ A (Precedence 3)                       B (Precedence 9)
 {{fig-merge}} shows two devices from groups that were separate.  The other devices of the group of A follow in the same way, one after another.  If both groups have
 a timeline with the same number, the order of states ({{order}}) decides.
 
+~~~
+         A            D            C            E
+ Prec.   3            3            7            9
+         |<---------->|            |            |   aligned
+         |            |            |            |
+         |<---- ANNOUNCE, 7 -------|            |   A takes over 7,
+         |  adds d1, forgets D     |            |
+         |            |<----- ANNOUNCE, 9 ------|   D takes over 9,
+         |            |  adds d2   |            |   d2 is small
+         |            |            |            |
+         |<-- ANN, 9--|            |            |   A takes over 9:
+         |  adds d3                |            |   D is not known
+~~~
+{: #fig-three title="Three Time Bases Meet One After the Other"}
+
+{{fig-three}} shows why A has to forget.  A and D were aligned.  A moves to the time base of C, and D to that of E, which happens to
+be close to the old one.  When A hears D again, the Offset of D has hardly changed.  If A still remembered D, it would
+conclude that only A itself has moved and would not add d3; its timelines, to which d1 was added, would be wrong by d1.
+
+The measurements of the devices differ slightly, and so does d.  The same state then has slightly different times in each
+device, and the order of states selects one of them for all.  This causes a few additional messages, and positions can change by
+the size of the error.
+
 ## Remembering Other Devices {#peers}
 
-A device can limit the number of devices it remembers; at least 8 are
+A device can limit the number of devices it remembers on each link; at least 8 are
 RECOMMENDED.  Two devices can only measure each other while each
 remembers the other, so entries need to stay long enough.
 
@@ -702,9 +748,9 @@ If a device that is not remembered is heard and there is no room, the first of t
 decides whether it can be replaced:
 
 1. If nothing was heard from its device for 5 seconds, it can be replaced.
-2. If its limit ({{measure}}) is being raised and it has been kept for less than 60 seconds, it cannot be replaced.
+2. If its limit ({{measure}}) is being raised, that is, records arrive but the last one was not accepted because of the limit, and it has been kept for less than 60 seconds, it cannot be replaced.
 3. If it has no recent measurement, and at least one of the following is true, it can be replaced after it has been kept for 3 seconds:
-   the new device or this device has not joined, their Precedence differs, or the new device has sent a record of this device.
+   the new device or this device has not joined, the Precedence of these two differs, or the new device has sent a record of this device.
 4. Otherwise it can be replaced after it has been kept for 10 seconds.
 
 An entry to which rule 1 applies is replaced first, then those without a recent measurement, then the others; within each of these, the one that was kept
@@ -743,7 +789,7 @@ value is used.  All devices therefore select the same state.
 
 Any joined device can change a timeline that it follows.  It creates a new state:
 
-* The current segment is the segment in effect now, or, if the device
+* The current segment is an unchanged copy of the segment in effect now, or, if the device
   has no state, a segment that starts now at position 0 with Rate 0.
 * The next segment describes the change.  Its Start Time SHOULD be far enough
   in the future for the message to reach all devices; the application
@@ -752,7 +798,10 @@ Any joined device can change a timeline that it follows.  It creates a new state
   replaced has a Decision Time that is not earlier, that value plus one.
 * The Decider is the Device Number.
 * Run increases by one if the timeline starts anew, and stays the same
-  if a running timeline is adjusted.
+  if a running timeline is adjusted.  If the device has no state, Run is 1.
+
+Unit applies to both segments.  To continue in another unit, an application uses another timeline, because
+otherwise the current segment would be read in the new unit until the next one begins.
 
 A pending next segment is replaced by the change.  An application that
 changes a value continuously SHOULD combine changes, so that no more
@@ -777,6 +826,8 @@ A state that is newer in the order of {{order}} replaces the one
 held.  A state that is not held yet is stored if the device follows the
 timeline or has room to keep it.
 
+A message that fails one of these checks is not used for anything else, either.
+
 ## Following and Keeping {#keep}
 
 The application selects the Timeline Numbers that the device follows
@@ -798,15 +849,15 @@ TIMELINE messages are scheduled separately for each link.
 After creating a state:
 : The device sends it three times, 30 ms apart.
 
-After receiving a newer state:
+After receiving a newer state, or one that it did not hold:
 : The device sends it on twice: at a random time 5 to 50 ms after receipt,
-  and again 60 to 150 ms later.  On its other links it sends the state
-  three times, 30 ms apart.  A still newer state replaces what has not been
+  and again 60 to 150 ms after the first time.  On its other links it sends the state
+  three times, 30 ms apart, beginning at once.  A still newer state replaces what has not been
   sent yet.
 
 After hearing an older state:
 : The device sends its own state once after a random time of 3 to 100
-  ms, unless it has sent it within the last 300 ms or is about to.
+  ms, unless it has sent it on this link within the last 300 ms or is going to send it there as described above.
 
 At other times:
 : The device sends one of the states it holds every 0.4 to 0.6 seconds.
@@ -859,12 +910,12 @@ however many timelines there are.
 Follower Age tells how long ago a device that follows the timeline was
 heard.  A follower sends 0.  A device that keeps the timeline sends the time
 since the last evidence of a follower, rounded up to the next
-second, at most 65535.  A receiver takes the smaller of its own age and
-the received one.
+second, at least 1 and at most 65535.  When a device stops following, the time counts from then.  A receiver takes the smaller of its own age and
+the received one, also if the message carries a state that it holds already.
 
 A device MUST discard a timeline that it does not follow when its age
 exceeds 600 seconds, and MUST NOT start to keep one whose received
-Follower Age exceeds 600.
+Follower Age exceeds 600.  A device that follows the timeline uses the state whatever its age is.
 
 Follower Age is a time.  It does not count how often a state was passed on, and
 it is not used to decide whether two messages carry the same state or
@@ -946,7 +997,7 @@ Each message is sent as one frame:
 * one zero octet is sent before and one after it.
 
 A receiver discards everything between two zero octets that is not a valid
-frame.  The line can therefore also carry other data, such as text, as long as it contains no zero octet.
+frame.  One zero octet can end a frame and begin the next.  {{examples}} contains an example.  The line can therefore also carry other data, such as text, as long as it contains no zero octet.
 The Receive Time is the arrival of the first octet of the frame, not of the last one,
 because the transmission of a message can take several milliseconds on a slow line.
 
@@ -968,7 +1019,7 @@ Each message is sent as one System Exclusive message:
 For the seven-bit form, the octets are divided into groups of seven; the last group can be shorter.  For
 each group, one octet with the most significant bits of its members is sent first, and then the members with
 their most significant bit set to 0.  In the first octet, bit 0 (the least significant one) belongs to the first member, bit 1 to the
-second, and so on.  Bits without a member, and bit 7, are 0.
+second, and so on.  Bits without a member, and bit 7, are 0; a receiver ignores the bits without a member.
 
 A receiver ignores System Exclusive messages that do not begin in this way, and those with a wrong
 CRC.  The connection can also carry any other MIDI messages.  System Real-Time messages can appear
@@ -1045,17 +1096,27 @@ change.
 | Acceptance of Send Time | 3 ms ahead to 1 s behind |
 | Acceptance of Decision Time | up to 5 s ahead |
 | Forgetting | 600 s |
+| Waiting for a second name with INVITE | 3 s |
 {: #tab-constants title="Constants"}
 
 # Implementation Status {#status}
 {:removeInRFC="true"}
 
-This section follows {{RFC7942}}.  There is one experimental
-implementation by the author, a C core used unchanged in a
+This section follows {{RFC7942}}.  There are two implementations by the author.  The second one, in Python, was
+written from version 0.0.15 of this document alone, without access to the first, to find out where the text is not clear enough; its questions led to
+version 0.0.16.  In a simulation, groups of 2 to 12 devices in which both implementations are mixed, on one or several networks, came together in
+each of 35 runs, and the two gave the same results for 300 random sequences of valid and damaged messages.  Both pass the tests in {{tests}}.
+
+The simulation of {{fig-three}} with the C core as of version 0.0.15 ended with wrong positions in 25 of 300 runs.  With the rule
+added in version 0.0.16, this did not happen in 300 runs.
+
+The first implementation is experimental.  It is a C core used unchanged in a
 simulation, on microcontrollers over ta-link, and on two operating
-systems over UDP.  It is not published yet.  It can additionally use an option of ANNOUNCE
+systems over UDP.  It is the reference implementation, available at
+<eref target="https://github.com/tadfmac/ta-lslt" brackets="angle"/> under the Apache
+License 2.0; release 0.0.4 implements this version.  Earlier versions, which were not published, could additionally use an option of ANNOUNCE
 that this document does not define; the results marked with an asterisk
-were obtained with it.
+were obtained with them.  Release 0.0.4 does not have this option.
 
 * Simulation with 3 to 40 devices, 10 percent loss, disconnection,
   restart, and damaged memory: all of 1100 runs returned to one time base and one state(*), after at
@@ -1164,7 +1225,19 @@ ea 2d 31 02 01 02 02 01  62 65 6e 63 68 2d 30 31
 00 00 00 00 00 00 00 00  00 01 00 00
 ~~~
 
-The same TIMELINE message as a System Exclusive message, as defined in {{over-midi}} (131 octets):
+The ANNOUNCE message above as a frame on a serial line, as defined in {{over-line}} (97 octets):
+
+~~~
+00 07 ea 2d 31 02 01 01  0a 01 62 65 6e 63 68 2d
+30 31 01 01 01 01 01 01  01 09 08 91 19 a2 2a b3
+3b 81 01 01 01 01 01 01  06 a1 55 66 77 01 01 01
+03 02 01 01 01 01 01 01  01 01 0b 4c 4b 40 ff ff
+ff ff ff c2 f7 01 01 01  01 01 01 01 06 b2 55 66
+77 01 01 01 02 01 01 01  01 01 06 16 e3 60 ff bf
+00
+~~~
+
+The TIMELINE message above as a System Exclusive message, as defined in {{over-midi}} (131 octets):
 
 ~~~
 f0 7d 6c 74 01 6a 2d 31  02 01 02 02 00 01 62 65
@@ -1177,6 +1250,347 @@ f0 7d 6c 74 01 6a 2d 31  02 01 02 02 00 01 62 65
 04 00 00 00 00 00 00 00  00 00 00 00 08 01 00 00
 1f 2b f7
 ~~~
+
+# Tests of an Implementation {#tests}
+
+These tests are derived from the rules in this document and add no new ones.  If a test and the text differ, the text is correct.
+
+## How to Read the Tests {#tests-read}
+
+Each test begins with the start of the device under test, A, whose local clock then shows 0.  A follows the timelines T1 and T2.  The Device Numbers of A, B, C, D, and E are
+0xA1, 0xB2, 0xC3, 0xD4, and 0xE5.  Except in the last test, A has one link.
+
+Each line begins with the local clock of A, in seconds.  A line without a time belongs to the same time as the one before.  What follows is one of these:
+
+* "B: Prec. 5, base +100": A receives an ANNOUNCE message from B.  "base" is the shared time base of B minus the local clock of A, in seconds.  The local clocks of the
+  other devices can have any fixed difference from that of A.  The message contains a record of the last ANNOUNCE message of A.
+  The delay is 0.5 ms in each direction, so that the total is 1 ms, unless another total is given.
+* "B: T1 ...": A receives a TIMELINE message from B.  The values are the Precedence, Decision Time, and Run, and then the segments as (Start Time, Position, Rate).  Times are seconds of
+  the shared time base, positions are seconds, and a Rate of 1 stands for 65536.  The Decider is the sender, the Unit is 1, Follower Age is 0, and Send Time is the present shared time, unless given.
+* "do": an action of the application.
+* "=": what is true for A afterwards.  "sends T1 n to m times within x" counts TIMELINE messages with this state from this time on.  One
+  message more than {{relay}} requires is allowed, because the regular sending can fall in the same period.  "records: B 1 at 1.5" is a
+  record of B with Sequence Number 1 and Receive Time 1.5.
+* "1.5 to 10.5, every 1 s:" means that the next line is repeated at these times.
+
+"base" is checked with a tolerance of 0.1 ms, and times with 1 ms.
+
+## The Shared Time Base {#tests-clock}
+
+<!-- tests:clock -->
+~~~
+C1: Nobody is heard: A creates a time base
+   2.9  = not joined
+   4.2  = joined, shared time between 0 and 1.3, Prec. from 1 to 2^63
+~~~
+
+~~~
+C2: Joining; TIMELINE messages are discarded before
+   1.5  B: Prec. 0, base +0
+        = not joined
+     2  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1)
+   2.1  B: Prec. 5, base +100
+        = joined, Prec. 5, base +100
+        = T1 none
+~~~
+
+~~~
+C3: A joined device is heard, but no record arrives: A waits
+     1  B: Prec. 5, base +100, no record
+     3  B: Prec. 5, base +100, no record
+     5  B: Prec. 5, base +100, no record
+   5.5  = not joined
+     6  B: Prec. 5, base +100
+        = joined, Prec. 5, base +100
+~~~
+
+~~~
+C4: Not used: a record of another start, a number that A did not
+          send, a negative total, an impossible Precedence or time
+          base, an option beyond the end, the Device Number of A
+   1.5  B: Prec. 5, base +100
+   2.5  C: Prec. 9, base +50, record with Boot Number + 64
+   3.5  C: Prec. 9, base +50, record with Sequence Number + 5
+   4.5  C: Prec. 9, base +50, total -1 ms
+   5.5  C: Prec. 2^64 - 1, base +50
+   6.5  C: Prec. 9, base +2000000000000
+   7.5  C: Prec. 9, base +50, followed by 01 09 00
+   8.5  C: Prec. 9, base +50, Device Number 0xA1
+        = joined, Prec. 5, base +100
+   9.5  C: Prec. 9, base +50, followed by 63 01 00
+        = joined, Prec. 9, base +50
+~~~
+
+~~~
+C5: The total is above the limit of 20 ms: accepted when the limit
+          has grown
+ 1.5 to 10.5, every 1 s:
+        B: Prec. 5, base +100, total 30 ms
+        = not joined
+ 11.5 to 14.5, every 1 s:
+        B: Prec. 5, base +100, total 30 ms
+        = joined, Prec. 5, base +100
+~~~
+
+~~~
+C6: Older Sequence Numbers are ignored, but not for more than 3
+          seconds
+   1.5  B: Prec. 5, base +100, Sequence Number 1000
+   2.5  B: Prec. 9, base +50, Sequence Number 1000
+   3.5  B: Prec. 9, base +50, Sequence Number 7
+        = joined, Prec. 5, base +100
+   4.6  B: Prec. 9, base +50, Sequence Number 8
+        = joined, Prec. 9, base +50
+~~~
+
+~~~
+C7: Small errors: a quarter of the error at most, and 1 ms per second
+          at most
+   1.5  B: Prec. 5, base +100
+   3.5  B: Prec. 5, base +100.002
+        = joined, Prec. 5, base between +100.0001 and +100.0006
+ 5.5 to 6.1, every 0.02 s:
+        C: Prec. 5, base +100.003
+        = joined, Prec. 5, base between +100.0007 and +100.0022
+~~~
+
+~~~
+C8: The time base of B moves: A stays, and raises its Precedence
+          after 5 seconds
+ 1.5 to 4.5, every 1 s:
+        B: Prec. 5, base +100
+ 5.5 to 10.4, every 0.7 s:
+        B: Prec. 5, base +107
+        = joined, Prec. 5, base +100
+ 11.1 to 12.5, every 0.7 s:
+        B: Prec. 5, base +107
+        = joined, Prec. from 6 to 5 + 2^32, base +100
+~~~
+
+~~~
+C9: Large errors with several devices are counted together
+ 1.5 to 4.5, every 1 s:
+        B: Prec. 5, base +100
+   5.5  C: Prec. 5, base +107
+   7.5  D: Prec. 5, base +107
+   9.5  E: Prec. 5, base +107
+        = joined, Prec. 5, base +100
+  11.5  C: Prec. 5, base +107
+        = joined, Prec. from 6 to 5 + 2^32, base +100
+~~~
+
+~~~
+C10: Another time base: the lower Precedence is ignored, the higher
+          one is taken over, and the position continues
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1)
+   3.5  C: Prec. 4, base +500
+        = joined, Prec. 5, base +100
+   4.5  C: Prec. 9, base +50
+        = joined, Prec. 9, base +50
+        = T1 decided 52, run 1, (52, 0, 1)
+        = T1 at 2.5
+~~~
+
+~~~
+C11: Three time bases meet one after the other (Section 5.6)
+ 1.5 to 3.5, every 1 s:
+        B: Prec. 3, base +100
+     4  B: T1 Prec. 3, decided 104, run 1, (104, 0, 1)
+   5.5  C: Prec. 7, base +130
+        = T1 at 1.5
+   7.5  B: Prec. 9, base +100
+        = joined, Prec. 9, base +100
+        = T1 decided 104, run 1, (104, 0, 1)
+        = T1 at 3.5
+~~~
+
+~~~
+C12: B starts anew and joins another time base; its Offset is the
+          same as before by chance
+ 1.5 to 3.5, every 1 s:
+        B: Prec. 5, base +100
+     4  B: T1 Prec. 5, decided 104, run 1, (104, 0, 1)
+   5.5  B: Prec. 9, base +40, new Boot Number, same Offset
+        = joined, Prec. 9, base +40
+        = T1 at 1.5
+~~~
+
+~~~
+C13: What A sends: a record of each device heard within 20 seconds
+   1.5  B: Prec. 5, base +100
+     2  C: Prec. 5, base +100, no record, Sequence Number 40
+        = sends ANNOUNCE 1 to 2 times within 1.06, Prec. 5, base
+          +100, records: B 1 at 1.5, C 40 at 2
+    24  = sends ANNOUNCE 1 to 2 times within 1.06, Prec. 5, base
+          +100, records: none
+~~~
+<!-- end -->
+
+## Timelines {#tests-timelines}
+
+<!-- tests:tl -->
+~~~
+T1: A new state is used and passed on twice; the same state again
+          causes nothing
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1), next (104,
+          10, 0.5)
+        = T1 decided 102, run 1, (102, 0, 1), next (104, 10, 0.5)
+        = sends T1 2 to 3 times within 0.25
+     3  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1), next (104,
+          10, 0.5)
+        = T1 at 1
+        = sends T1 0 to 1 times within 0.35
+     6  = T1 at 11
+~~~
+
+~~~
+T2: The order of states
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 5, decided 102, run 3, (102, 0, 1)
+   2.1  C: T1 Prec. 5, decided 101.9, run 9, (102, 1, 1)
+        = T1 decided 102, run 3, (102, 0, 1)
+   2.2  C: T1 Prec. 5, decided 102, run 1, (102, 2, 1)
+        = T1 decided 102, run 1, (102, 2, 1)
+   2.3  B: T1 Prec. 5, decided 102, run 9, (102, 3, 1)
+        = T1 decided 102, run 1, (102, 2, 1)
+   2.4  C: T1 Prec. 5, decided 102, run 2, (102, -4, 1)
+        = T1 decided 102, run 2, (102, -4, 1)
+   2.5  C: T1 Prec. 5, decided 102, run 2, (102, -5, 1)
+        = T1 decided 102, run 2, (102, -4, 1)
+   2.6  C: T1 Prec. 5, decided 102, run 2, (102, -4, -1)
+        = T1 decided 102, run 2, (102, -4, 1)
+   2.7  C: T1 Prec. 5, decided 102, run 2, (102, -4, 1), next (103,
+          0, 0)
+        = T1 decided 102, run 2, (102, -4, 1), next (103, 0, 0)
+   2.8  C: T1 Prec. 5, decided 102.001, run 0, (102, 0, -1)
+        = T1 decided 102.001, run 0, (102, 0, -1)
+~~~
+
+~~~
+T3: Negative times
+   1.5  B: Prec. 5, base -5000
+     2  B: T1 Prec. 5, decided -4998, run 1, (-4998, 0, 1)
+        = T1 decided -4998, run 1, (-4998, 0, 1)
+   2.5  B: T1 Prec. 5, decided -4999, run 2, (-4999, 7, 1)
+        = T1 at 0.5
+~~~
+
+~~~
+T4: Not used: another Precedence, Send Time 5 ms ahead and 1.1 s
+          behind, Decision Time 6 s ahead, the value 0
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 6, decided 101, run 1, (101, 0, 1)
+   2.1  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1), Send Time
+          102.105
+   2.2  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1), Send Time
+          101.1
+   2.3  B: T1 Prec. 5, decided 108.3, run 1, (101, 0, 1)
+   2.4  B: T1 Prec. 5, decided 0, run 1, (101, 0, 1)
+        = T1 none
+   2.5  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1), Send Time
+          102.502
+        = T1 decided 101, run 1, (101, 0, 1)
+   2.6  B: T1 Prec. 5, decided 107, run 2, (101, 5, 1), Send Time
+          101.7
+        = T1 decided 107, run 2, (101, 5, 1)
+~~~
+
+~~~
+T5: A changes a timeline twice, and sends each state three times
+   1.5  B: Prec. 5, base +100
+     2  do change T1 in 0.5 to (7, 1), new run
+        = T1 decided 102, run 1, (102, 0, 0), next (102.5, 7, 1)
+        = sends T1 3 to 4 times within 0.1
+     3  = T1 at 7.5
+        do change T1 in 0.2 to (0, 0), same run
+        = T1 decided 103, run 1, (102.5, 7, 1), next (103.2, 0, 0)
+        = sends T1 3 to 4 times within 0.1
+     4  do change T1 in 0 to (1, 1), new run
+        = T1 decided 104, run 2, (103.2, 0, 0), next (104, 1, 1)
+~~~
+
+~~~
+T6: The state to be changed has a later Decision Time
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 5, decided 105, run 4, (102, 0, 1)
+   2.1  do change T1 in 0.5 to (7, 1), new run
+        = T1 decided 105.000001 by A, run 5, (102, 0, 1), next
+          (102.6, 7, 1)
+~~~
+
+~~~
+T7: An older state is heard: A sends its own, unless it has just done
+          so
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 5, decided 102, run 2, (102, 0, 1)
+   3.2  = sends T1 1 to 3 times within 0.41
+   3.5  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1)
+        = T1 decided 102, run 2, (102, 0, 1)
+   4.2  = sends T1 1 to 3 times within 0.41
+   4.5  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1)
+~~~
+
+~~~
+T8: A timeline that A does not follow: kept and passed on with an
+          age, but not with a received age above 600
+   1.5  B: Prec. 5, base +100
+     2  B: T7 Prec. 5, decided 102, run 1, (102, 0, 1), age 0
+        = sends T7 2 to 3 times within 0.25, with age 1
+   2.5  B: T8 Prec. 5, decided 102, run 1, (102, 0, 1), age 601
+        = T8 none
+   2.6  B: T2 Prec. 5, decided 102, run 1, (102, 0, 1), age 700
+        = T2 decided 102, run 1, (102, 0, 1)
+~~~
+
+~~~
+T9: The smaller age counts; the timeline is discarded after 600 s
+   1.5  B: Prec. 5, base +100
+     2  B: T7 Prec. 5, decided 102, run 1, (102, 0, 1), age 590
+     3  B: T7 Prec. 5, decided 102, run 1, (102, 0, 1), age 300
+    13  B: Prec. 5, base +100
+   100  B: Prec. 5, base +100
+   301  B: Prec. 5, base +100
+        = T7 decided 102, run 1, (102, 0, 1)
+   306  B: Prec. 5, base +100
+        = T7 none
+~~~
+
+~~~
+T10: Two links: A passes the state on twice on the first link and
+          three times on the second
+     0  do start with two links
+   1.5  B: Prec. 5, base +100
+     2  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1)
+        = sends T1 2 to 3 times within 0.25
+        = sends T1 3 to 4 times within 0.1 on the second link
+~~~
+<!-- end -->
+
+## Checklist {#tests-list}
+
+| To check | Section | Test |
+|---|---|---|
+| The example messages are produced and read correctly | {{examples}} | compare the octets |
+| Messages that have to be discarded change nothing | {{header}} | C4, T4; also change single octets of the common header |
+| The Boot Number changes at each start and differs between links; the Sequence Number starts at 1 | {{announce}} | record the messages of several starts |
+| ANNOUNCE messages are sent every 0.95 to 1.05 seconds, and none as a response | {{sending}} | record the messages for a minute, with other devices sending |
+| The contents of the ANNOUNCE messages that are sent | {{announce}} | C13 |
+| Joining, and creating a time base | {{join}} | C1 to C3 |
+| A measurement is used only if it is valid | {{measure}} | C4, C5 |
+| The limit grows, and old Sequence Numbers are accepted again | {{measure}} | C5, C6 |
+| Small corrections are limited | {{small}} | C7 |
+| Large errors do not move a device that is not at fault | {{step}} | C8, C9 |
+| A device whose own time base has moved returns without changing its timelines | {{step}} | change the time base of A by some seconds with a debugger or a test function while it is aligned with others |
+| The time base with the higher Precedence is kept, and positions continue | {{merge}} | C10 to C12 |
+| The order of states | {{order}} | T2 |
+| Times can be negative | {{format}} | T3 |
+| Changing a timeline | {{change}} | T5, T6 |
+| Passing on, and answering an older state | {{relay}} | T1, T7, T10 |
+| Follower Age | {{forget}} | T8, T9 |
+| Recovery from any state of the memory | {{recovery}} | fill parts of the memory of one device with random values in a simulation, and check that all devices agree again |
+{: #tab-tests title="Checklist"}
 
 # Open Issues {#open}
 {:removeInRFC="true"}
@@ -1198,37 +1612,73 @@ f0 7d 6c 74 01 6a 2d 31  02 01 02 02 00 01 62 65
 # Change Log
 {:removeInRFC="true"}
 
-* 0.0.15 (2026-12-31): moved the connection to systems that do not use ta-lslt to a separate document.  {{bridges}} now only
-  states what such a bridge is to the group.  The messages are unchanged.
-  Corrected the System Exclusive message in {{examples}}, which still had the old Organization.  Stated the sign of the difference when a time base is taken over,
-  and that the regular interval applies to each link.  Added figures that show the order of messages.
-* 0.0.14 (2026-12-30): the Organization is now the Company ID EA:2D:31 instead of the provisional 32:22:E5, so
-  messages do not interoperate with 0.0.13 and earlier.  Nothing else changes.
-* 0.0.13 (2026-12-30): clarified the text after a review.  The learning of the oscillator's rate is given as a formula, the
-  replacement of remembered devices as ordered rules, and the changes by a converter as numbered cases.  Clarified how a converter
-  counts MIDI Clock while the source is stopped and after an interruption, and which timelines are converted to Open Sound Control.  Corrected the description of a test setup.  An
-  application for a UDP port is described as being considered.  The messages are unchanged.
-* 0.0.12 (2026-12-30): added bridges to systems that do not use ta-lslt: how timelines follow MIDI Time Code, MIDI Clock, and NTP servers, relays, a MIDI message for the delay of a source,
-  and the use of MIDI Time Code and Open Sound Control for sinks.  The ta-lslt messages are unchanged.
-* 0.0.11 (2026-12-30): defined the use over MIDI connections between two devices.  The messages are unchanged.
-* 0.0.10 (2026-12-30): what was called "shared clock" is now called "shared time base", and the text says that it is
-  not the time of day.  The messages are unchanged.
-* 0.0.9 (2026-12-30): clarified the scope for serial lines and synchronous buses.
-  Defined the use over lines between two devices and over connectionless radio.
-* 0.0.8 (2026-12-30): rewrote the introduction around different kinds of networks; added the scope.
-* 0.0.7 (2026-12-29): multicast addresses, IPv6, and rules for the UDP port.
-* 0.0.6 (2026-12-29): the delay added to Send Time is a fixed value.
-* 0.0.5 (2026-12-29): Send Time includes the usual delay of the sender.
-* 0.0.4 (2026-12-29): new message format.  Added the Precedence.  Which clock is ahead no
-  longer matters.  A device whose own clock has moved returns to the others, and the
-  others do not follow it.
-* 0.0.3 (2026-12-29): stated that accuracy is also a goal.
-* 0.0.2 (2026-12-29): new message format.  Removed the Clock Number, the
+0.0.1 (2026-12-29):
+: first draft.  Not submitted.
+
+0.0.2 (2026-12-29):
+: new message format.  Removed the Clock Number, the
   Stage, and the Hops.
   Passing on no longer depends on what others have sent.  Regular
   TIMELINE messages are sent at a fixed rate per device.  Corrected and
   extended the comparison with existing work.
-* 0.0.1 (2026-12-29): first draft.  Not submitted.
+
+0.0.3 (2026-12-29):
+: stated that accuracy is also a goal.
+
+0.0.4 (2026-12-29):
+: new message format.  Added the Precedence.  Which clock is ahead no
+  longer matters.  A device whose own clock has moved returns to the others, and the
+  others do not follow it.
+
+0.0.5 (2026-12-29):
+: Send Time includes the usual delay of the sender.
+
+0.0.6 (2026-12-29):
+: the delay added to Send Time is a fixed value.
+
+0.0.7 (2026-12-29):
+: multicast addresses, IPv6, and rules for the UDP port.
+
+0.0.8 (2026-12-30):
+: rewrote the introduction around different kinds of networks; added the scope.
+
+0.0.9 (2026-12-30):
+: clarified the scope for serial lines and synchronous buses.
+  Defined the use over lines between two devices and over connectionless radio.
+
+0.0.10 (2026-12-30):
+: what was called "shared clock" is now called "shared time base", and the text says that it is
+  not the time of day.  The messages are unchanged.
+
+0.0.11 (2026-12-30):
+: defined the use over MIDI connections between two devices.  The messages are unchanged.
+
+0.0.12 (2026-12-30):
+: added bridges to systems that do not use ta-lslt: how timelines follow MIDI Time Code, MIDI Clock, and NTP servers, relays, a MIDI message for the delay of a source,
+  and the use of MIDI Time Code and Open Sound Control for sinks.  The ta-lslt messages are unchanged.
+
+0.0.13 (2026-12-30):
+: clarified the text after a review.  The learning of the oscillator's rate is given as a formula, the
+  replacement of remembered devices as ordered rules, and the changes by a converter as numbered cases.  Clarified how a converter
+  counts MIDI Clock while the source is stopped and after an interruption, and which timelines are converted to Open Sound Control.  Corrected the description of a test setup.  An
+  application for a UDP port is described as being considered.  The messages are unchanged.
+
+0.0.14 (2026-12-30):
+: the Organization is now the Company ID EA:2D:31 instead of the provisional 32:22:E5, so
+  messages do not interoperate with 0.0.13 and earlier.  Nothing else changes.
+
+0.0.15 (2026-12-31):
+: moved the connection to systems that do not use ta-lslt to a separate document.  {{bridges}} now only
+  states what such a bridge is to the group.  The messages are unchanged.
+  Corrected the System Exclusive message in {{examples}}, which still had the old Organization.  Stated the sign of the difference when a time base is taken over,
+  and that the regular interval applies to each link.  Added figures that show the order of messages.
+
+0.0.16 (2027-01-01, draft-01):
+: a device that takes over another time base and moves its timelines now has to forget with which devices it was
+  aligned ({{merge}}).  Without this rule, all devices could agree on wrong positions when three time bases met one after the other.  Added tests of an
+  implementation, a figure, and an example of a frame on a serial line.  Clarified: times are signed; the encoding and length of the Group Name; values that must not be 0; which
+  Sequence Numbers count as heard; the limit of the total; that large errors are counted over all devices; the meaning of acting as if just started;
+  how states are passed on; and the Follower Age.  The messages are unchanged, and devices with this version and 0.0.15 can work together.
 
 # Acknowledgments
 {:numbered="false"}

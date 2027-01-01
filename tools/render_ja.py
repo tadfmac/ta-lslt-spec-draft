@@ -11,8 +11,8 @@
 #  日本語訳は Python の markdown で HTML にし、英語版の HTML（xml2rfc が作ったもの）の CSS をそのまま使って
 #  見た目をそろえる。和文の字体を足し、目次を左に置く。
 #
-#  使い方：python3 tools/render_ja.py draft-kodama-talslt-00.ja.md out/draft-kodama-talslt-00.html \
-#            out/draft-kodama-talslt-00.ja.html
+#  使い方：python3 tools/render_ja.py draft-kodama-talslt-01.ja.md out/draft-kodama-talslt-01.html \
+#            out/draft-kodama-talslt-01.ja.html
 #  必要：pip install markdown
 import html
 import re

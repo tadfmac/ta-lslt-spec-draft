@@ -6,7 +6,7 @@ docname: draft-kodama-talslt-bridge-00
 submissiontype: independent
 ipr: trust200902
 v: 3
-date: 2026-12-31
+date: 2027-01-01
 keyword:
   - timeline
   - MIDI
@@ -395,7 +395,8 @@ Other systems can be connected in the same way.
 # Implementation Status {#status}
 {:removeInRFC="true"}
 
-This section follows {{RFC7942}}.  There is one experimental implementation, by the author.  It contains all converters of this document and is not yet public.
+This section follows {{RFC7942}}.  There is one experimental implementation, by the author.  It contains all converters of this document and is part of the reference implementation of ta-lslt, available at
+<eref target="https://github.com/tadfmac/ta-lslt" brackets="angle"/> under the Apache License 2.0.
 
 * A microcontroller that only sends MIDI Clock over USB as the source ({{source}}), and a wireless microcontroller at the
   other end of the group.  With a computer that only passed the messages on to the bridge, the
@@ -423,6 +424,7 @@ This document requests no action from IANA.
 
 * 0.0.1 (2026-12-31): first version.  The text was Section 9 of the ta-lslt draft up to version 0.0.14.  Added the production of MIDI Clock
   from a timeline.
+* 0.0.2 (2027-01-01): the implementation is published ({{status}}).  Nothing else changes.
 
 # Acknowledgments
 {:numbered="false"}
