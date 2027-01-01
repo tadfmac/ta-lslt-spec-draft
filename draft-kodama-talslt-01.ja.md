@@ -6,7 +6,7 @@
 |---|---|
 | 英語版（正） | [draft-kodama-talslt-01](https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-01.html) |
 | 著者 | Hideyuki Kodama（TripArts Music） |
-| 想定する位置付け | Experimental（実験的）、個人の Internet-Draft（-01 の下書き。[-00 は 2026-12-31 に提出](https://datatracker.ietf.org/doc/draft-kodama-talslt/)） |
+| 想定する位置付け | Experimental（実験的）、個人の Internet-Draft（[2027-01-01 に IETF へ提出](https://datatracker.ietf.org/doc/draft-kodama-talslt/)） |
 | 関連する文書 | 「ta-lslt とほかのシステムのブリッジ」（[BRIDGE]）。[日本語訳](https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-bridge-00.ja.html) |
 | 草案の版 | 0.0.16（メッセージのバージョン 1） |
 
@@ -653,7 +653,7 @@ ta-lslt を使わないシステムと、タイムラインをつなぐことも
 
 図 4 の場面のシミュレーションでは、0.0.15 の時点の C のコアは、300 回のうち 25 回で位置がずれました。0.0.16 で足した規則を入れると、300 回で 1 回も起きませんでした。
 
-1 つ目の実装は実験的なものです。C のコアを、変えずに、シミュレーションと、ta-link の上のマイコンと、UDP の上の 2 つの OS で使っています。この実装をリファレンス実装とし、Apache License 2.0 で公開しています（<https://github.com/tadfmac/ta-lslt>）。この版に対応するのは、リリース 0.0.4 です。公開していない以前の版では、この文書が定めない、通知のオプションを 1 つ使えました。印（*）の結果は、その版で得たものです。リリース 0.0.4 に、このオプションはありません。
+1 つ目の実装は実験的なものです。C のコアを、変えずに、シミュレーションと、ta-link の上のマイコンと、UDP の上の 2 つの OS で使っています。この実装をリファレンス実装とし、Apache License 2.0 で公開しています（<https://github.com/tadfmac/ta-lslt>）。この版に対応するのは、リリース 0.0.4 と 0.0.5 です。公開していない以前の版では、この文書が定めない、通知のオプションを 1 つ使えました。印（*）の結果は、その版で得たものです。これらのリリースに、このオプションはありません。
 
 - 3〜40 台のシミュレーション（1 割の損失、切断、再起動、メモリの破壊）：1,100 回のすべてで、長くて 27 秒のうちに、1 つのタイムベースと 1 つの状態に戻った（*）。オプションを使わないと、機器の間のずれは、5 台で最大 0.4 ms、12 台と 40 台で最大 1.7 ms だった。シミュレーションの下位層が、記録した時刻より平均で 1 ms 遅れてメッセージを送信するためである。
 - 2〜12 台のうち 1 台のタイムベースが 3 秒ジャンプするシミュレーション：3,800 回のすべてで、その後の位置は正しかった（*）。
@@ -702,7 +702,7 @@ ta-lslt を、非常停止や可動機械のロック解除など、人の安全
 
 ### 15.2. そのほかの参考文献（Informative）
 
-- **[BRIDGE]** Kodama, H., "Bridges Between ta-lslt and Other Systems", January 2027, <https://tadfmac.github.io/ta-lslt-spec-draft/>.
+- **[BRIDGE]** Kodama, H., "Bridges Between ta-lslt and Other Systems", Work in Progress, Internet-Draft, draft-kodama-talslt-bridge-00, 1 January 2027, <https://datatracker.ietf.org/doc/html/draft-kodama-talslt-bridge-00>.
 - **[DVB-CSS]** ETSI, "Digital Video Broadcasting (DVB); Companion Screens and Streams; Part 2: Content Identification and Media Synchronization", ETSI TS 103 286-2 V1.3.1, January 2022.
 - **[ESPNOW]** Espressif Systems, "ESP-NOW", n.d., <https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html>.
 - **[FTSP]** Maroti, M., Kusy, B., Simon, G., and A. Ledeczi, "The Flooding Time Synchronization Protocol", ACM SenSys 2004, pp. 39-49, 2004.

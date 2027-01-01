@@ -1298,7 +1298,7 @@ th { background: #f3f3f3; }
 </tr>
 <tr>
 <td>想定する位置付け</td>
-<td>Experimental（実験的）、個人の Internet-Draft（-01 の下書き。<a href="https://datatracker.ietf.org/doc/draft-kodama-talslt/">-00 は 2026-12-31 に提出</a>）</td>
+<td>Experimental（実験的）、個人の Internet-Draft（<a href="https://datatracker.ietf.org/doc/draft-kodama-talslt/">2027-01-01 に IETF へ提出</a>）</td>
 </tr>
 <tr>
 <td>関連する文書</td>
@@ -2066,7 +2066,7 @@ A computes total, diff, and error      |
 <h2 id="section-11">11. 実装の状況</h2>
 <p>この章は [RFC7942] に沿って書きます。著者による実装が 2 つあります。2 つ目は Python で、この文書の 0.0.15 だけを読み、1 つ目の実装を見ずに書いたものです。文章の足りない所を見つけるためで、そこで出た疑問をもとに 0.0.16 を作りました。2 つの実装を混ぜた 2〜12 台のグループのシミュレーション（ネットワークは 1 つから複数）では、35 回のすべてで 1 つにまとまりました。正しいメッセージと壊れたメッセージをランダムに並べた 300 通りの列でも、結果は同じでした。どちらも、付録 B の試験に合格しています。</p>
 <p>図 4 の場面のシミュレーションでは、0.0.15 の時点の C のコアは、300 回のうち 25 回で位置がずれました。0.0.16 で足した規則を入れると、300 回で 1 回も起きませんでした。</p>
-<p>1 つ目の実装は実験的なものです。C のコアを、変えずに、シミュレーションと、ta-link の上のマイコンと、UDP の上の 2 つの OS で使っています。この実装をリファレンス実装とし、Apache License 2.0 で公開しています（<a href="https://github.com/tadfmac/ta-lslt">https://github.com/tadfmac/ta-lslt</a>）。この版に対応するのは、リリース 0.0.4 です。公開していない以前の版では、この文書が定めない、通知のオプションを 1 つ使えました。印（*）の結果は、その版で得たものです。リリース 0.0.4 に、このオプションはありません。</p>
+<p>1 つ目の実装は実験的なものです。C のコアを、変えずに、シミュレーションと、ta-link の上のマイコンと、UDP の上の 2 つの OS で使っています。この実装をリファレンス実装とし、Apache License 2.0 で公開しています（<a href="https://github.com/tadfmac/ta-lslt">https://github.com/tadfmac/ta-lslt</a>）。この版に対応するのは、リリース 0.0.4 と 0.0.5 です。公開していない以前の版では、この文書が定めない、通知のオプションを 1 つ使えました。印（*）の結果は、その版で得たものです。これらのリリースに、このオプションはありません。</p>
 <ul>
 <li>3〜40 台のシミュレーション（1 割の損失、切断、再起動、メモリの破壊）：1,100 回のすべてで、長くて 27 秒のうちに、1 つのタイムベースと 1 つの状態に戻った（*）。オプションを使わないと、機器の間のずれは、5 台で最大 0.4 ms、12 台と 40 台で最大 1.7 ms だった。シミュレーションの下位層が、記録した時刻より平均で 1 ms 遅れてメッセージを送信するためである。</li>
 <li>2〜12 台のうち 1 台のタイムベースが 3 秒ジャンプするシミュレーション：3,800 回のすべてで、その後の位置は正しかった（*）。</li>
@@ -2102,7 +2102,7 @@ A computes total, diff, and error      |
 </ul>
 <h3 id="section-15.2">15.2. そのほかの参考文献（Informative）</h3>
 <ul>
-<li><strong>[BRIDGE]</strong> Kodama, H., "Bridges Between ta-lslt and Other Systems", January 2027, <a href="https://tadfmac.github.io/ta-lslt-spec-draft/">https://tadfmac.github.io/ta-lslt-spec-draft/</a>.</li>
+<li><strong>[BRIDGE]</strong> Kodama, H., "Bridges Between ta-lslt and Other Systems", Work in Progress, Internet-Draft, draft-kodama-talslt-bridge-00, 1 January 2027, <a href="https://datatracker.ietf.org/doc/html/draft-kodama-talslt-bridge-00">https://datatracker.ietf.org/doc/html/draft-kodama-talslt-bridge-00</a>.</li>
 <li><strong>[DVB-CSS]</strong> ETSI, "Digital Video Broadcasting (DVB); Companion Screens and Streams; Part 2: Content Identification and Media Synchronization", ETSI TS 103 286-2 V1.3.1, January 2022.</li>
 <li><strong>[ESPNOW]</strong> Espressif Systems, "ESP-NOW", n.d., <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html">https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_now.html</a>.</li>
 <li><strong>[FTSP]</strong> Maroti, M., Kusy, B., Simon, G., and A. Ledeczi, "The Flooding Time Synchronization Protocol", ACM SenSys 2004, pp. 39-49, 2004.</li>

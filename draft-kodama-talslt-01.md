@@ -62,8 +62,10 @@ informative:
     title: "Bridges Between ta-lslt and Other Systems"
     author:
       - name: Hideyuki Kodama
-    date: 2027-01
-    target: https://tadfmac.github.io/ta-lslt-spec-draft/
+    date: 2027-01-01
+    seriesinfo:
+      Internet-Draft: draft-kodama-talslt-bridge-00
+    target: https://datatracker.ietf.org/doc/html/draft-kodama-talslt-bridge-00
   IEEE1588:
     title: "IEEE Standard for a Precision Clock Synchronization Protocol for Networked Measurement and Control Systems"
     author:
@@ -1114,9 +1116,9 @@ The first implementation is experimental.  It is a C core used unchanged in a
 simulation, on microcontrollers over ta-link, and on two operating
 systems over UDP.  It is the reference implementation, available at
 <eref target="https://github.com/tadfmac/ta-lslt" brackets="angle"/> under the Apache
-License 2.0; release 0.0.4 implements this version.  Earlier versions, which were not published, could additionally use an option of ANNOUNCE
+License 2.0; releases 0.0.4 and 0.0.5 implement this version.  Earlier versions, which were not published, could additionally use an option of ANNOUNCE
 that this document does not define; the results marked with an asterisk
-were obtained with them.  Release 0.0.4 does not have this option.
+were obtained with them.  These releases do not have this option.
 
 * Simulation with 3 to 40 devices, 10 percent loss, disconnection,
   restart, and damaged memory: all of 1100 runs returned to one time base and one state(*), after at

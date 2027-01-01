@@ -14,14 +14,14 @@ ta-lslt does not encrypt or authenticate messages, and must not be used for func
 
 ## Status
 
-Specification version 0.0.15 (the main document) was submitted to the IETF as an individual Internet-Draft, [draft-kodama-talslt-00](https://datatracker.ietf.org/doc/draft-kodama-talslt/), on 2026-12-31. The submitted text is tagged `draft-kodama-talslt-00` in this repository. An Internet-Draft is a working document, not a standard, and the IETF has not endorsed it. The bridge document has not been submitted.
+Both documents were submitted to the IETF as individual Internet-Drafts on 2027-01-01: the main document, version 0.0.16, as [draft-kodama-talslt-01](https://datatracker.ietf.org/doc/draft-kodama-talslt/), and the bridge document, version 0.0.3, as [draft-kodama-talslt-bridge-00](https://datatracker.ietf.org/doc/draft-kodama-talslt-bridge/). The submitted texts are tagged with these names in this repository; `draft-kodama-talslt-00` (2026-12-31) was version 0.0.15. An Internet-Draft is a working document, not a standard, and the IETF has not endorsed it.
 
-This repository holds the **editor's copies**, where the next revisions are prepared. They can be ahead of the submitted revision. The boilerplate in the rendered bridge document ("This Internet-Draft is submitted ...") describes it as it will be once submitted.
+This repository holds the **editor's copies**, where the next revisions are prepared. They can be ahead of the submitted revisions.
 
 | | |
 |---|---|
-| Specification version | 0.0.16 (draft of -01, not submitted) |
-| Version of the bridge document | 0.0.3 |
+| Specification version | 0.0.16 (draft-kodama-talslt-01) |
+| Version of the bridge document | 0.0.3 (draft-kodama-talslt-bridge-00) |
 | Version field in messages | 1 (0x01) |
 | Intended status | Experimental |
 
@@ -91,9 +91,9 @@ ta-lslt は、違う種類のローカルなネットワークの機器が、1 �
 
 ### 状態
 
-本体の仕様バージョン 0.0.15 を、個人の Internet-Draft（[draft-kodama-talslt-00](https://datatracker.ietf.org/doc/draft-kodama-talslt/)）として、2026-12-31 に IETF へ提出しました。提出した版には、このリポジトリでタグ `draft-kodama-talslt-00` を付けています。Internet-Draft は作業中の文書であり、標準ではなく、IETF が承認したものでもありません。ブリッジの文書（0.0.3）は、まだ提出していません。
+2 つの文書を、個人の Internet-Draft として、2027-01-01 に IETF へ提出しました。本体（0.0.16）は [draft-kodama-talslt-01](https://datatracker.ietf.org/doc/draft-kodama-talslt/)、ブリッジの文書（0.0.3）は [draft-kodama-talslt-bridge-00](https://datatracker.ietf.org/doc/draft-kodama-talslt-bridge/) です。提出した版には、このリポジトリで同じ名前のタグを付けています。`draft-kodama-talslt-00`（2026-12-31）は 0.0.15 でした。Internet-Draft は作業中の文書であり、標準ではなく、IETF が承認したものでもありません。
 
-このリポジトリにあるのは**編集中の版**で、次の改訂を準備する場所です。提出した版より先に進んでいることがあります。今は 0.0.16（-01 の下書き。未提出）です。3 つのタイムベースが順に出会うと、全員が誤った位置で一致することがある不具合を直し、実装の試験（付録 B）を足し、あいまいだった規則をはっきりさせました。メッセージは変わらず、0.0.15 の機器とも一緒に動きます。
+このリポジトリにあるのは**編集中の版**で、次の改訂を準備する場所です。提出した版より先に進んでいることがあります。0.0.16 では、3 つのタイムベースが順に出会うと、全員が誤った位置で一致することがある不具合を直し、実装の試験（付録 B）を足し、あいまいだった規則をはっきりさせました。メッセージは変わらず、0.0.15 の機器とも一緒に動きます。
 
 組織の識別子は、Company ID の EA:2D:31 です。UDP のポート（57684）は、最終のものではありません。実験だけに使い、製品に使ってはいけません。MIDI の識別子 0x7D も同じです。
 

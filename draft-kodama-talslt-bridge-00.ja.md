@@ -6,8 +6,8 @@
 |---|---|
 | 英語版（正） | [draft-kodama-talslt-bridge-00](https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-bridge-00.html) |
 | 著者 | Hideyuki Kodama（TripArts Music） |
-| 想定する位置付け | Experimental（実験的）、個人の Internet-Draft（まだ提出していない） |
-| 関連する文書 | 本体「ta-lslt：リーダーのいない、ゆるやかに同期するタイムライン」（[TALSLT]、編集中の版は 0.0.16）。[日本語訳](https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-01.ja.html) |
+| 想定する位置付け | Experimental（実験的）、個人の Internet-Draft（[2027-01-01 に IETF へ提出](https://datatracker.ietf.org/doc/draft-kodama-talslt-bridge/)） |
+| 関連する文書 | 本体「ta-lslt：リーダーのいない、ゆるやかに同期するタイムライン」（[TALSLT]、0.0.16）。[日本語訳](https://tadfmac.github.io/ta-lslt-spec-draft/out/draft-kodama-talslt-01.ja.html) |
 | 草案の版 | 0.0.3 |
 
 この文書は、英語で書かれた草案の日本語訳です。英語版と食い違うときは、英語版に従います。Internet-Draft の定型の文は訳していません。節の番号は、英語版と同じです。（MUST）などは、英語版が規定として書いている所に付けています（2.1 節）。
@@ -333,7 +333,7 @@ start、stop、continue に値 0 が付いているとき（ボタンを離し�
 - **[RFC2119]** Bradner, S., "Key words for use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119, DOI 10.17487/RFC2119, March 1997, <https://www.rfc-editor.org/rfc/rfc2119>.
 - **[RFC5905]** Mills, D., Martin, J., Ed., Burbank, J., and W. Kasch, "Network Time Protocol Version 4: Protocol and Algorithms Specification", RFC 5905, DOI 10.17487/RFC5905, June 2010, <https://www.rfc-editor.org/rfc/rfc5905>.
 - **[RFC8174]** Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174, May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
-- **[TALSLT]** Kodama, H., "ta-lslt: Loosely Synchronized Leaderless Timelines", Work in Progress, Internet-Draft, draft-kodama-talslt-00, 31 December 2026, <https://datatracker.ietf.org/doc/html/draft-kodama-talslt-00>.
+- **[TALSLT]** Kodama, H., "ta-lslt: Loosely Synchronized Leaderless Timelines", Work in Progress, Internet-Draft, draft-kodama-talslt-01, 1 January 2027, <https://datatracker.ietf.org/doc/html/draft-kodama-talslt-01>.
 
 ### 13.2. そのほかの参考文献（Informative）
 

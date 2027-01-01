@@ -965,9 +965,9 @@ Internet-Draft               ta-lslt Bridges                January 2027
 
    [TALSLT]   Kodama, H., "ta-lslt: Loosely Synchronized Leaderless
               Timelines", Work in Progress, Internet-Draft, draft-
-              kodama-talslt-00, 31 December 2026,
+              kodama-talslt-01, 1 January 2027,
               <https://datatracker.ietf.org/doc/html/draft-kodama-
-              talslt-00>.
+              talslt-01>.
 
 13.2.  Informative References
 

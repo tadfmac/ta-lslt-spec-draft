@@ -119,8 +119,8 @@ Internet-Draft                   ta-lslt                    January 2027
    15. References  . . . . . . . . . . . . . . . . . . . . . . . . .  31
      15.1.  Normative References . . . . . . . . . . . . . . . . . .  32
      15.2.  Informative References . . . . . . . . . . . . . . . . .  32
-   Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  34
-   Appendix B.  Tests of an Implementation . . . . . . . . . . . . .  35
+   Appendix A.  Example Messages . . . . . . . . . . . . . . . . . .  35
+   Appendix B.  Tests of an Implementation . . . . . . . . . . . . .  36
      B.1.  How to Read the Tests . . . . . . . . . . . . . . . . . .  36
      B.2.  The Shared Time Base  . . . . . . . . . . . . . . . . . .  36
      B.3.  Timelines . . . . . . . . . . . . . . . . . . . . . . . .  39
@@ -1602,11 +1602,11 @@ Internet-Draft                   ta-lslt                    January 2027
    unchanged in a simulation, on microcontrollers over ta-link, and on
    two operating systems over UDP.  It is the reference implementation,
    available at <https://github.com/tadfmac/ta-lslt> under the Apache
-   License 2.0; release 0.0.4 implements this version.  Earlier
-   versions, which were not published, could additionally use an option
-   of ANNOUNCE that this document does not define; the results marked
-   with an asterisk were obtained with them.  Release 0.0.4 does not
-   have this option.
+   License 2.0; releases 0.0.4 and 0.0.5 implement this version.
+   Earlier versions, which were not published, could additionally use an
+   option of ANNOUNCE that this document does not define; the results
+   marked with an asterisk were obtained with them.  These releases do
+   not have this option.
 
    *  Simulation with 3 to 40 devices, 10 percent loss, disconnection,
       restart, and damaged memory: all of 1100 runs returned to one time
@@ -1767,8 +1767,10 @@ Internet-Draft                   ta-lslt                    January 2027
 15.2.  Informative References
 
    [BRIDGE]   Kodama, H., "Bridges Between ta-lslt and Other Systems",
-              January 2027,
-              <https://tadfmac.github.io/ta-lslt-spec-draft/>.
+              Work in Progress, Internet-Draft, draft-kodama-talslt-
+              bridge-00, 1 January 2027,
+              <https://datatracker.ietf.org/doc/html/draft-kodama-
+              talslt-bridge-00>.
 
    [DVB-CSS]  ETSI, "Digital Video Broadcasting (DVB); Companion Screens
               and Streams; Part 2: Content Identification and Media
@@ -1782,9 +1784,7 @@ Internet-Draft                   ta-lslt                    January 2027
               Flooding Time Synchronization Protocol", ACM SenSys 2004,
               pp. 39-49, 2004.
 
-   [GTSP]     Sommer, P. and R. Wattenhofer, "Gradient Clock
-              Synchronization in Wireless Sensor Networks", ACM/
-              IEEE IPSN 2009, pp. 37-48, 2009.
+
 
 
 
@@ -1793,6 +1793,10 @@ Kodama                     Expires 5 July 2027                 [Page 32]
 
 Internet-Draft                   ta-lslt                    January 2027
 
+
+   [GTSP]     Sommer, P. and R. Wattenhofer, "Gradient Clock
+              Synchronization in Wireless Sensor Networks", ACM/
+              IEEE IPSN 2009, pp. 37-48, 2009.
 
    [IEEE1588] IEEE, "IEEE Standard for a Precision Clock Synchronization
               Protocol for Networked Measurement and Control Systems",
@@ -1833,12 +1837,8 @@ Internet-Draft                   ta-lslt                    January 2027
               Specification", RFC 5905, DOI 10.17487/RFC5905, June 2010,
               <https://www.rfc-editor.org/rfc/rfc5905>.
 
-   [RFC6335]  Cotton, M., Eggert, L., Touch, J., Westerlund, M., and S.
-              Cheshire, "Internet Assigned Numbers Authority (IANA)
-              Procedures for the Management of the Service Name and
-              Transport Protocol Port Number Registry", BCP 165,
-              RFC 6335, DOI 10.17487/RFC6335, August 2011,
-              <https://www.rfc-editor.org/rfc/rfc6335>.
+
+
 
 
 
@@ -1849,6 +1849,13 @@ Kodama                     Expires 5 July 2027                 [Page 33]
 
 Internet-Draft                   ta-lslt                    January 2027
 
+
+   [RFC6335]  Cotton, M., Eggert, L., Touch, J., Westerlund, M., and S.
+              Cheshire, "Internet Assigned Numbers Authority (IANA)
+              Procedures for the Management of the Service Name and
+              Transport Protocol Port Number Registry", BCP 165,
+              RFC 6335, DOI 10.17487/RFC6335, August 2011,
+              <https://www.rfc-editor.org/rfc/rfc6335>.
 
    [RFC6973]  Cooper, A., Tschofenig, H., Aboba, B., Peterson, J.,
               Morris, J., Hansen, M., and R. Smith, "Privacy
@@ -1891,13 +1898,6 @@ Internet-Draft                   ta-lslt                    January 2027
               <https://www.w3.org/community/reports/webtiming/CG-FINAL-
               timingobject-20241203/>.
 
-Appendix A.  Example Messages
-
-   ANNOUNCE with one record, sent one second after its sender created
-   the shared time base (92 octets):
-
-
-
 
 
 
@@ -1905,6 +1905,11 @@ Kodama                     Expires 5 July 2027                 [Page 34]
 
 Internet-Draft                   ta-lslt                    January 2027
 
+
+Appendix A.  Example Messages
+
+   ANNOUNCE with one record, sent one second after its sender created
+   the shared time base (92 octets):
 
    ea 2d 31 02 01 01 00 01  62 65 6e 63 68 2d 30 31
    00 00 00 00 00 00 00 00  08 91 19 a2 2a b3 3b 81
@@ -1948,11 +1953,6 @@ Internet-Draft                   ta-lslt                    January 2027
    04 00 00 00 00 00 00 00  00 00 00 00 08 01 00 00
    1f 2b f7
 
-Appendix B.  Tests of an Implementation
-
-   These tests are derived from the rules in this document and add no
-   new ones.  If a test and the text differ, the text is correct.
-
 
 
 
@@ -1961,6 +1961,11 @@ Kodama                     Expires 5 July 2027                 [Page 35]
 
 Internet-Draft                   ta-lslt                    January 2027
 
+
+Appendix B.  Tests of an Implementation
+
+   These tests are derived from the rules in this document and add no
+   new ones.  If a test and the text differ, the text is correct.
 
 B.1.  How to Read the Tests
 
@@ -2003,11 +2008,6 @@ B.1.  How to Read the Tests
 
 B.2.  The Shared Time Base
 
-   C1: Nobody is heard: A creates a time base
-      2.9  = not joined
-      4.2  = joined, shared time between 0 and 1.3, Prec. from 1 to 2^63
-
-
 
 
 
@@ -2017,6 +2017,10 @@ Kodama                     Expires 5 July 2027                 [Page 36]
 
 Internet-Draft                   ta-lslt                    January 2027
 
+
+   C1: Nobody is heard: A creates a time base
+      2.9  = not joined
+      4.2  = joined, shared time between 0 and 1.3, Prec. from 1 to 2^63
 
    C2: Joining; TIMELINE messages are discarded before
       1.5  B: Prec. 0, base +0
@@ -2058,6 +2062,18 @@ Internet-Draft                   ta-lslt                    January 2027
            B: Prec. 5, base +100, total 30 ms
            = joined, Prec. 5, base +100
 
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 37]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
    C6: Older Sequence Numbers are ignored, but not for more than 3
              seconds
       1.5  B: Prec. 5, base +100, Sequence Number 1000
@@ -2066,13 +2082,6 @@ Internet-Draft                   ta-lslt                    January 2027
            = joined, Prec. 5, base +100
       4.6  B: Prec. 9, base +50, Sequence Number 8
            = joined, Prec. 9, base +50
-
-
-
-Kodama                     Expires 5 July 2027                 [Page 37]
-
-Internet-Draft                   ta-lslt                    January 2027
-
 
    C7: Small errors: a quarter of the error at most, and 1 ms per second
              at most
@@ -2104,16 +2113,7 @@ Internet-Draft                   ta-lslt                    January 2027
      11.5  C: Prec. 5, base +107
            = joined, Prec. from 6 to 5 + 2^32, base +100
 
-   C10: Another time base: the lower Precedence is ignored, the higher
-             one is taken over, and the position continues
-      1.5  B: Prec. 5, base +100
-        2  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1)
-      3.5  C: Prec. 4, base +500
-           = joined, Prec. 5, base +100
-      4.5  C: Prec. 9, base +50
-           = joined, Prec. 9, base +50
-           = T1 decided 52, run 1, (52, 0, 1)
-           = T1 at 2.5
+
 
 
 
@@ -2129,6 +2129,17 @@ Kodama                     Expires 5 July 2027                 [Page 38]
 
 Internet-Draft                   ta-lslt                    January 2027
 
+
+   C10: Another time base: the lower Precedence is ignored, the higher
+             one is taken over, and the position continues
+      1.5  B: Prec. 5, base +100
+        2  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1)
+      3.5  C: Prec. 4, base +500
+           = joined, Prec. 5, base +100
+      4.5  C: Prec. 9, base +50
+           = joined, Prec. 9, base +50
+           = T1 decided 52, run 1, (52, 0, 1)
+           = T1 at 2.5
 
    C11: Three time bases meet one after the other (Section 5.6)
     1.5 to 3.5, every 1 s:
@@ -2160,18 +2171,7 @@ Internet-Draft                   ta-lslt                    January 2027
 
 B.3.  Timelines
 
-   T1: A new state is used and passed on twice; the same state again
-             causes nothing
-      1.5  B: Prec. 5, base +100
-        2  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1), next (104,
-             10, 0.5)
-           = T1 decided 102, run 1, (102, 0, 1), next (104, 10, 0.5)
-           = sends T1 2 to 3 times within 0.25
-        3  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1), next (104,
-             10, 0.5)
-           = T1 at 1
-           = sends T1 0 to 1 times within 0.35
-        6  = T1 at 11
+
 
 
 
@@ -2185,6 +2185,19 @@ Kodama                     Expires 5 July 2027                 [Page 39]
 
 Internet-Draft                   ta-lslt                    January 2027
 
+
+   T1: A new state is used and passed on twice; the same state again
+             causes nothing
+      1.5  B: Prec. 5, base +100
+        2  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1), next (104,
+             10, 0.5)
+           = T1 decided 102, run 1, (102, 0, 1), next (104, 10, 0.5)
+           = sends T1 2 to 3 times within 0.25
+        3  B: T1 Prec. 5, decided 102, run 1, (102, 0, 1), next (104,
+             10, 0.5)
+           = T1 at 1
+           = sends T1 0 to 1 times within 0.35
+        6  = T1 at 11
 
    T2: The order of states
       1.5  B: Prec. 5, base +100
@@ -2214,6 +2227,21 @@ Internet-Draft                   ta-lslt                    January 2027
       2.5  B: T1 Prec. 5, decided -4999, run 2, (-4999, 7, 1)
            = T1 at 0.5
 
+
+
+
+
+
+
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 40]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
    T4: Not used: another Precedence, Send Time 5 ms ahead and 1.1 s
              behind, Decision Time 6 s ahead, the value 0
       1.5  B: Prec. 5, base +100
@@ -2231,16 +2259,6 @@ Internet-Draft                   ta-lslt                    January 2027
       2.6  B: T1 Prec. 5, decided 107, run 2, (101, 5, 1), Send Time
              101.7
            = T1 decided 107, run 2, (101, 5, 1)
-
-
-
-
-
-
-Kodama                     Expires 5 July 2027                 [Page 40]
-
-Internet-Draft                   ta-lslt                    January 2027
-
 
    T5: A changes a timeline twice, and sends each state three times
       1.5  B: Prec. 5, base +100
@@ -2271,6 +2289,15 @@ Internet-Draft                   ta-lslt                    January 2027
       4.2  = sends T1 1 to 3 times within 0.41
       4.5  B: T1 Prec. 5, decided 101, run 1, (101, 0, 1)
 
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 41]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
    T8: A timeline that A does not follow: kept and passed on with an
              age, but not with a received age above 600
       1.5  B: Prec. 5, base +100
@@ -2280,23 +2307,6 @@ Internet-Draft                   ta-lslt                    January 2027
            = T8 none
       2.6  B: T2 Prec. 5, decided 102, run 1, (102, 0, 1), age 700
            = T2 decided 102, run 1, (102, 0, 1)
-
-
-
-
-
-
-
-
-
-
-
-
-
-Kodama                     Expires 5 July 2027                 [Page 41]
-
-Internet-Draft                   ta-lslt                    January 2027
-
 
    T9: The smaller age counts; the timeline is discarded after 600 s
       1.5  B: Prec. 5, base +100
@@ -2336,6 +2346,14 @@ B.4.  Checklist
      | links; the Sequence   |          |                           |
      | Number starts at 1    |          |                           |
      +-----------------------+----------+---------------------------+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 42]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
      | ANNOUNCE messages are | Section  | record the messages for a |
      | sent every 0.95 to    | 5.1      | minute, with other        |
      | 1.05 seconds, and     |          | devices sending           |
@@ -2346,14 +2364,6 @@ B.4.  Checklist
      | that are sent         |          |                           |
      +-----------------------+----------+---------------------------+
      | Joining, and creating | Section  | C1 to C3                  |
-
-
-
-Kodama                     Expires 5 July 2027                 [Page 42]
-
-Internet-Draft                   ta-lslt                    January 2027
-
-
      | a time base           | 5.2      |                           |
      +-----------------------+----------+---------------------------+
      | A measurement is used | Section  | C4, C5                    |
@@ -2392,6 +2402,14 @@ Internet-Draft                   ta-lslt                    January 2027
      +-----------------------+----------+---------------------------+
      | Passing on, and       | Section  | T1, T7, T10               |
      | answering an older    | 6.6      |                           |
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 43]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
      | state                 |          |                           |
      +-----------------------+----------+---------------------------+
      | Follower Age          | Section  | T8, T9                    |
@@ -2402,14 +2420,6 @@ Internet-Draft                   ta-lslt                    January 2027
      |                       |          | values in a simulation,   |
      |                       |          | and check that all        |
      |                       |          | devices agree again       |
-
-
-
-Kodama                     Expires 5 July 2027                 [Page 43]
-
-Internet-Draft                   ta-lslt                    January 2027
-
-
      +-----------------------+----------+---------------------------+
 
                             Table 9: Checklist
@@ -2447,6 +2457,15 @@ Appendix D.  Change Log
    0.0.1 (2026-12-29):  first draft.  Not submitted.
 
    0.0.2 (2026-12-29):  new message format.  Removed the Clock Number,
+
+
+
+
+Kodama                     Expires 5 July 2027                 [Page 44]
+
+Internet-Draft                   ta-lslt                    January 2027
+
+
       the Stage, and the Hops.  Passing on no longer depends on what
       others have sent.  Regular TIMELINE messages are sent at a fixed
       rate per device.  Corrected and extended the comparison with
@@ -2457,14 +2476,6 @@ Appendix D.  Change Log
    0.0.4 (2026-12-29):  new message format.  Added the Precedence.
       Which clock is ahead no longer matters.  A device whose own clock
       has moved returns to the others, and the others do not follow it.
-
-
-
-
-Kodama                     Expires 5 July 2027                 [Page 44]
-
-Internet-Draft                   ta-lslt                    January 2027
-
 
    0.0.5 (2026-12-29):  Send Time includes the usual delay of the
       sender.
@@ -2504,17 +2515,6 @@ Internet-Draft                   ta-lslt                    January 2027
       application for a UDP port is described as being considered.  The
       messages are unchanged.
 
-   0.0.14 (2026-12-30):  the Organization is now the Company ID EA:2D:31
-      instead of the provisional 32:22:E5, so messages do not
-      interoperate with 0.0.13 and earlier.  Nothing else changes.
-
-   0.0.15 (2026-12-31):  moved the connection to systems that do not use
-
-
-
-
-
-
 
 
 Kodama                     Expires 5 July 2027                 [Page 45]
@@ -2522,6 +2522,11 @@ Kodama                     Expires 5 July 2027                 [Page 45]
 Internet-Draft                   ta-lslt                    January 2027
 
 
+   0.0.14 (2026-12-30):  the Organization is now the Company ID EA:2D:31
+      instead of the provisional 32:22:E5, so messages do not
+      interoperate with 0.0.13 and earlier.  Nothing else changes.
+
+   0.0.15 (2026-12-31):  moved the connection to systems that do not use
       ta-lslt to a separate document.  Section 9 now only states what
       such a bridge is to the group.  The messages are unchanged.
       Corrected the System Exclusive message in Appendix A, which still
@@ -2552,11 +2557,6 @@ Author's Address
    Hideyuki Kodama
    TripArts Music
    Email: tadfmac@gmail.com
-
-
-
-
-
 
 
 
